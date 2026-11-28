@@ -233,6 +233,15 @@
 
         .badge-max { font-size: 0.75rem; color: #d35400; font-weight: normal; }
 
+        /* Blocco orario pranzo/cena */
+        .meal-lock-note {
+            display: none; margin-top: 12px; padding: 10px 12px;
+            background: var(--bg); border: 1px dashed var(--border); border-radius: 8px;
+            font-size: 0.85rem; color: var(--text-muted); text-align: center;
+        }
+        .card.meal-locked .card-title { opacity: 0.55; }
+        .card.meal-locked .card-header { cursor: default; }
+
         .action-bar {
             position: fixed; bottom: 0; left: 0; right: 0;
             background: #ffffff; border-top: 1px solid var(--border);
@@ -421,6 +430,7 @@
             <span class="card-title">Pranzo <span class="chevron" id="pranzo-chevron">▸</span></span>
             <span class="card-meta">Facoltativo</span>
         </div>
+        <div class="meal-lock-note" id="pranzo-lock-note">🔒 Il pranzo si apre alle 12:00</div>
         <div id="pranzo-body" style="display:none;">
             <div class="section-subtitle">Al lavoro — scegli 1 opzione</div>
             <div class="checkbox-group">
@@ -464,6 +474,8 @@
             <span class="card-title">Cena</span>
             <span class="card-meta">~480-520 kcal | ~33g prot</span>
         </div>
+        <div class="meal-lock-note" id="cena-lock-note">🔒 La cena si apre alle 19:00</div>
+        <div id="cena-body">
         <div class="section-subtitle">Proteine — scegli 1 opzione</div>
         <div class="checkbox-group">
             <label class="check-item"><input type="checkbox" data-kcal="130" data-prot="28" data-carb="0" data-fatg="3" data-fat="magra" name="cena-prot"><span>120g Pollo / Tacchino</span></label>
@@ -497,6 +509,7 @@
             <label class="check-item"><input type="checkbox" data-kcal="550" data-prot="35" data-carb="50" data-fatg="20" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena"><span>Cena fuori – in linea con il piano</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="650" data-prot="20" data-carb="55" data-fatg="30" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena"><span>Cena fuori – libero (ristorante)</span></label>
         </div>
+        </div><!-- /cena-body -->
     </div>
 
     <div class="card" id="sec-budget">
@@ -927,6 +940,7 @@
         updateTotalsAndRules();
         inizializzaSostitutivi();
         inizializzaPranzoToggle();
+        inizializzaBlocchiOrari();
 
         // ---- CICLO ORMONALE ----
         const dateInput = document.getElementById('last-period-input');
@@ -1077,7 +1091,58 @@
         const header = document.getElementById('pranzo-header');
         const body = document.getElementById('pranzo-body');
         header.addEventListener('click', () => {
+            if (pastoBloccato('pranzo')) {
+                mostraAvviso(`Il pranzo si apre alle ${ORARI_PASTI.pranzo}:00`);
+                return;
+            }
             setPranzoOpen(body.style.display === 'none');
+        });
+    }
+
+    // ---- BLOCCO ORARIO PRANZO / CENA ----
+    const ORARI_PASTI = { pranzo: 12, cena: 19 };
+    const BODY_PASTI = { pranzo: 'pranzo-body', cena: 'cena-body' };
+    const statoBlocchi = { pranzo: null, cena: null };
+
+    // Bloccato se non è ancora l'ora E non c'è già qualcosa di selezionato
+    // (così un ripristino bozza/cloud non nasconde dati già inseriti)
+    function pastoBloccato(pasto) {
+        if (new Date().getHours() >= ORARI_PASTI[pasto]) return false;
+        const body = document.getElementById(BODY_PASTI[pasto]);
+        return !(body && body.querySelector('input[type="checkbox"]:checked'));
+    }
+
+    function aggiornaBlocchiOrari() {
+        ['pranzo', 'cena'].forEach(pasto => {
+            const bloccato = pastoBloccato(pasto);
+            const card = document.getElementById('sec-' + pasto);
+            const note = document.getElementById(pasto + '-lock-note');
+            const body = document.getElementById(BODY_PASTI[pasto]);
+            if (card) card.classList.toggle('meal-locked', bloccato);
+            if (note) note.style.display = bloccato ? 'block' : 'none';
+
+            if (pasto === 'pranzo') {
+                const chevron = document.getElementById('pranzo-chevron');
+                if (bloccato) { setPranzoOpen(false); if (chevron) chevron.textContent = '🔒'; }
+                else if (chevron && chevron.textContent === '🔒') chevron.textContent = '▸';
+            } else if (body) {
+                body.style.display = bloccato ? 'none' : 'block';
+            }
+
+            // Avviso solo quando si sblocca mentre l'app è aperta
+            if (statoBlocchi[pasto] === true && !bloccato) {
+                mostraAvviso(pasto === 'pranzo' ? 'Pranzo sbloccato 🍽️' : 'Cena sbloccata 🍽️');
+            }
+            statoBlocchi[pasto] = bloccato;
+        });
+    }
+
+    function inizializzaBlocchiOrari() {
+        aggiornaBlocchiOrari();
+        setInterval(aggiornaBlocchiOrari, 30000);
+        // Quando l'app torna in primo piano (es. telefono sbloccato) ricontrolla subito
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) aggiornaBlocchiOrari();
         });
     }
 
@@ -1283,6 +1348,7 @@
         // 5) Apri il pranzo se contiene qualcosa di selezionato
         const pranzoBody = document.getElementById('pranzo-body');
         if (pranzoBody && pranzoBody.querySelector('input[type="checkbox"]:checked')) setPranzoOpen(true);
+        aggiornaBlocchiOrari();
 
         // 6) Diario sintomi
         clickMatchingButton('evacuazione', stato.evacuazione);
