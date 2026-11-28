@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Checklist Piano Nutrizionale & Diario Sintomi</title>
+    <title>LUUUZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -271,6 +272,8 @@
         .range-btn.active { background: #e8f8f5; border-color: var(--accent); color: #1b8744; }
         .peso-summary { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; text-align: center; }
 
+        .test-mode-note { margin: 0 0 12px; padding: 8px 11px; border-radius: 9px; background: #fff8e6; color: #80621c; font-size: .72rem; font-weight: 700; letter-spacing: .035em; text-align: center; }
+        .btn-cloud:disabled { pointer-events:none; }
         #auth-overlay {
             display: flex; position: fixed; inset: 0; background: rgba(44, 62, 80, 0.94);
             z-index: 3000; align-items: center; justify-content: center; padding: 20px;
@@ -286,6 +289,71 @@
         #user-bar { display: none; justify-content: center; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.8rem; color: var(--text-muted); }
         #user-bar button { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 0.75rem; color: var(--text-muted); }
 
+        /* Punti, livelli e sorprese — palette blu notte + senape */
+        :root {
+            --navy: #1F2D3D; --navy-2: #34475C; --navy-soft: #B5C2D0;
+            --senape: #D4A72C; --senape-l: #E3BE52; --senape-p: #F6EDCC; --senape-d: #5C4610; --senape-m: #A07D1C;
+        }
+        .liv-box { background: var(--navy); border-radius: 12px; padding: 14px 16px; color: #fff; }
+        .liv-top { display: flex; align-items: center; gap: 12px; }
+        .medaglia { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.75); flex: 0 0 auto; }
+        .medaglia svg { width: 26px; height: 26px; }
+        .liv-sub { font-size: 0.75rem; color: var(--navy-soft); }
+        .liv-nome { font-size: 1.2rem; font-weight: 700; }
+        .liv-pt { text-align: right; }
+        .liv-pt .n { font-size: 1.25rem; font-weight: 800; color: var(--senape-l); }
+        .liv-bar { height: 8px; background: var(--navy-2); border-radius: 4px; margin-top: 12px; overflow: hidden; }
+        .liv-bar > div { height: 100%; background: var(--senape); border-radius: 4px; transition: width 0.6s ease; }
+        .liv-range { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--navy-soft); margin-top: 6px; }
+        .sorpresa-box { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
+        .sorpresa-box.pronta { border: 2px solid var(--senape); background: #fffbef; }
+        .ico-tondo { width: 46px; height: 46px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex: 0 0 auto; }
+        .barra { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+        .barra > div { height: 100%; background: var(--senape); border-radius: 4px; transition: width 0.6s ease; }
+        .btn-sorpresa { background: var(--navy); color: var(--senape-l); border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+        .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .metric { background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+        .metric .l { font-size: 0.75rem; color: var(--text-muted); }
+        .metric .v { font-size: 1.35rem; font-weight: 800; color: var(--navy); display: inline-block; }
+        .pulse { animation: pulse 0.5s ease; }
+        @keyframes pulse { 50% { transform: scale(1.2); } }
+        .settimana { display: flex; justify-content: space-between; }
+        .giorno { text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+        .pallino { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 800; margin-bottom: 3px; background: var(--bg); color: transparent; }
+        .pallino.on { background: var(--navy); color: var(--senape-l); }
+        .pallino.oggi { border: 2px dashed var(--senape); color: var(--senape-m); background: transparent; }
+        .riga-box { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem; }
+        .pesi { display: flex; gap: 4px; }
+        .peso-ico { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg); color: #b8c0c8; }
+        .peso-ico.on { background: var(--navy); color: var(--senape-l); }
+        .peso-ico svg { width: 16px; height: 16px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--senape-p); color: var(--senape-d); font-weight: 600; }
+        .chip.meno { background: #eef0f2; color: var(--text-muted); }
+        .livelli { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+        .livello { text-align: center; font-size: 0.7rem; color: var(--text-muted); line-height: 1.3; }
+        .livello .medaglia { width: 40px; height: 40px; margin: 0 auto 4px; border: none; }
+        .livello .medaglia svg { width: 22px; height: 22px; }
+        .livello.attuale { color: var(--navy); font-weight: 700; }
+        .livello.attuale .medaglia { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--senape); }
+        .livello.bloccato .medaglia { background: var(--bg); color: #b8c0c8; font-size: 1rem; }
+        .punti-details { margin-top: 10px; font-size: 0.88rem; }
+        .punti-details summary { cursor: pointer; color: var(--navy); font-weight: 600; padding: 4px 0; }
+        .punti-details ul { list-style: none; padding: 0; margin: 6px 0 0 0; }
+        .punti-details li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+        .sorpresa-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); }
+        .btn-x { background: none; border: none; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; padding: 2px 6px; }
+        .add-row { display: flex; gap: 6px; margin-top: 10px; }
+        .add-row input { flex: 1; min-width: 0; padding: 7px 8px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.85rem; }
+        .add-row button { background: var(--navy); color: var(--senape-l); border: none; border-radius: 6px; padding: 7px 12px; font-weight: 700; cursor: pointer; }
+        #reveal { display: none; position: fixed; inset: 0; background: rgba(31, 45, 61, 0.94); z-index: 2500; align-items: center; justify-content: center; flex-direction: column; color: #fff; text-align: center; padding: 24px; }
+        #reveal .box { font-size: 4.5rem; }
+        #reveal .box.shake { animation: shake 0.4s ease 3; }
+        @keyframes shake { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+        #reveal .titolo { font-size: 1.5rem; font-weight: 800; color: var(--senape-l); margin-top: 14px; min-height: 2rem; }
+        .coriandolo { position: fixed; top: -14px; width: 8px; height: 13px; z-index: 2600; pointer-events: none; animation: cade linear forwards; }
+        @keyframes cade { to { transform: translateY(110vh) rotate(720deg); } }
+
         .print-summary-container { display: none; }
         @media print {
             body { background: white !important; padding: 0 !important; margin: 0 !important; }
@@ -299,11 +367,511 @@
             .print-summary-container li { font-size: 0.85rem; padding: 1px 0; }
             .print-summary-container .notes-box { font-size: 0.85rem; font-style: italic; background: #fafafa; border: 1px dashed #ccc; padding: 6px; border-radius: 4px; margin-top: 4px; }
         }
-    </style>
+    
+        /* ===== UX V2: mobile-first wellness layout ===== */
+        body { background:#f5f6f7; padding:16px 14px 104px; }
+        .container { max-width:680px; }
+        header { text-align:left; margin:4px 2px 14px; }
+        h1 { font-size:1.55rem; letter-spacing:-0.02em; margin-bottom:2px; }
+        .subtitle { font-size:.82rem; }
+        #user-bar { justify-content:flex-start; margin-top:7px; }
+        .summary-sticky { top:calc(8px + env(safe-area-inset-top,0px)); margin-bottom:14px; }
+        .summary-bar { border-radius:14px 14px 0 0; padding:11px 12px; box-shadow:0 6px 18px rgba(31,45,61,.12); }
+        .summary-item { min-width:0; }
+        .summary-value { font-size:.98rem; }
+        .summary-label { font-size:.62rem; }
+        .target-note { border-radius:0 0 14px 14px; font-size:.69rem; }
+        .card { border:0; border-radius:16px; padding:18px; margin-bottom:12px; box-shadow:0 2px 12px rgba(31,45,61,.055); }
+        .card-header { border-bottom:1px solid #edf0f2; padding-bottom:11px; margin-bottom:13px; }
+        .card-title { font-size:1.02rem; }
+        .section-subtitle { font-size:.72rem; letter-spacing:.55px; margin-top:17px; }
+        label.check-item { padding:9px 0; gap:11px; line-height:1.35; }
+        label.check-item input[type="checkbox"] { width:20px; height:20px; flex:0 0 auto; }
+        .button-group { gap:7px; }
+        .btn-option { min-height:42px; padding:10px 9px; border-radius:10px; }
+        .stepper-item { padding:9px 0; }
+        .stepper-btn { width:34px; height:34px; }
+        .meal-lock-note { display:none; margin:10px 0 0; padding:12px 13px; border:0; background:#f1f3f5; border-radius:11px; font-size:.82rem; }
+        .card.meal-locked .card-header { opacity:.72; }
+        .card.meal-locked .card-title { opacity:1; }
+        .card.meal-locked .card-meta { color:#8a929a; }
+        .card.meal-locked .meal-lock-note { display:block; }
+        /* La barra delle sezioni resta sempre sotto l'intero riepilogo macro, anche quando
+           la riga dei target va su due righe. L'altezza viene aggiornata via JS. */
+        .ux-nav { position:sticky; top:calc(var(--summary-stack-height, 116px) + env(safe-area-inset-top,0px)); z-index:90; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:rgba(245,246,247,.94); backdrop-filter:blur(12px); padding:5px; margin:0 -2px 12px; border-radius:14px; border:1px solid rgba(220,224,228,.8); }
+        .ux-tab { border:0; background:transparent; color:#69737d; padding:9px 6px; border-radius:10px; font-family:inherit; font-size:.78rem; font-weight:600; line-height:1.2; cursor:pointer; position:relative; }
+        .ux-tab.active { background:#fff; color:#1f2d3d; box-shadow:0 2px 8px rgba(31,45,61,.08); }
+        .ux-tab-badge { position:absolute; top:4px; right:12%; width:7px; height:7px; border-radius:50%; background:var(--senape); box-shadow:0 0 0 2px #fff; display:none; }
+        .ux-tab-badge.visible { display:block; }
+
+        /* Striscia motivazionale compatta, sempre visibile nella sezione Oggi */
+        .today-points-strip { display:flex; align-items:center; gap:10px; min-height:48px; margin:0 2px 12px; padding:9px 11px; background:#fff; border-radius:13px; box-shadow:0 2px 10px rgba(31,45,61,.045); }
+        .today-points-medal { width:32px; height:32px; border-radius:50%; background:var(--navy); color:var(--senape-l); display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:.9rem; font-weight:800; }
+        .today-points-copy { flex:1; min-width:0; line-height:1.1; }
+        .today-points-medal svg { width:20px; height:20px; }
+        .today-points-level { font-size:.7rem; color:#8a929a; text-transform:uppercase; letter-spacing:.45px; font-weight:700; }
+        .today-points-value { font-size:.92rem; color:var(--navy); font-weight:800; margin-top:2px; }
+        .today-points-gift { display:none; border:0; background:#fffbef; color:var(--senape-d); width:34px; height:34px; border-radius:10px; font-size:1.05rem; cursor:pointer; }
+        .today-points-gift.visible { display:flex; align-items:center; justify-content:center; }
+        .today-points-streak { font-size:.72rem; color:#69737d; white-space:nowrap; }
+        /* Peso: controllo compatto +/- al posto del selettore verticale */
+        .weight-stepper { display:flex; align-items:center; justify-content:center; gap:22px; padding:12px 10px; background:#f6f7f8; border-radius:14px; }
+        .weight-stepper button { width:42px; height:42px; border:0; border-radius:50%; background:#fff; color:var(--primary); font-size:1.55rem; font-weight:500; box-shadow:0 2px 8px rgba(31,45,61,.08); }
+        .weight-stepper-value { min-width:105px; text-align:center; color:var(--primary); font-size:1.65rem; font-weight:800; letter-spacing:-.6px; }
+        .weight-stepper-value small { font-size:.75rem; color:#89939c; font-weight:600; }
+        #weight-picker { display:none !important; }
+        .weight-stepper-value { cursor:pointer; }
+        .weight-stepper.non-registrato .weight-stepper-value { color:#a8b1b9; }
+        .peso-stato { font-size:.76rem; color:#8a929a; text-align:center; margin-top:7px; }
+        .peso-stato.ok { color:#27845c; font-weight:600; }
+        .meal-card-collapsible .meal-content { overflow:hidden; transition:max-height .22s ease, opacity .18s ease; }
+        .meal-card-collapsible.is-collapsed .meal-content { display:none !important; }
+        .meal-card-collapsible .card-header { display:flex; align-items:center; cursor:pointer; }
+        .meal-card-collapsible .meal-status { margin-left:auto; padding-left:8px; color:#87919a; font-size:.72rem; font-weight:600; text-align:right; }
+        .meal-card-collapsible.is-complete .meal-status { color:#27845c; }
+        .meal-card-collapsible .meal-confirm { display:block; width:100%; margin-top:14px; padding:12px; border:0; border-radius:11px; background:var(--navy); color:#fff; font-family:inherit; font-size:.86rem; font-weight:600; }
+        .meal-card-collapsible .meal-chevron { margin-left:8px; color:#89939c; }
+        .meal-card-collapsible.is-collapsed .meal-chevron { transform:rotate(-90deg); }
+        /* OGGI — home operativa, gerarchia e ritmo mobile */
+        .today-hero { padding:8px 3px 14px; margin:0 2px 2px; }
+        .today-eyebrow { color:#8a929a; font-size:.7rem; font-weight:750; letter-spacing:1.15px; text-transform:uppercase; }
+        .today-date { color:var(--primary); font-size:1.48rem; line-height:1.15; font-weight:800; letter-spacing:-.55px; margin-top:4px; }
+        .today-weightline { display:flex; align-items:baseline; gap:7px; margin-top:8px; color:#737d87; font-size:.8rem; }
+        .today-weightline strong { color:var(--primary); font-size:1rem; font-weight:750; }
+        .today-macro-card { background:#fff; border-radius:16px; padding:15px 16px 13px; margin:0 0 15px; box-shadow:0 3px 14px rgba(31,45,61,.055); }
+        .today-macro-top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+        .today-macro-kcal { color:var(--primary); font-size:1.55rem; font-weight:800; letter-spacing:-.5px; }
+        .today-macro-kcal small { color:#8b949d; font-size:.78rem; font-weight:600; letter-spacing:0; }
+        .today-macro-caption { color:#89929b; font-size:.7rem; font-weight:650; text-transform:uppercase; letter-spacing:.65px; }
+        .today-macro-insight { color:#52606d; font-size:.8rem; line-height:1.35; margin:4px 0 12px; }
+        .today-macro-insight strong { color:var(--primary); }
+        .today-macro-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+        .today-macro-item { min-width:0; }
+        .today-macro-label { display:flex; justify-content:space-between; gap:3px; color:#707b85; font-size:.68rem; font-weight:650; }
+        .today-macro-label strong { color:var(--primary); font-size:.7rem; white-space:nowrap; }
+        .today-macro-track { height:5px; background:#edf0f2; border-radius:9px; overflow:hidden; margin-top:6px; }
+        .today-macro-fill { height:100%; width:0; border-radius:9px; background:#718a9d; transition:width .25s ease; }
+        .today-macro-foot { margin-top:10px; color:#929aa2; font-size:.67rem; }
+        #ux-oggi .card { border:0; border-radius:15px; box-shadow:0 2px 12px rgba(31,45,61,.045); padding:16px; margin-bottom:11px; }
+        #ux-oggi .card-header { border-bottom:1px solid #edf0f2; padding-bottom:10px; margin-bottom:12px; }
+        #ux-oggi .card-title { font-size:1.02rem; letter-spacing:-.2px; }
+        #ux-oggi .card-meta { font-size:.72rem; color:#89939c; }
+        #ux-oggi .section-subtitle { margin:13px 0 7px; font-size:.72rem; letter-spacing:.55px; }
+        #ux-oggi label.check-item { padding:9px 3px; gap:11px; font-size:.9rem; line-height:1.35; border-bottom:1px solid #f1f3f4; }
+        #ux-oggi label.check-item:last-child { border-bottom:0; }
+        #ux-oggi label.check-item input[type="checkbox"] { width:20px; height:20px; flex:0 0 20px; }
+        #ux-oggi .button-group .btn-option { min-height:43px; border-radius:11px; }
+        #ux-oggi #riepilogo-giornata { background:#f7f8f9; box-shadow:none; }
+        #ux-oggi #riepilogo-giornata .card-header { border:0; margin-bottom:4px; }
+        #ux-oggi .today-points-strip { box-shadow:none; background:#f5f6f7; margin:0 2px 13px; }
+        @media (max-width:380px) { .today-macro-grid { gap:7px; } .today-macro-label { font-size:.63rem; } .today-macro-label strong { font-size:.65rem; } }
+
+        .ux-view { display:none; }
+        .ux-view.active { display:block; }
+        .ux-section-label { font-size:.68rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#8a929a; margin:16px 4px 8px; }
+        #sec-punti .liv-box { border-radius:14px; }
+        .action-bar { padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px)); gap:8px; }
+        .btn-action { flex:1; justify-content:center; min-height:44px; border-radius:11px; }
+        @media (min-width:700px){ .ux-tab { font-size:.82rem; } .today-points-strip { margin-left:4px; margin-right:4px; } }
+
+
+        /* Passaggio UX definitivo: navigazione mobile, pasti a schede e check-in */
+        body { padding-bottom: calc(82px + env(safe-area-inset-bottom,0px)); }
+        .ux-nav { position:fixed; top:auto !important; bottom:0; left:0; right:0; z-index:1200; margin:0; padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); border:0; border-top:1px solid #e8ebee; border-radius:16px 16px 0 0; background:rgba(255,255,255,.96); backdrop-filter:blur(16px); box-shadow:0 -4px 18px rgba(31,45,61,.07); }
+        .ux-tab { min-height:44px; font-size:.78rem; }
+        .today-utilities { display:flex; justify-content:flex-end; margin:-7px 2px 12px; }
+        .today-utilities button { border:0; background:transparent; color:#7b8791; font-family:inherit; font-size:.72rem; font-weight:600; padding:6px 2px; }
+        .meal-card-collapsible { transition:box-shadow .2s ease; }
+        .meal-card-collapsible .card-header { min-height:42px; margin:0; padding:0 0 10px; border:0; cursor:pointer; }
+        .meal-card-collapsible.is-collapsed .card-header { padding:0; }
+        .meal-card-collapsible.is-collapsed .meal-content { display:none !important; }
+        .meal-card-collapsible .meal-content { padding-top:10px; }
+        .meal-card-collapsible .meal-status { font-size:.72rem; color:#7a8791; }
+        .meal-card-collapsible.is-complete { background:#fbfdfb; }
+        .meal-card-collapsible.is-complete .meal-status { color:#27845c; }
+        .meal-card-collapsible .meal-confirm { background:#1f2d3d; color:#fff; border-radius:12px; min-height:46px; }
+        #ux-oggi .check-item { position:relative; display:flex; align-items:center; min-height:50px; padding:11px 42px 11px 13px !important; margin:7px 0; border:1px solid #e9edf0 !important; border-radius:12px; background:#fff; gap:10px; }
+        #ux-oggi .check-item:has(input:checked) { border-color:#9fc9b1 !important; background:#f3faf6; }
+        #ux-oggi .check-item input[type=checkbox] { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+        #ux-oggi .check-item:after { content:''; position:absolute; right:14px; width:19px; height:19px; border:1.5px solid #cbd3d9; border-radius:6px; background:#fff; }
+        #ux-oggi .check-item:has(input:checked):after { content:'✓'; display:flex; align-items:center; justify-content:center; border-color:#27845c; background:#27845c; color:#fff; font-size:13px; font-weight:800; }
+        #ux-oggi .check-item span { font-size:.86rem; }
+        .quick-checkin { background:#fff; }
+        .quick-checkin-row { padding:10px 0 12px; border-bottom:1px solid #f0f2f4; }
+        .quick-checkin-row:last-child { border-bottom:0; }
+        .quick-checkin-label { color:#687580; font-size:.75rem; font-weight:750; margin:0 0 8px 2px; }
+        .quick-checkin .button-group { display:grid; grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:7px; }
+        .quick-checkin .btn-option { min-height:42px; border-radius:11px; }
+        .cycle-compact { padding:14px 15px !important; }
+        .cycle-compact .cycle-status { margin-bottom:0; }
+        .cycle-details { margin-top:10px; }
+        .cycle-details summary { color:#6f7b85; font-size:.75rem; font-weight:650; padding:8px 0 2px; cursor:pointer; }
+        .cycle-compact .cycle-phases { gap:5px; }
+        .today-macro-top { flex-direction:row; align-items:center; }
+        .today-macro-top > div:first-child { font-size:.74rem; }
+        .today-macro-kcal { font-size:1rem; color:#8a929a; font-weight:650; }
+        .today-macro-kcal small { font-size:.68rem; }
+        .today-macro-insight { margin:8px 0 12px; font-size:.84rem; }
+        .today-macro-grid { gap:10px; }
+        .prot-row { display:flex; align-items:baseline; gap:8px; margin:8px 0 7px; }
+        .prot-row strong { color:var(--primary); font-size:1.35rem; font-weight:800; letter-spacing:-.4px; }
+        .prot-target { color:#89929b; font-size:.78rem; font-weight:600; }
+        .prot-track { height:8px; margin-top:0; }
+        .prot-track .today-macro-fill { background:#718a9d; }
+        .prot-track .today-macro-fill.ok { background:#27845c; }
+        .macro-alerts:empty { display:none; }
+        .macro-alerts { margin-top:11px; display:flex; flex-direction:column; gap:6px; }
+        .macro-alert { background:#fdecea; color:#a8322a; font-size:.8rem; font-weight:600; padding:7px 10px; border-radius:9px; }
+        .summary-sticky.senza-nota .summary-bar { border-radius:14px; }
+        .summary-sticky.senza-nota .target-note { display:none; }
+        @media (max-width:380px) { .quick-checkin .button-group { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+
+/* =====================================================
+   Palette Figma — rosso e nero
+   (solo aspetto: logica e struttura invariate)
+   ===================================================== */
+:root {
+  color-scheme: dark;
+  --bl-bg: #090A0B; --bl-card: #151719; --bl-card-2: #151719; --bl-sunk: #101213;
+  --bl-line: #353739; --bl-line-2: #45484A;
+  --bl-text: #F5F4F1; --bl-title: #FFFFFF; --bl-muted: #AAA9A6; --bl-soft: #C9C7C2;
+  --bl-red: #E5483F; --bl-red-2: #E5483F; --bl-red-bg: #351C1B; --bl-red-active: #351C1B;
+  --bl-rose: #E8B08B; --bl-rose-l: #E8B08B; --bl-ok: #83958F; --bl-warn: #E9C46A; --bl-over: #FF7A8A;
+  --primary: var(--bl-title); --accent: var(--bl-red); --pink: var(--bl-red);
+  --bg: var(--bl-bg); --card-bg: var(--bl-card); --border: var(--bl-line);
+  --text: var(--bl-text); --text-muted: var(--bl-muted);
+  --navy: #1B1D1F; --navy-2: #45484A; --navy-soft: #C9C7C2;
+  --senape: #E5483F; --senape-l: #E8B08B; --senape-p: #3A2026; --senape-d: #FFFFFF; --senape-m: #E8B08B;
+}
+html { background: var(--bl-bg); }
+body { background: radial-gradient(ellipse at 50% -18%, #090A0B 0, #090A0B 48rem) fixed; color: var(--bl-text); -webkit-font-smoothing: antialiased; }
+header h1 { color: var(--bl-title); letter-spacing: .02em; }
+.subtitle, #user-bar { color: var(--bl-muted); }
+#user-bar button { background: var(--bl-card-2); color: var(--bl-text); border-color: var(--bl-line-2); }
+.test-mode-note { background: #382A1C; color: #E7C88C; }
+#toast { background: var(--bl-red-2); border: 1px solid #FF806B; border-radius: 12px; color: #fff; }
+
+/* Riquadro fisso dei macro */
+.summary-bar { background: #151719; border: 1px solid var(--bl-line-2); box-shadow: 0 10px 28px #0006; }
+.summary-label { color: #C9C7C2; }
+.summary-value { color: var(--bl-ok); }
+.summary-value.val-green { color: var(--bl-ok); }
+.summary-value.val-yellow { color: var(--bl-warn); }
+.summary-value.val-red { color: var(--bl-over); }
+.target-note { background: #2B1110; color: #FFB3BD; border: 1px solid var(--bl-line-2); border-top: 0; }
+
+/* Card */
+.card, #ux-oggi .card, #ux-diario .card, .quick-checkin {
+  background: linear-gradient(155deg, #151719, #151719 72%); border: 1px solid var(--bl-line) !important; box-shadow: 0 9px 24px #0003; }
+.card-header, #ux-oggi .card-header { border-bottom-color: var(--bl-line-2); }
+.card-title, #ux-oggi .card-title { color: #FFFFFF; }
+.card-meta, #ux-oggi .card-meta { color: var(--bl-rose); }
+.section-subtitle, #ux-oggi .section-subtitle { color: var(--bl-soft); }
+.cycle-note, .chart-empty-note, .peso-summary { color: var(--bl-muted); }
+.badge-max { color: #E8A37A; }
+
+/* Home */
+.today-eyebrow { color: var(--bl-muted); }
+.today-date { color: var(--bl-title); }
+.today-weightline { color: var(--bl-muted); }
+.today-weightline strong { color: var(--bl-rose-l); }
+.today-points-strip, #ux-oggi .today-points-strip { background: var(--bl-card-2); border: 1px solid var(--bl-line); box-shadow: none; }
+.today-points-level { color: var(--bl-muted); }
+.today-points-value { color: var(--bl-title); }
+.today-points-streak { color: var(--bl-soft); }
+.today-points-gift { background: var(--bl-red-bg); color: #fff; }
+.today-macro-card { background: linear-gradient(155deg, #151719, #151719 72%); border: 1px solid var(--bl-line); box-shadow: 0 9px 24px #0003; }
+.today-macro-caption, .prot-target, .today-macro-kcal, .today-macro-kcal small { color: var(--bl-muted); }
+.prot-row strong { color: var(--bl-title); }
+.today-macro-track, .prot-track { background: #1F2224; }
+.prot-track .today-macro-fill { background: var(--bl-rose); }
+.prot-track .today-macro-fill.ok { background: var(--bl-ok); }
+.today-utilities button { color: var(--bl-muted); }
+
+/* Pasti */
+.meal-card-collapsible.is-complete { background: linear-gradient(155deg, #151719, #151719 72%); border-color: #5A2622 !important; }
+.meal-card-collapsible .meal-status { color: var(--bl-muted); }
+.meal-card-collapsible.is-complete .meal-status { color: var(--bl-ok); }
+.meal-card-collapsible .meal-chevron { color: var(--bl-muted); }
+.meal-card-collapsible .meal-confirm { background: var(--bl-red-2); color: #fff; }
+.meal-lock-note { background: var(--bl-sunk); color: var(--bl-muted); }
+#ux-oggi .check-item { background: var(--bl-sunk); border-color: var(--bl-line) !important; color: var(--bl-text); }
+#ux-oggi .check-item span { color: var(--bl-text); }
+#ux-oggi .check-item:has(input:checked) { background: var(--bl-red-bg); border-color: var(--bl-red) !important; }
+#ux-oggi .check-item:after { background: var(--bl-card); border-color: #6E6F70; }
+#ux-oggi .check-item:has(input:checked):after { background: var(--bl-red); border-color: var(--bl-red); color: #fff; }
+label.check-item { color: var(--bl-text); }
+label.check-item input[type="checkbox"] { accent-color: var(--bl-red); }
+
+/* Bottoni e controlli */
+.btn-option, #ux-oggi .button-group .btn-option { background: var(--bl-card-2); color: #C9C7C2; border: 1px solid var(--bl-line-2); }
+.btn-option:hover { border-color: var(--bl-red); color: #FFFFFF; }
+.btn-option.active { background: var(--bl-red-active); border-color: var(--bl-red); color: #FFFFFF; box-shadow: inset 0 0 0 1px var(--bl-red); }
+.stepper-btn { background: #1B1D1F; border-color: #B83A33; color: #FFFFFF; }
+.stepper-value, .stepper-label { color: var(--bl-text); }
+.counter-note, .counter-note.val-green, .counter-note.val-yellow, .counter-note.val-red { background: #2B1110; color: #E8B08B; border: 1px solid #5A2622; }
+.counter-note:empty { display: none; }
+.quick-checkin-label { color: var(--bl-soft); }
+.quick-checkin-row { border-bottom-color: var(--bl-line); }
+.description-text { background: #1F1A19; border-left-color: var(--bl-red); color: #DDDDDD; }
+textarea, input, select, .cycle-input-row input[type="date"] { color-scheme: dark; background: var(--bl-sunk); color: #FFFFFF; border: 1px solid var(--bl-line-2); }
+textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px #E5483F26; outline: none; }
+.weight-stepper { background: var(--bl-sunk); border: 1px solid var(--bl-line); }
+.weight-stepper button { background: var(--bl-card-2); color: var(--bl-title); box-shadow: none; border: 1px solid var(--bl-line-2); }
+.weight-stepper-value { color: var(--bl-title); }
+.weight-stepper.non-registrato .weight-stepper-value { color: #6E6F70; }
+.peso-stato { color: var(--bl-muted); }
+.peso-stato.ok { color: var(--bl-ok); }
+
+/* Ciclo */
+.cycle-card { border-left: 3px solid var(--bl-red) !important; }
+.cycle-status { color: var(--bl-title); }
+.cycle-days-badge { background: #351C1B; color: var(--bl-rose-l); }
+.phase-box { background: var(--bl-card-2); border-color: var(--bl-line-2); color: var(--bl-muted); }
+.phase-box.active { background: var(--bl-red-2); border-color: var(--bl-red); color: #fff; }
+.btn-save-period { background: var(--bl-red-2); }
+.cycle-details summary { color: var(--bl-soft); }
+
+/* Progressi e punti */
+.liv-box { background: linear-gradient(120deg, #32151C, #151719 75%); border: 1px solid #5A2622; }
+.liv-sub, .liv-range { color: var(--bl-soft); }
+.liv-nome { color: #FFFFFF; }
+.liv-pt .n { color: var(--bl-rose-l); }
+.liv-bar, .barra { background: #1F2224; }
+.liv-bar > div, .barra > div { background: linear-gradient(90deg, #B83A33, #FF806B); }
+.sorpresa-box { background: #151719; border-color: var(--bl-line-2); }
+.sorpresa-box.pronta { background: #2B1110; border: 1px solid var(--bl-red); }
+.ico-tondo { background: #351C1B; }
+.btn-sorpresa, .add-row button { background: var(--bl-red-2); color: #FFFFFF; }
+.metric { background: var(--bl-sunk); }
+.metric .l { color: var(--bl-muted); }
+.metric .v { color: var(--bl-title); }
+.pallino { background: #1F2224; }
+.pallino.on { background: var(--bl-red-2); color: #fff; }
+.pallino.oggi { border-color: var(--bl-red); color: var(--bl-rose-l); background: transparent; }
+.giorno, .livello { color: var(--bl-muted); }
+.livello.attuale { color: var(--bl-title); }
+.livello.attuale .medaglia { box-shadow: 0 0 0 2px var(--bl-bg), 0 0 0 4px var(--bl-red); }
+.livello.bloccato .medaglia { background: #1F2224; color: #6E6F70; }
+.riga-box { border-color: var(--bl-line-2); color: var(--bl-text); }
+.peso-ico { background: #1F2224; color: #6E6F70; }
+.peso-ico.on { background: var(--bl-red-2); color: #fff; }
+.chip { background: #351C1B; color: #FFFFFF; }
+.chip.meno { background: #1F2224; color: var(--bl-muted); }
+.punti-details summary { color: var(--bl-rose-l); }
+.punti-details li, .sorpresa-item { border-color: var(--bl-line); }
+.range-btn { background: var(--bl-card-2); border-color: var(--bl-line-2); color: #C9C7C2; }
+.range-btn.active { background: var(--bl-red-active); border-color: var(--bl-red); color: #fff; }
+#storico-settimana div { border-color: var(--bl-line) !important; }
+#storico-settimana > div:first-child { color: var(--bl-title) !important; }
+.avg-metric.val-green { color: var(--bl-ok); } .avg-metric.val-yellow { color: var(--bl-warn); } .avg-metric.val-red { color: var(--bl-over); }
+#reveal { background: rgba(16, 13, 14, .95); }
+#reveal .titolo { color: var(--bl-rose-l); }
+
+/* Navigazione in basso */
+.ux-nav { background: #101213F2; border-top: 1px solid var(--bl-line); box-shadow: 0 -4px 18px #0006; }
+.ux-tab { color: #8C8B88; }
+.ux-tab.active { background: var(--bl-red-bg); color: var(--bl-rose-l); box-shadow: none; }
+.ux-tab-badge { background: #FF806B; box-shadow: 0 0 0 2px #101213; }
+
+/* Login */
+#auth-overlay { background: #090A0BF2; }
+.auth-box { background: var(--bl-card-2); color: var(--bl-text); border: 1px solid var(--bl-line-2); }
+.auth-box h2 { color: var(--bl-title); } .auth-box p { color: var(--bl-muted); }
+.btn-auth-login, .btn-auth-signup { background: var(--bl-red-2); color: #fff; }
+#auth-error { color: #F08B99; }
+.action-bar { background: #101213E8; border-top-color: var(--bl-line); }
+.btn-action { background: #1F2224; color: #FFFFFF; }
+.btn-cloud { background: #E5483F; }
+
+/* Card richiudibili compatte */
+.meal-card-collapsible.is-collapsed, .card-toggle.is-collapsed { padding-top: 14px !important; padding-bottom: 14px !important; }
+.meal-card-collapsible.is-collapsed .card-header, .card-toggle.is-collapsed .card-header { border-bottom: 0 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
+.card-toggle .card-header { cursor: pointer; align-items: center; }
+.card-toggle.is-collapsed .toggle-body { display: none; }
+.card-toggle .toggle-status { margin-left: auto; padding-left: 8px; font-size: .72rem; font-weight: 600; color: var(--bl-muted); }
+.card-toggle .card-meta { display: none; }
+#ux-oggi .check-item .badge-max { color: #E8A37A; }
+#ux-oggi #riepilogo-giornata { background: linear-gradient(155deg, #151719, #151719 72%); }
+#riepilogo-list { color: var(--bl-text); }
+.range-btn { white-space: nowrap; }
+.card-toggle .meal-chevron { margin-left: 8px; }
+
+.meal-card-collapsible .meal-chevron { margin-left: 10px; font-size: .9rem; transition: transform .2s; }
+.meal-card-collapsible .meal-status { margin-left: auto; }
+.cycle-details summary { display: none; }
+.cycle-details { margin-top: 12px; }
+
+/* Titolo CAMBIA TUTTO */
+.ct-title { background: #E5483F; border-radius: 16px; padding: 16px 18px 14px; margin: 0 0 4px;
+  font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 700;
+  font-size: 2.35rem; line-height: .95; letter-spacing: .01em; }
+.ct-title > span { display: block; }
+.ct-nero { color: #090A0B; }
+.ct-bianco { color: #FFFFFF; }
+.a-flip { display: inline-block; transform: scaleY(-1); }
+.summary-value.val-yellow { color: #FFFFFF; }
+
+.summary-value, .summary-value.val-green, .summary-value.val-yellow { color: #FFFFFF; }
+.summary-value.val-red { color: #FF806B; }
+.prot-track .today-macro-fill { background: #E5483F; }
+.today-weightline strong { color: #FFFFFF; }
+.ct-title { font-size: 2.6rem; letter-spacing: .06em; padding: 18px 18px 16px; }
+
+/* ===== Rifinitura dalla proposta Figma (rosso e nero) ===== */
+body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: #090A0B; }
+.brand-kicker { display: block; color: #AAA9A6; font-size: .64rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.brand-title { margin: 2px 0 0; font: 700 1.85rem/1.1 "Inter Tight", "Inter", sans-serif; letter-spacing: -.01em; color: #F5F4F1; }
+.today-date, .card-title, .liv-nome, .prot-row strong, .metric .v, .weight-stepper-value { font-family: "Inter Tight", "Inter", sans-serif; letter-spacing: -.02em; }
+.card, #ux-oggi .card, #ux-diario .card, .quick-checkin, .today-macro-card, .meal-card-collapsible.is-complete, #ux-oggi #riepilogo-giornata {
+  background: #151719 !important; border: 1px solid #353739 !important; box-shadow: 0 10px 36px rgba(0,0,0,.36); }
+/* riquadro macro con divisori */
+.summary-bar { background: #151719; border-color: #353739; }
+.summary-item + .summary-item { border-left: 1px solid #353739; }
+.summary-value, .summary-value.val-green, .summary-value.val-yellow { color: #F5F4F1; font-weight: 800; }
+.summary-value.val-red { color: #FF806B; }
+.target-note { background: #2B1110; color: #FF806B; border-color: #5A2622; }
+/* striscia livello come nel Figma: senza riquadro, con linee sopra e sotto */
+.today-points-strip, #ux-oggi .today-points-strip { background: transparent; border: 0; border-top: 1px solid #353739; border-bottom: 1px solid #353739; border-radius: 0; padding: 10px 3px; }
+.today-points-streak { color: #E8B08B; }
+/* medaglie esagonali */
+.medaglia, .today-points-medal { border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+.medaglia { width: 44px; height: 48px; }
+.livello .medaglia { width: 35px; height: 39px; }
+.livello { opacity: .68; }
+.livello.attuale { opacity: 1; color: #F5F4F1; }
+.livello.bloccato .medaglia { background: #1F2224; color: #6E6F70; }
+/* hero del livello */
+.liv-box { background: #2B1110 !important; border: 1px solid #5A2622 !important; }
+.liv-bar { background: rgba(255,255,255,.22); }
+.liv-bar > div { background: #FFFFFF; }
+.barra > div, .prot-track .today-macro-fill { background: #E5483F; }
+.prot-track .today-macro-fill.ok { background: #83958F; }
+/* selezioni e bottoni */
+#ux-oggi .check-item { background: transparent; border-color: #353739 !important; }
+#ux-oggi .check-item:has(input:checked) { background: #351C1B; border-color: #E5483F !important; }
+#ux-oggi .check-item:has(input:checked):after { background: #E5483F; border-color: #E5483F; color: #090A0B; }
+.btn-option.active { background: #351C1B; border-color: #E5483F; color: #E5483F; box-shadow: none; }
+.meal-card-collapsible .meal-confirm, .btn-sorpresa, .add-row button, .btn-save-period { background: #E5483F; color: #090A0B; font-weight: 800; }
+.meal-card-collapsible.is-complete .meal-status, .peso-stato.ok { color: #83958F; }
+.chip { background: #351C1B; color: #E5483F; }
+.chip.meno { background: rgba(53,55,57,.55); color: #AAA9A6; }
+.pallino.on { background: #83958F; color: #151719; }
+.pallino.oggi { border: 1.5px dashed #E5483F; color: #E5483F; }
+.peso-ico.on { background: #E5483F; color: #151719; }
+.ux-nav { background: rgba(21,23,25,.95); border-top-color: #353739; }
+.ux-tab.active { background: #351C1B; color: #E5483F; }
+.ux-tab-badge { background: #E5483F; }
+.cycle-days-badge { background: #351C1B; color: #E8B08B; }
+.phase-box.active { background: #E5483F; border-color: #E5483F; color: #090A0B; }
+.cycle-card { border-left: 3px solid #E5483F !important; }
+#toast { background: #E5483F; color: #090A0B; border: 0; font-weight: 600; }
+
+/* ===== Template e icone dalla proposta Figma ===== */
+.ico { width: 20px; height: 20px; display: block; }
+.overline { display: inline-block; color: #AAA9A6; font-size: .64rem; line-height: 1.2; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; text-decoration: overline; text-underline-offset: 2px; margin-bottom: 2px; }
+.overline-light { color: #E8B08B; margin-bottom: 8px; }
+.card-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.metric-number { color: #E5483F; font: 700 1.6rem/1 "Inter Tight", "Inter", sans-serif; white-space: nowrap; }
+.metric-number small { color: #AAA9A6; font: 600 .72rem "Inter", sans-serif; }
+.today-macro-card .prot-track { margin-top: 13px; height: 7px; }
+.accent-num { color: #E5483F; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.accent-num.big { font: 700 1.45rem "Inter Tight", "Inter", sans-serif; }
+/* barra in basso */
+.ux-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; font-size: .68rem; }
+.ux-tab .ico { width: 21px; height: 21px; }
+.ux-tab-badge { top: 5px; right: 30%; }
+/* data e peso sulla stessa riga */
+.today-hero { display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 3px 16px; }
+.today-weightline { flex-direction: column; align-items: flex-end; gap: 0; margin: 0 0 2px; }
+.today-weightline span { font-size: .66rem; }
+.today-weightline strong { font: 700 1.3rem "Inter Tight", "Inter", sans-serif; }
+/* striscia livello */
+.today-points-level { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .7rem; }
+.today-points-streak { display: grid; grid-template-columns: auto auto; column-gap: 3px; align-items: center; color: #E8B08B; }
+.today-points-streak .ico { width: 16px; height: 16px; grid-row: span 2; }
+.today-points-streak strong { font-size: .9rem; line-height: 1; color: #E8B08B; }
+.today-points-streak span { grid-column: 2; font-size: .6rem; color: #AAA9A6; line-height: 1; }
+.today-points-gift .ico { width: 18px; height: 18px; color: #E5483F; }
+/* card pasto */
+.meal-text { display: flex; flex-direction: column; min-width: 0; }
+.meal-card-collapsible .meal-status { display: flex; align-items: center; gap: 7px; font-size: .68rem; font-weight: 700; color: #83958F; }
+.check-circle { width: 24px; height: 24px; border-radius: 50%; background: #83958F; color: #151719; display: grid; place-items: center; }
+.check-circle .ico { width: 14px; height: 14px; stroke-width: 3; }
+.meal-card-collapsible .meal-chevron { color: #AAA9A6; margin-left: 10px; transform: rotate(0deg); }
+.meal-card-collapsible .meal-chevron .ico { width: 18px; height: 18px; }
+.meal-card-collapsible.is-collapsed .meal-chevron { transform: rotate(-90deg); }
+.meal-card-collapsible.is-complete.is-collapsed .meal-chevron { display: none; }
+.meal-card-collapsible.meal-locked .overline { color: #6E6F70; }
+/* riquadri Acqua ed Extra */
+.tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
+.tile-grid > .card { margin-bottom: 0 !important; min-width: 0; }
+.tile-grid > .card:not(.is-collapsed) { grid-column: 1 / -1; }
+.card-toggle .card-header { display: flex; align-items: center; gap: 10px; }
+.toggle-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.toggle-text .card-title { font-size: .92rem !important; }
+.card-toggle .toggle-status { margin: 1px 0 0; padding: 0; font-size: .68rem; color: #AAA9A6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toggle-icon { color: #E5483F; flex: 0 0 auto; }
+.card-toggle .meal-chevron { color: #AAA9A6; margin-left: 0; }
+.card-toggle .meal-chevron .ico { width: 16px; height: 16px; }
+.card-toggle.is-collapsed .meal-chevron { transform: rotate(-90deg); }
+.tile-grid > .card-toggle.is-collapsed .meal-chevron { display: none; }
+/* Progressi */
+#sec-punti { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.liv-top { align-items: center; }
+.liv-nome { font: 700 1.3rem "Inter Tight", "Inter", sans-serif; }
+.liv-pt .n { font: 700 1.3rem "Inter Tight", "Inter", sans-serif; color: #F5F4F1; }
+.livelli { padding: 12px 4px 16px; }
+.livello .medaglia svg { width: 14px; height: 14px; }
+.medaglia svg { width: 18px; height: 18px; }
+.sorpresa-box, .sub-card { background: #151719; border: 1px solid #353739; border-radius: 16px; padding: 15px; margin-top: 10px; }
+.ico-tondo { width: 40px; height: 40px; border-radius: 12px; background: #351C1B; color: #E5483F; }
+.ico-tondo .ico { width: 20px; height: 20px; }
+.sorpresa-tit { color: #F5F4F1; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
+.sub-card .settimana { margin-top: 14px; }
+.pallino { width: 30px; height: 30px; border: 1px solid #353739; background: transparent; color: #AAA9A6; font-size: .62rem; }
+.pallino .ico { width: 14px; height: 14px; stroke-width: 3; }
+.pallino.on { background: #83958F; border-color: #83958F; color: #151719; }
+.pallino.oggi { border: 1.5px dashed #E5483F; color: #E5483F; font-weight: 800; }
+.workout-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; margin-top: 13px; padding-top: 11px; border-top: 1px solid #353739; font-size: .74rem; color: #AAA9A6; }
+.workout-row small { font-size: .66rem; }
+.peso-ico { width: 26px; height: 26px; border-radius: 8px; background: #090A0B; color: #6E6F70; }
+.peso-ico .ico { width: 16px; height: 16px; }
+.peso-ico.on { background: #E5483F; color: #151719; }
+.section-title-row { display: flex; align-items: center; justify-content: space-between; margin: 18px 2px 8px; }
+.section-title-row .card-title { font-size: 1.1rem; }
+#sec-punti .section-subtitle { margin-left: 2px; }
+#sec-punti > .riga-box, #sec-punti > details, #sec-punti > .cycle-note { margin-left: 0; }
+#sec-punti > .riga-box { background: #151719; border-radius: 16px; padding: 14px 15px; }
+
+.metric-grid[hidden] { display: none !important; }
+.today-date { font-size: 1.4rem; white-space: nowrap; }
+.today-weightline { max-width: 42%; text-align: right; }
+.today-weightline strong { font-size: 1.15rem; white-space: nowrap; }
+.meal-card-collapsible.is-collapsed .meal-lock-note { display: none !important; }
+    
+/* Login: barra Salva sopra la navigazione */
+.action-bar { bottom: calc(62px + env(safe-area-inset-bottom,0px)) !important; padding: 8px 14px !important; z-index: 1100; border-radius: 14px 14px 0 0; }
+body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important; }
+/* Fasi del ciclo: toccabili */
+.phase-box { cursor: pointer; transition: border-color .15s; }
+.phase-box.viewing:not(.active) { border-color: #E5483F; color: #F5F4F1; }
+.cycle-hint { font-size: .72rem; color: #AAA9A6; margin: 8px 2px 2px; }
+#cycle-advice b { color: #F5F4F1; font-style: normal; }
+</style>
 </head>
 <body>
 
 <div id="toast"></div>
+
+<div id="reveal" onclick="chiudiReveal()">
+    <div class="box" id="reveal-box">🎁</div>
+    <div id="reveal-sub" style="opacity:0.85; margin-top:10px;"></div>
+    <div class="titolo" id="reveal-titolo"></div>
+    <div style="margin-top:28px; font-size:0.8rem; opacity:0.7;">Tocca per chiudere</div>
+</div>
 
 <div id="auth-overlay">
     <div class="auth-box">
@@ -320,8 +888,7 @@
 <div class="container" id="main-app" style="display:none;">
 
     <header>
-        <h1>Checklist Piano Nutrizionale</h1>
-        <div class="subtitle">Monitoraggio Giornaliero, Ciclo e Cloud Sync</div>
+        <span class="brand-kicker">Diario personale</span><h1 class="brand-title">LUUUZ</h1>
         <div id="user-bar">
             <span>Accesso come <strong id="user-email-label"></strong></span>
             <button type="button" onclick="effettuaLogout()">Esci</button>
@@ -348,6 +915,71 @@
             </div>
         </div>
         <div class="target-note" id="target-note">Target giorno: proteine 80-85g · carboidrati 160-165g · grassi ~45g</div>
+    </div>
+
+    <div class="card" id="sec-punti">
+        <div class="liv-box">
+            <span class="overline overline-light">Il tuo percorso</span>
+            <div class="liv-top">
+                <div class="medaglia" id="liv-medaglia"></div>
+                <div style="flex:1;">
+                    <div class="liv-nome" id="liv-nome">Livello Bronzo</div>
+                    <div class="liv-sub" id="liv-num"></div>
+                </div>
+                <div class="liv-pt"><span class="n" id="punti-totale">…</span> <span class="liv-sub">pt</span></div>
+            </div>
+            <div class="liv-bar"><div id="liv-bar" style="width:0%"></div></div>
+            <div class="liv-range"><span id="liv-da"></span><span id="liv-a"></span></div>
+        </div>
+
+        <div class="livelli" id="livelli"></div>
+
+        <div class="sorpresa-box" id="sorpresa-box">
+            <div class="ico-tondo" id="sorpresa-ico"></div>
+            <div style="flex:1; min-width:0;">
+                <span class="overline">Premio a sorpresa</span>
+                <div id="sorpresa-testo" class="sorpresa-tit"></div>
+                <div class="barra"><div id="sorpresa-bar" style="width:0%"></div></div>
+            </div>
+            <button type="button" class="btn-sorpresa" id="btn-sorpresa" style="display:none;" onclick="apriSorpresa()">Apri</button>
+        </div>
+
+        <div class="metric-grid" hidden>
+            <div class="metric"><div class="l">Oggi</div><div class="v" id="punti-oggi">0</div></div>
+            <div class="metric"><div class="l">Giorni in fila</div><div class="v">🔥 <span id="punti-serie">0</span></div></div>
+        </div>
+
+        <div class="sub-card">
+            <div class="card-heading"><div><span class="overline">Costanza</span><div class="card-title">La tua serie</div></div><strong class="accent-num" id="serie-num">0 giorni</strong></div>
+            <div class="settimana" id="settimana"></div>
+            <div class="workout-row"><span>Allenamenti <small>· a 4 bonus +25</small></span><div class="pesi" id="allenamenti-ico"></div><strong class="accent-num" id="allenamenti-num">0/4</strong></div>
+        </div>
+
+        <div class="section-title-row"><span class="card-title">Punti di oggi</span><strong class="accent-num big" id="punti-oggi-tot">+0</strong></div>
+        <div class="chips" id="punti-chips"></div>
+
+        <div class="section-subtitle">Traguardo</div>
+        <div class="riga-box" style="display:block; margin-top:0;">
+            <div style="display:flex; justify-content:space-between;"><span>🏁 54 kg · media 7 giorni</span><strong id="traguardo-val">–</strong></div>
+            <div class="barra" style="margin-top:8px;"><div id="traguardo-bar" style="width:0%"></div></div>
+            <div id="traguardo-nota" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;"></div>
+        </div>
+
+
+        <details class="punti-details">
+            <summary>Le tue sorprese</summary>
+            <div id="sorprese-lista"></div>
+            <div class="add-row">
+                <input type="text" id="sorpresa-nome" placeholder="Nuova sorpresa">
+                <button type="button" onclick="aggiungiSorpresaDaForm()">+</button>
+            </div>
+            <div class="cycle-note" id="sorprese-storage-note"></div>
+        </details>
+        <details class="punti-details">
+            <summary>Sorprese vinte</summary>
+            <ul id="estrazioni-lista"></ul>
+        </details>
+        <div class="cycle-note">I punti di oggi diventano definitivi quando salvi nel Cloud. Una giornata vale per la serie da 20 punti in su.</div>
     </div>
 
     <div class="card">
@@ -390,21 +1022,19 @@
             <div class="phase-box" id="phase-o">Ovulazione<br><small>G14-16</small></div>
             <div class="phase-box" id="phase-l">Luteale<br><small>G17-29</small></div>
         </div>
+        <div class="cycle-hint">Tocca una fase per leggerne la descrizione</div>
         <div class="cycle-note" id="cycle-advice">Inserisci la data di inizio dell'ultimo ciclo per attivare il monitoraggio.</div>
     </div>
 
     <div class="card" id="sec-colazione">
         <div class="card-header">
             <span class="card-title">Colazione</span>
-            <span class="card-meta">~280-350 kcal</span>
         </div>
         <div class="section-subtitle">A casa — scegli 1 opzione</div>
         <div class="checkbox-group">
             <label class="check-item"><input type="checkbox" data-kcal="340" data-prot="20" data-carb="35" data-fatg="12" name="colazione"><span>Pane 50-60g + 2 Uova + Kiwi / Mirtilli / Banana</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="330" data-prot="22" data-carb="30" data-fatg="10" name="colazione"><span>French Toast: Pane 60g + 1 Uovo + Albume 120-150g + Marmellata 20g</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="300" data-prot="20" data-carb="40" data-fatg="6" name="colazione"><span>Pane 60g + Marmellata 20g + 1 Uovo + Albume 150g</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="350" data-prot="18" data-carb="45" data-fatg="10" data-formaggio="true" name="colazione"><span>Pane 60-80g + Ricotta di capra 100g + Marmellata 15-20g <span class="badge-max">(max 1×/settimana)</span></span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="340" data-prot="10" data-carb="49" data-fatg="12" name="colazione"><span>Pane 60g + Crema di arachidi 20g + Marmellata 25g</span></label>
         </div>
         <div class="section-subtitle">Fuori (sostituisce quella di casa)</div>
         <div class="checkbox-group">
@@ -415,11 +1045,10 @@
     <div class="card" id="sec-minipasto-pt">
         <div class="card-header">
             <span class="card-title">Spuntino</span>
-            <span class="card-meta">Pre-PT o quando serve</span>
         </div>
         <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="100" data-prot="1" data-carb="25" data-fatg="0" name="minipasto-carb"><span>Banana <span class="badge-max">(pre-PT)</span></span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="116" data-prot="3" data-carb="20" data-fatg="3" name="minipasto-carb"><span>Crackers, un pacchetto <span class="badge-max">(pre-PT)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="100" data-prot="1" data-carb="25" data-fatg="0" name="minipasto-carb"><span>Banana</span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="116" data-prot="3" data-carb="20" data-fatg="3" name="minipasto-carb"><span>Crackers, un pacchetto</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="4" data-carb="15" data-fatg="12" id="check-noci"><span>Noci 25g + frutta <span class="badge-max">(2-3×/settimana)</span></span></label>
         </div>
         <div id="noci-counter" class="counter-note"></div>
@@ -427,10 +1056,9 @@
 
     <div class="card" id="sec-pranzo">
         <div class="card-header toggleable" id="pranzo-header">
-            <span class="card-title">Pranzo <span class="chevron" id="pranzo-chevron">▸</span></span>
-            <span class="card-meta">Facoltativo</span>
+            <span class="card-title">Pranzo</span>
         </div>
-        <div class="meal-lock-note" id="pranzo-lock-note">🔒 Il pranzo si apre alle 12:00</div>
+        <div class="meal-lock-note" id="pranzo-lock-note">🔒 Il pranzo si apre alle 12:30</div>
         <div id="pranzo-body" style="display:none;">
             <div class="section-subtitle">Al lavoro — scegli 1 opzione</div>
             <div class="checkbox-group">
@@ -472,7 +1100,6 @@
     <div class="card" id="sec-cena">
         <div class="card-header">
             <span class="card-title">Cena</span>
-            <span class="card-meta">~480-520 kcal | ~33g prot</span>
         </div>
         <div class="meal-lock-note" id="cena-lock-note">🔒 La cena si apre alle 19:00</div>
         <div id="cena-body">
@@ -621,6 +1248,13 @@
             <button type="button" class="btn-option" onclick="selectOption(this)">Sì (Autonomo)</button>
         </div>
 
+        <div class="section-subtitle">Pianoforte</div>
+        <div class="button-group" data-group="pianoforte">
+            <button type="button" class="btn-option" onclick="selectOption(this)">Sì</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">No</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">Lezione</button>
+        </div>
+
         <div class="section-subtitle">Qualità del Sonno</div>
         <div class="button-group" data-group="sonno">
             <button type="button" class="btn-option" onclick="selectOption(this)">Scarso</button>
@@ -636,10 +1270,13 @@
         </div>
 
         <div class="section-subtitle">Peso del Mattino (kg)</div>
-        <div class="picker-container">
-            <div class="picker-selection-highlight"></div>
-            <div class="picker-list" id="weight-picker" onscroll="handlePickerScroll()"></div>
+        <div class="weight-stepper" aria-label="Seleziona il peso">
+            <button type="button" id="weight-minus" aria-label="Diminuisci peso">−</button>
+            <div class="weight-stepper-value"><span id="weight-stepper-value">56,0</span> <small>kg</small></div>
+            <button type="button" id="weight-plus" aria-label="Aumenta peso">+</button>
         </div>
+        <div class="peso-stato" id="peso-stato"></div>
+        <div class="picker-list" id="weight-picker"></div>
 
         <div class="section-subtitle">Note / Altri Sintomi</div>
         <textarea id="diary-notes" placeholder="Inserisci note su energia, alimentazione o altri sintomi..."></textarea>
@@ -751,12 +1388,37 @@
     // ==========================================
     // AUTENTICAZIONE
     // ==========================================
+    // MODALITÀ PROVA: accesso sospeso temporaneamente per test su smartphone.
+    // I dati vengono conservati solo in locale; nessuna operazione Cloud è eseguita.
+    const MODALITA_PROVA = false;
     let currentUser = null;
     let appInitialized = false;
 
-    document.addEventListener('DOMContentLoaded', () => { bootstrapAuth(); });
+    document.addEventListener('DOMContentLoaded', () => { bootstrapAuth(); document.addEventListener('change', e => { if (e.target.matches('input, textarea, select')) setTimeout(() => { if (!window._ripristinoInCorso && typeof salvaBozza==='function') salvaBozza(); }, 0); }); document.addEventListener('input', e => { if (e.target.matches('textarea')) { if (window._salvaBozzaDebounced) window._salvaBozzaDebounced(); } }); });
 
     async function bootstrapAuth() {
+        if (MODALITA_PROVA) {
+            currentUser = null;
+            nascondiOverlayAuth();
+            const userBar = document.getElementById('user-bar');
+            if (userBar) userBar.style.display = 'none';
+            const actionBar = document.querySelector('.action-bar');
+            if (actionBar) actionBar.style.display = 'none';
+            const cloudButton = document.querySelector('.btn-cloud');
+            if (cloudButton) {
+                cloudButton.textContent = '✓ Salvato sul dispositivo';
+                cloudButton.disabled = true;
+                cloudButton.title = 'Modalità prova: il salvataggio Cloud è sospeso';
+                cloudButton.style.opacity = '.65';
+                cloudButton.style.cursor = 'default';
+            }
+            const testNote = document.createElement('div');
+            testNote.className = 'test-mode-note';
+            testNote.textContent = 'MODALITÀ PROVA · modifiche salvate solo su questo dispositivo';
+            document.getElementById('main-app').prepend(testNote);
+            if (!appInitialized) { appInitialized = true; setupUxLayout(); initApp(); }
+            return;
+        }
         if (!supabaseClient) { mostraAvviso('Errore: Supabase non inizializzato.'); return; }
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session && session.user) { currentUser = session.user; onLoginSuccess(); }
@@ -774,7 +1436,7 @@
         if (label) label.textContent = currentUser.email;
         const userBar = document.getElementById('user-bar');
         if (userBar) userBar.style.display = 'flex';
-        if (!appInitialized) { appInitialized = true; initApp(); }
+        if (!appInitialized) { appInitialized = true; setupUxLayout(); initApp(); }
     }
 
     function mostraOverlayAuth() {
@@ -817,6 +1479,321 @@
     }
 
     async function effettuaLogout() { await supabaseClient.auth.signOut(); }
+
+
+
+    // Icone a linee (set Lucide, come nella proposta Figma)
+    const ICO = (() => {
+        const s = (d) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+        return {
+            sun: s('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
+            book: s('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
+            chart: s('<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>'),
+            drop: s('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
+            sparkles: s('<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4M19 17v4M3 5h4M17 19h4"/>'),
+            gift: s('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'),
+            flame: s('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+            check: s('<path d="M20 6 9 17l-5-5"/>'),
+            chevron: s('<path d="m6 9 6 6 6-6"/>'),
+            list: s('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+            dumbbell: s('<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>')
+        };
+    })();
+
+    // ===== UX V2: organizza l'interfaccia in Oggi / Diario / Progressi =====
+    function aggiornaHomeOggi() {
+        const dateEl = document.getElementById('today-date-label');
+        if (dateEl) dateEl.textContent = new Intl.DateTimeFormat('it-IT', { weekday:'long', day:'numeric', month:'long' }).format(new Date());
+        if (typeof aggiornaPesoStepper === 'function') aggiornaPesoStepper();
+        const read = id => parseInt((document.getElementById(id)?.textContent || '0').replace(/[^0-9-]/g,''),10) || 0;
+        const kcal = read('total-kcal'), prot = read('total-prot'), carb = read('total-carb'), fat = read('total-fat');
+        const put = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+        put('today-kcal-value', kcal);
+        put('today-prot-label', `${prot}`);
+        const fill = document.getElementById('today-prot-fill');
+        if (fill) {
+            fill.style.width = Math.max(0, Math.min(100, prot / 80 * 100)) + '%';
+            fill.classList.toggle('ok', prot >= 80);
+        }
+    }
+
+    const pastiAccordion = [];
+    // Porta l'intestazione del pasto subito sotto il riquadro fisso dei macro
+    function scrollAlPasto(card, sempre) {
+        const sticky = document.querySelector('.summary-sticky');
+        const off = (sticky ? sticky.getBoundingClientRect().height : 0) + 18;
+        const top = card.getBoundingClientRect().top;
+        if (!sempre && top >= off) return;   // in chiusura scorro solo se l'intestazione è finita sopra
+        window.scrollTo({ top: Math.max(0, top + window.scrollY - off), behavior: 'smooth' });
+    }
+    // Dopo un ripristino (bozza o cloud) i pasti già compilati risultano registrati
+    window.aggiornaStatoPasti = () => pastiAccordion.forEach(p => {
+        if (p.content.querySelector('input[type="checkbox"]:checked')) p.card.dataset.mealConfirmed = '1';
+        p.chiudi(false); p.refresh();
+    });
+
+    // Card semplici che si aprono e chiudono (senza conferma): Extra e Riepilogo
+    function rendiRichiudibile(id, statoFn, icona) {
+        const card = document.getElementById(id);
+        if (!card || card.dataset.toggleReady) return;
+        card.dataset.toggleReady = '1';
+        card.classList.add('card-toggle', 'is-collapsed');
+        const header = card.querySelector('.card-header');
+        const body = document.createElement('div'); body.className = 'toggle-body';
+        Array.from(card.childNodes).filter(n => n !== header).forEach(n => body.appendChild(n));
+        card.appendChild(body);
+        const title = header.querySelector('.card-title');
+        const testi = document.createElement('div'); testi.className = 'toggle-text';
+        if (title) { header.insertBefore(testi, title); testi.appendChild(title); }
+        if (icona) { const ic = document.createElement('span'); ic.className = 'toggle-icon'; ic.innerHTML = icona; header.insertBefore(ic, testi); }
+        const status = document.createElement('span'); status.className = 'toggle-status'; testi.appendChild(status);
+        const chev = document.createElement('span'); chev.className = 'meal-chevron'; chev.innerHTML = ICO.chevron; header.appendChild(chev);
+        const agg = () => { status.textContent = statoFn ? statoFn() : ''; };
+        header.addEventListener('click', () => {
+            const apri = card.classList.contains('is-collapsed');
+            if (apri) pastiAccordion.forEach(p => p.chiudi(false));
+            card.classList.toggle('is-collapsed');
+            if (apri) requestAnimationFrame(() => scrollAlPasto(card, true));
+        });
+        card.addEventListener('click', agg); card.addEventListener('change', agg);
+        window.addEventListener('totali-aggiornati', agg);
+        agg();
+    }
+
+    function inizializzaMealCards() {
+        const config = [
+            { id:'sec-colazione', body:null },
+            { id:'sec-minipasto-pt', body:null },
+            { id:'sec-pranzo', body:'pranzo-body' },
+            { id:'sec-cena', body:'cena-body' }
+        ];
+        config.forEach(cfg => {
+            const card = document.getElementById(cfg.id);
+            if (!card || card.dataset.accordionReady) return;
+            const header = card.querySelector('.card-header');
+            if (!header) return;
+            card.dataset.accordionReady = '1';
+            card.classList.add('meal-card-collapsible');
+            let content = cfg.body ? document.getElementById(cfg.body) : null;
+            if (!content) {
+                content = document.createElement('div');
+                content.className = 'meal-content';
+                Array.from(card.childNodes).filter(n => n !== header && !(n.nodeType===1 && n.classList.contains('meal-lock-note'))).forEach(n => content.appendChild(n));
+                card.appendChild(content);
+            } else content.classList.add('meal-content');
+            const title = header.querySelector('.card-title');
+            const testi = document.createElement('div'); testi.className = 'meal-text';
+            const overline = document.createElement('span'); overline.className = 'overline';
+            if (title) { header.insertBefore(testi, title); testi.appendChild(overline); testi.appendChild(title); }
+            const status = document.createElement('span'); status.className='meal-status';
+            const chevron = document.createElement('span'); chevron.className='meal-chevron'; chevron.innerHTML = ICO.chevron;
+            header.appendChild(status);
+            header.appendChild(chevron);
+            const confirm = document.createElement('button');
+            confirm.type='button'; confirm.className='meal-confirm'; confirm.textContent='Conferma e chiudi';
+            const apri = () => {
+                if (card.classList.contains('meal-locked')) { mostraAvviso(card.querySelector('.meal-lock-note')?.textContent.replace('🔒','').trim() || 'Pasto non ancora disponibile'); return; }
+                pastiAccordion.forEach(p => { if (p.card !== card) p.chiudi(false); });
+                document.querySelectorAll('.card-toggle').forEach(c => c.classList.add('is-collapsed'));
+                card.classList.remove('is-collapsed');
+                if (cfg.id === 'sec-pranzo') setPranzoOpen(true);
+                requestAnimationFrame(() => scrollAlPasto(card, true));
+            };
+            const chiudi = (scorri) => {
+                card.classList.add('is-collapsed');
+                if (cfg.id === 'sec-pranzo') setPranzoOpen(false);
+                if (scorri) requestAnimationFrame(() => scrollAlPasto(card, false));
+            };
+            pastiAccordion.push({ card, chiudi, refresh: () => refresh(), content });
+            confirm.addEventListener('click', () => {
+                const selected = content.querySelectorAll('input[type="checkbox"]:checked');
+                if (!selected.length) { mostraAvviso('Seleziona almeno un elemento prima di confermare.'); return; }
+                card.dataset.mealConfirmed='1';
+                chiudi(true);
+                refresh();
+                if (window._salvaBozzaDebounced) window._salvaBozzaDebounced(); else salvaBozza();
+            });
+            content.appendChild(confirm);
+            const refresh = () => {
+                const selected = Array.from(content.querySelectorAll('input[type="checkbox"]:checked'));
+                const kcal = selected.reduce((sum,x)=>sum+(parseFloat(x.dataset.kcal)||0),0);
+                const confirmed = card.dataset.mealConfirmed === '1' && selected.length>0;
+                const bloccato = card.classList.contains('meal-locked');
+                overline.textContent = confirmed ? 'Completato' : selected.length ? 'Da confermare' : bloccato ? `Si apre alle ${ORARI_PASTI[cfg.id.replace('sec-','')] || ''}` : 'Da registrare';
+                status.innerHTML = confirmed ? `Registrato · ${Math.round(kcal)} kcal <span class="check-circle">${ICO.check}</span>` : '';
+                card.classList.toggle('is-complete', confirmed);
+                confirm.textContent = confirmed ? 'Chiudi' : 'Conferma e chiudi';
+            };
+            content.addEventListener('change', e => {
+                if (!e.target.matches('input[type="checkbox"]')) return;
+                card.dataset.mealConfirmed='0';
+                refresh();
+                if (window.updateTotalsAndRules) window.updateTotalsAndRules();
+                if (window._salvaBozzaDebounced) window._salvaBozzaDebounced();
+            });
+            header.addEventListener('click', () => {
+                if (card.classList.contains('is-collapsed')) apri(); else chiudi(true);
+            });
+            // Stato iniziale: tutti i pasti chiusi
+            if (content.querySelector('input[type="checkbox"]:checked')) card.dataset.mealConfirmed='1';
+            chiudi(false);
+            refresh();
+        });
+    }
+
+    function setupUxLayout() {
+        if (document.getElementById('ux-nav')) return;
+        const app = document.getElementById('main-app');
+        const nav = document.createElement('nav');
+        nav.id = 'ux-nav';
+        nav.className = 'ux-nav';
+        nav.setAttribute('aria-label','Sezioni del diario');
+        nav.innerHTML = `
+            <button type="button" class="ux-tab active" data-view="oggi">${ICO.sun}<span>Oggi</span></button>
+            <button type="button" class="ux-tab" data-view="diario">${ICO.book}<span>Diario</span></button>
+            <button type="button" class="ux-tab" data-view="progressi">${ICO.chart}<span>Progressi</span><span class="ux-tab-badge" id="progressi-badge" aria-label="Sorpresa pronta"></span></button>`;
+
+        const anchor = document.querySelector('.summary-sticky');
+        anchor.insertAdjacentElement('afterend', nav);
+
+        const oggi = document.createElement('section'); oggi.className='ux-view active'; oggi.id='ux-oggi';
+        const diario = document.createElement('section'); diario.className='ux-view'; diario.id='ux-diario';
+        const progressi = document.createElement('section'); progressi.className='ux-view'; progressi.id='ux-progressi';
+
+        const pointsStrip = document.createElement('div');
+        pointsStrip.className = 'today-points-strip';
+        pointsStrip.id = 'today-points-strip';
+        pointsStrip.innerHTML = `
+            <div class="today-points-medal" id="today-points-medal">1</div>
+            <div class="today-points-copy">
+                <div class="today-points-level" id="today-points-level">Livello 1 · Bronzo</div>
+                <div class="today-points-value">+<span id="today-points-value">0</span> punti oggi</div>
+            </div>
+            <div class="today-points-streak" id="today-points-streak"></div>
+            <button type="button" class="today-points-gift" id="today-points-gift" aria-label="Apri la sorpresa" onclick="apriSorpresa()">${ICO.gift}</button>`;
+
+        nav.insertAdjacentElement('afterend', oggi);
+        const hero = document.createElement('div');
+        hero.className = 'today-hero';
+        hero.innerHTML = `<div><div class="today-eyebrow">Oggi</div><div class="today-date" id="today-date-label"></div></div><div class="today-weightline"><span>Peso del mattino</span><strong id="today-weight-value">—</strong></div>`;
+        oggi.appendChild(hero);
+        oggi.appendChild(pointsStrip);
+        const utility = document.createElement('div'); utility.className='today-utilities'; utility.innerHTML='<button type="button" onclick="generaStampaSintetica()">Esporta giornata · PDF</button>';
+        const macroCard = document.createElement('section');
+        macroCard.className = 'today-macro-card';
+        macroCard.id = 'today-macro-card';
+        macroCard.innerHTML = `<div class="card-heading"><div><span class="overline">Obiettivo quotidiano</span><div class="card-title">Proteine di oggi</div></div><div class="metric-number"><span id="today-prot-label">0</span><small>/80 g</small></div></div><div class="today-macro-track prot-track"><div class="today-macro-fill" id="today-prot-fill"></div></div>`;
+        oggi.appendChild(macroCard);
+        oggi.insertAdjacentElement('afterend', diario);
+        diario.insertAdjacentElement('afterend', progressi);
+
+        const move = (id, target) => { const el=document.getElementById(id); if(el) target.appendChild(el); };
+        move('sec-colazione', oggi);
+        move('sec-minipasto-pt', oggi);
+        move('sec-pranzo', oggi);
+        move('sec-cena', oggi);
+        inizializzaMealCards();
+        // Acqua in Oggi, subito prima degli extra
+        const acquaCard = document.createElement('section');
+        acquaCard.className = 'card quick-checkin'; acquaCard.id = 'quick-acqua';
+        acquaCard.innerHTML = '<div class="card-header"><span class="card-title">Acqua</span></div>';
+        const acquaGroup = document.querySelector('[data-group="acqua"]');
+        if (acquaGroup) {
+            const sub = acquaGroup.previousElementSibling;
+            if (sub && sub.classList.contains('section-subtitle')) sub.remove();
+            acquaCard.appendChild(acquaGroup);
+        }
+        const tiles = document.createElement('div'); tiles.className = 'tile-grid';
+        oggi.appendChild(tiles);
+        tiles.appendChild(acquaCard);
+        move('sec-budget', tiles);
+        rendiRichiudibile('quick-acqua', () => document.querySelector('[data-group="acqua"] .active')?.textContent.trim() || 'Da registrare', ICO.drop);
+        move('riepilogo-giornata', oggi);
+        rendiRichiudibile('sec-budget', () => {
+            let n = 0;
+            document.querySelectorAll('#sec-budget .stepper-item').forEach(it => n += parseInt(it.dataset.qty, 10) || 0);
+            const vino = parseInt(document.querySelector('[data-group="vino"] .active')?.dataset.value || '0', 10);
+            const aper = document.querySelector('[data-group="aperitivo"] .active')?.textContent.trim() === 'Sì';
+            const parti = [];
+            if (vino) parti.push(`${vino} vino`);
+            if (aper) parti.push('aperitivo');
+            if (n) parti.push(`${n} extra`);
+            return parti.length ? parti.join(' · ') : 'Nessuno oggi';
+        }, ICO.sparkles);
+        rendiRichiudibile('riepilogo-giornata', null, ICO.list);
+        aggiornaHomeOggi();
+        move('sec-diario', diario);
+        // Check-in essenziale direttamente in Oggi; i dettagli restano nel Diario.
+        const symptomCard = document.getElementById('sec-diario');
+        const quick = document.createElement('section');
+        quick.className = 'card quick-checkin'; quick.id = 'quick-checkin';
+        quick.innerHTML = '<div class="card-header"><span class="card-title">Come stai oggi?</span><span class="card-meta">Check-in rapido</span></div>';
+        const moveGroup = (group, title) => {
+            const node = symptomCard.querySelector(`[data-group="${group}"]`);
+            if (!node) return;
+            const wrap = document.createElement('div'); wrap.className='quick-checkin-row';
+            const label = document.createElement('div'); label.className='quick-checkin-label'; label.textContent=title;
+            wrap.appendChild(label);
+            const sub = node.previousElementSibling;
+            if (sub && sub.classList.contains('section-subtitle')) sub.remove();
+            const desc = node.nextElementSibling;
+            wrap.appendChild(node);
+            if (desc && desc.classList.contains('description-text')) wrap.appendChild(desc);
+            if (group === 'evacuazione') {
+                const bristol = document.getElementById('bristol-section');
+                if (bristol) wrap.appendChild(bristol);
+            }
+            quick.appendChild(wrap);
+        };
+        moveGroup('gonfiore','Gonfiore');
+        moveGroup('evacuazione','Evacuazione');
+        moveGroup('allenamento','Movimento');
+        moveGroup('pianoforte','Pianoforte');
+        moveGroup('sonno','Sonno');
+        diario.insertBefore(quick, symptomCard);
+        oggi.appendChild(utility);
+
+        const cards = Array.from(app.children);
+        cards.forEach(el => {
+            if (el.classList && el.classList.contains('card') && ['sec-punti'].includes(el.id)) progressi.appendChild(el);
+        });
+        // Tutto ciò che rimane fuori dalle tre viste viene assegnato alla sezione Progressi
+        ['Andamento Peso','Ultimi 7 giorni'].forEach(title => {
+            const el = Array.from(app.querySelectorAll('.card')).find(c => c.querySelector('.card-title')?.textContent.trim()===title);
+            if(el) progressi.appendChild(el);
+        });
+        const cycle = Array.from(app.querySelectorAll('.card.cycle-card'))[0];
+        if(cycle) {
+            diario.insertBefore(cycle, diario.firstChild);
+            cycle.classList.add('cycle-compact');
+            const detailNodes = Array.from(cycle.children).filter(el => !el.classList.contains('cycle-status'));
+            const details = document.createElement('details'); details.className='cycle-details'; details.open = true;
+            const summary = document.createElement('summary'); summary.textContent='Dettagli e andamento del ciclo'; details.appendChild(summary);
+            detailNodes.forEach(el => details.appendChild(el)); cycle.appendChild(details);
+        }
+
+        const updateNavOffset = () => {
+            const summary = document.querySelector('.summary-sticky');
+            if (!summary) return;
+            const h = Math.ceil(summary.getBoundingClientRect().height);
+            document.documentElement.style.setProperty('--summary-stack-height', `${h + 8}px`);
+        };
+        updateNavOffset();
+        if (window.ResizeObserver) {
+            const ro = new ResizeObserver(updateNavOffset);
+            ro.observe(document.querySelector('.summary-sticky'));
+        }
+        window.addEventListener('resize', updateNavOffset, { passive:true });
+
+        nav.querySelectorAll('.ux-tab').forEach(btn => btn.addEventListener('click', () => {
+            nav.querySelectorAll('.ux-tab').forEach(b=>b.classList.remove('active'));
+            document.querySelectorAll('.ux-view').forEach(v=>v.classList.remove('active'));
+            btn.classList.add('active');
+            const view=document.getElementById('ux-'+btn.dataset.view);
+            if(view) view.classList.add('active');
+            window.scrollTo({top:0, behavior:'smooth'});
+        }));
+    }
 
     // ==========================================
     // INIZIALIZZAZIONE APP (solo dopo login)
@@ -900,11 +1877,14 @@
             totalFatEl.textContent = fat + ' g';
 
             applyTargetColor(totalProtEl, prot, 80, 85);
-            applyTargetColor(totalCarbEl, carb, 160, 165);
-            applyTargetColor(totalFatEl, fat, 40, 50);
+            applyTargetColor(totalCarbEl, carb, 0, 165);   // sotto il target va bene: rosso solo se sfora
+            applyTargetColor(totalFatEl, fat, 0, 50);
 
             updateTargetNote(prot, carb, fat);
             updateRiepilogoGiornata();
+            if (typeof aggiornaPuntiLive === 'function') aggiornaPuntiLive();
+            if (typeof aggiornaHomeOggi === 'function') aggiornaHomeOggi();
+            window.dispatchEvent(new Event('totali-aggiornati'));
         }
 
         function targetDiffText(label, value, min, max) {
@@ -916,11 +1896,12 @@
         function updateTargetNote(prot, carb, fat) {
             const el = document.getElementById('target-note');
             if (!el) return;
-            el.textContent = [
-                targetDiffText('Proteine', prot, 80, 85),
-                targetDiffText('Carbo', carb, 160, 165),
-                targetDiffText('Grassi', fat, 40, 50)
-            ].join(' · ');
+            const over = [];
+            if (carb > 165) over.push(`Carboidrati +${carb - 165} g oltre`);
+            if (fat > 50) over.push(`Grassi +${fat - 50} g oltre`);
+            el.textContent = over.length ? '⚠️ ' + over.join(' · ') : '';
+            const box = el.closest('.summary-sticky');
+            if (box) box.classList.toggle('senza-nota', !over.length);
         }
 
         window.updateTotalsAndRules = updateTotalsAndRules;
@@ -932,6 +1913,14 @@
                         if (other !== e.target) other.checked = false;
                     });
                 }
+                // Ricompensa immediata: primo elemento spuntato in una sezione pasto
+                if (e.target.checked && !window._ripristinoInCorso) {
+                    const card = e.target.closest('.card');
+                    if (card && SEZIONI_PASTO[card.id] &&
+                        card.querySelectorAll('input[type="checkbox"]:checked').length === 1) {
+                        mostraAvviso(`+2 punti · ${SEZIONI_PASTO[card.id]} ✓ 🍽️`);
+                    }
+                }
                 updateTotalsAndRules();
                 salvaBozza();
             });
@@ -939,7 +1928,7 @@
 
         updateTotalsAndRules();
         inizializzaSostitutivi();
-        inizializzaPranzoToggle();
+        // Il toggle pranzo è gestito dall'accordion unificato dei pasti.
         inizializzaBlocchiOrari();
 
         // ---- CICLO ORMONALE ----
@@ -953,10 +1942,29 @@
         function parseDateInput(value) { const [y, m, d] = value.split('-').map(Number); return new Date(y, m - 1, d); }
         function toDateOnly(d) { const copy = new Date(d); copy.setHours(0, 0, 0, 0); return copy; }
 
+
+    const DESCR_FASI = {
+        'phase-m': "<b>Fase Mestruale</b> (G1-5): possibile calo di energia. Privilegiare cibi caldi, digeribili e ricchi di ferro.",
+        'phase-f': "<b>Fase Follicolare</b> (G6-13): energia in aumento e metabolismo efficiente. Ottimo momento per l'allenamento.",
+        'phase-o': "<b>Fase Ovulatoria</b> (G14-16): picco energetico e vitalità al massimo.",
+        'phase-l': "<b>Fase Luteale</b> (G17-29): possibile ritenzione o voglia di carboidrati. Gestire bene i minerali e l'idratazione."
+    };
+    let testoFaseCorrente = null;
+    document.addEventListener('click', e => {
+        const box = e.target.closest('.phase-box');
+        const advice = document.getElementById('cycle-advice');
+        if (!box || !advice || !DESCR_FASI[box.id]) return;
+        const torna = box.classList.contains('viewing') || box.classList.contains('active');
+        document.querySelectorAll('.phase-box').forEach(el => el.classList.remove('viewing'));
+        if (torna && testoFaseCorrente) { advice.innerHTML = testoFaseCorrente; return; }
+        if (!box.classList.contains('active')) box.classList.add('viewing');
+        advice.innerHTML = DESCR_FASI[box.id];
+    });
         function calculateCycle() {
             const badge = document.getElementById('cycle-days-left');
             const advice = document.getElementById('cycle-advice');
-            document.querySelectorAll('.phase-box').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.phase-box').forEach(el => el.classList.remove('active','viewing'));
+            setTimeout(() => { testoFaseCorrente = advice.innerHTML; }, 0);
 
             if (!lastPeriodStart) {
                 badge.textContent = 'Inserisci una data';
@@ -974,22 +1982,22 @@
                 badge.textContent = `-${daysLeft} gg al ciclo`;
                 if (cycleDay >= 1 && cycleDay <= 5) {
                     document.getElementById('phase-m').classList.add('active');
-                    advice.textContent = "Fase Mestruale: Possibile calo di energia. Privilegiare cibi caldi, digeribili e ricchi di ferro.";
+                    advice.innerHTML = "<b>Fase Mestruale</b>: possibile calo di energia. Privilegiare cibi caldi, digeribili e ricchi di ferro.";
                 } else if (cycleDay >= 6 && cycleDay <= 13) {
                     document.getElementById('phase-f').classList.add('active');
-                    advice.textContent = "Fase Follicolare: Energia in aumento e metabolismo efficiente. Ottimo momento per l'allenamento.";
+                    advice.innerHTML = "<b>Fase Follicolare</b>: energia in aumento e metabolismo efficiente. Ottimo momento per l'allenamento.";
                 } else if (cycleDay >= 14 && cycleDay <= 16) {
                     document.getElementById('phase-o').classList.add('active');
-                    advice.textContent = "Fase Ovulatoria: Picco energetico e vitalità al massimo.";
+                    advice.innerHTML = "<b>Fase Ovulatoria</b>: picco energetico e vitalità al massimo.";
                 } else {
                     document.getElementById('phase-l').classList.add('active');
-                    advice.textContent = "Fase Luteale: Possibile ritenzione o voglia di carboidrati. Gestire bene i minerali e l'idratazione.";
+                    advice.innerHTML = "<b>Fase Luteale</b>: possibile ritenzione o voglia di carboidrati. Gestire bene i minerali e l'idratazione.";
                 }
             } else if (daysSinceStart >= cycleLength && daysSinceStart <= cycleLength + GRACE_PERIOD_DAYS) {
                 const ritardo = daysSinceStart - cycleLength + 1;
                 document.getElementById('phase-l').classList.add('active');
                 badge.textContent = `+${ritardo} gg di ritardo`;
-                advice.textContent = "Fase premestruale prolungata: possibile tensione al seno, irritabilità, gonfiore addominale accentuato e stanchezza.";
+                advice.innerHTML = "<b>Fase premestruale prolungata</b>: possibile tensione al seno, irritabilità, gonfiore addominale accentuato e stanchezza.";
             } else {
                 badge.textContent = 'Ciclo da aggiornare';
                 advice.textContent = "Sono passati più di " + (cycleLength + GRACE_PERIOD_DAYS) + " giorni dall'ultimo ciclo registrato. Se nel frattempo è arrivato, aggiorna la data di inizio qui sopra.";
@@ -1013,32 +2021,19 @@
             setTimeout(() => { saveMsg.textContent = ""; }, 3000);
         });
 
-        // ---- PESO PICKER ----
-        const pickerList = document.getElementById('weight-picker');
-        const minWeight = 45.0, maxWeight = 55.0, step = 0.1;
-        let items = [];
-        for (let w = minWeight; w <= maxWeight + 0.001; w += step) items.push(parseFloat(w.toFixed(1)));
-        items.forEach(w => {
-            const div = document.createElement('div');
-            div.className = 'picker-item';
-            div.dataset.value = w;
-            div.textContent = w.toFixed(1) + ' kg';
-            pickerList.appendChild(div);
-        });
-        const defaultWeight = 50.0;
-        const defaultIndex = items.indexOf(defaultWeight);
-        if (defaultIndex !== -1) pickerList.scrollTop = defaultIndex * 40;
-
+        // ---- PESO: controllo + / − (valore tenuto in memoria) ----
         const salvaBozzaDebounced = debounce(() => salvaBozza(), 400);
         window._salvaBozzaDebounced = salvaBozzaDebounced;
-
-        window.handlePickerScroll = function () {
-            const index = Math.round(pickerList.scrollTop / 40);
-            const allItems = pickerList.querySelectorAll('.picker-item');
-            allItems.forEach((el, idx) => { el.classList.toggle('selected', idx === index); });
+        window.handlePickerScroll = function () {};   // vecchio selettore a scorrimento non più usato
+        window.cambiaPeso = delta => {
+            pesoValore = Math.max(PESO_MIN, Math.min(PESO_MAX, +(pesoValore + delta).toFixed(1)));
+            segnaPesoToccato();
             salvaBozzaDebounced();
         };
-        handlePickerScroll();
+        document.getElementById('weight-minus')?.addEventListener('click', () => cambiaPeso(-0.1));
+        document.getElementById('weight-plus')?.addEventListener('click', () => cambiaPeso(0.1));
+        document.querySelector('.weight-stepper-value')?.addEventListener('click', () => { segnaPesoToccato(); salvaBozzaDebounced(); });
+        aggiornaPesoStepper();
 
         const notesEl = document.getElementById('diary-notes');
         notesEl.addEventListener('input', salvaBozzaDebounced);
@@ -1052,12 +2047,12 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: true, position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, font: { size: 11 } } },
+                    legend: { display: true, position: 'bottom', labels: { color: '#C9C7C2', boxWidth: 12, boxHeight: 12, font: { size: 11 } } },
                     tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${Number(c.parsed.y).toFixed(1)} kg` } }
                 },
                 scales: {
-                    y: { grid: { color: '#f1f3f5' }, ticks: { callback: (v) => Number(v).toFixed(1) } },
-                    x: { grid: { display: false } }
+                    y: { grid: { color: '#353739' }, ticks: { color: '#AAA9A6', callback: (v) => Number(v).toFixed(1) } },
+                    x: { grid: { display: false }, ticks: { color: '#AAA9A6' } }
                 }
             }
         });
@@ -1074,16 +2069,18 @@
         caricaStatoIniziale();
         caricaContatoriSettimana();
         caricaStoricoSettimana();
+        caricaPunti();
+        caricaSorprese();
     }
 
     // ---- TOGGLE PRANZO ----
     function setPranzoOpen(open) {
         const header = document.getElementById('pranzo-header');
         const body = document.getElementById('pranzo-body');
-        const chevron = document.getElementById('pranzo-chevron');
-        if (!header || !body || !chevron) return;
+        const card = document.getElementById('sec-pranzo');
+        if (!header || !body) return;
         body.style.display = open ? 'block' : 'none';
-        chevron.textContent = open ? '▾' : '▸';
+        if (card) card.classList.toggle('is-collapsed', !open);
         header.classList.toggle('open', open);
     }
 
@@ -1092,7 +2089,7 @@
         const body = document.getElementById('pranzo-body');
         header.addEventListener('click', () => {
             if (pastoBloccato('pranzo')) {
-                mostraAvviso(`Il pranzo si apre alle ${ORARI_PASTI.pranzo}:00`);
+                mostraAvviso(`Il pranzo si apre alle ${ORARI_PASTI.pranzo}`);
                 return;
             }
             setPranzoOpen(body.style.display === 'none');
@@ -1100,14 +2097,17 @@
     }
 
     // ---- BLOCCO ORARIO PRANZO / CENA ----
-    const ORARI_PASTI = { pranzo: 12, cena: 19 };
+    const ORARI_PASTI = { pranzo: '12:30', cena: '19:00' };
     const BODY_PASTI = { pranzo: 'pranzo-body', cena: 'cena-body' };
     const statoBlocchi = { pranzo: null, cena: null };
 
     // Bloccato se non è ancora l'ora E non c'è già qualcosa di selezionato
     // (così un ripristino bozza/cloud non nasconde dati già inseriti)
     function pastoBloccato(pasto) {
-        if (new Date().getHours() >= ORARI_PASTI[pasto]) return false;
+        const [ora, minuto] = ORARI_PASTI[pasto].split(':').map(Number);
+        const now = new Date();
+        const minutiOra = now.getHours() * 60 + now.getMinutes();
+        if (minutiOra >= ora * 60 + minuto) return false;
         const body = document.getElementById(BODY_PASTI[pasto]);
         return !(body && body.querySelector('input[type="checkbox"]:checked'));
     }
@@ -1122,9 +2122,8 @@
             if (note) note.style.display = bloccato ? 'block' : 'none';
 
             if (pasto === 'pranzo') {
-                const chevron = document.getElementById('pranzo-chevron');
-                if (bloccato) { setPranzoOpen(false); if (chevron) chevron.textContent = '🔒'; }
-                else if (chevron && chevron.textContent === '🔒') chevron.textContent = '▸';
+                if (bloccato) setPranzoOpen(false);
+                else if (card && !card.classList.contains('is-collapsed')) setPranzoOpen(true);
             } else if (body) {
                 body.style.display = bloccato ? 'none' : 'block';
             }
@@ -1135,6 +2134,7 @@
             }
             statoBlocchi[pasto] = bloccato;
         });
+        if (typeof pastiAccordion !== 'undefined') pastiAccordion.forEach(p => p.refresh());
     }
 
     function inizializzaBlocchiOrari() {
@@ -1161,6 +2161,11 @@
         item.dataset.qty = qty;
         const valueEl = item.querySelector('.stepper-value');
         if (valueEl) valueEl.textContent = qty;
+        if (delta > 0) {
+            const label = item.querySelector('.stepper-label').textContent.trim();
+            const pen = PENALITA_EXTRA[label];
+            if (pen) mostraAvviso(`${pen} punti · ${label.split(' (')[0]}`);
+        }
         if (window.updateTotalsAndRules) window.updateTotalsAndRules();
         salvaBozza();
     }
@@ -1171,6 +2176,34 @@
         btn.classList.add('active');
         if (window.updateTotalsAndRules) window.updateTotalsAndRules();
         salvaBozza();
+    }
+
+    // ==========================================
+    // PESO: registrato solo se toccato oggi
+    // ==========================================
+    const PESO_MIN = 48.0, PESO_MAX = 62.0;
+    let pesoValore = 56.0;
+    function pesoToccatoOggi() {
+        try { return localStorage.getItem('peso-toccato-' + getDataOggi()) === '1'; } catch (e) { return false; }
+    }
+    function segnaPesoToccato() {
+        try { localStorage.setItem('peso-toccato-' + getDataOggi(), '1'); } catch (e) { /* ignora */ }
+        aggiornaPesoStepper();
+    }
+    function aggiornaPesoStepper() {
+        const ok = pesoToccatoOggi();
+        const testo = pesoValore.toFixed(1).replace('.', ',');
+        const out = document.getElementById('weight-stepper-value');
+        if (out) out.textContent = testo;
+        const box = document.querySelector('.weight-stepper');
+        if (box) box.classList.toggle('non-registrato', !ok);
+        const nota = document.getElementById('peso-stato');
+        if (nota) {
+            nota.textContent = ok ? 'Peso di oggi registrato' : 'Non ancora registrato: usa + / − oppure tocca il numero';
+            nota.classList.toggle('ok', ok);
+        }
+        const today = document.getElementById('today-weight-value');
+        if (today) today.textContent = ok ? testo + ' kg' : 'Da registrare';
     }
 
     // ==========================================
@@ -1192,10 +2225,10 @@
         const gonfiore = document.querySelector('[data-group="gonfiore"] .active');
         const allenamento = document.querySelector('[data-group="allenamento"] .active');
         const sonno = document.querySelector('[data-group="sonno"] .active');
+        const piano = document.querySelector('[data-group="pianoforte"] .active');
         const acqua = document.querySelector('[data-group="acqua"] .active');
         const vinoBtn = document.querySelector('[data-group="vino"] .active');
         const aperitivoBtn = document.querySelector('[data-group="aperitivo"] .active');
-        const pesoEl = document.querySelector('#weight-picker .picker-item.selected');
         const notesEl = document.getElementById('diary-notes');
 
         const vinoBicchieri = vinoBtn ? parseInt(vinoBtn.dataset.value, 10) : 0;
@@ -1219,8 +2252,9 @@
             gonfiore: gonfiore ? gonfiore.textContent.trim() : null,
             allenamento: allenamento ? allenamento.textContent.trim() : null,
             sonno: sonno ? sonno.textContent.trim() : null,
+            pianoforte: piano ? piano.textContent.trim() : null,
             acqua: acqua ? acqua.textContent.trim() : null,
-            peso: pesoEl ? parseFloat(pesoEl.dataset.value) : null,
+            peso: pesoToccatoOggi() ? pesoValore : null,
             note: notesEl ? notesEl.value : '',
             vino_bicchieri: vinoBicchieri,
             noci_25g: nociSelezionate,
@@ -1271,13 +2305,10 @@
         if (btn) btn.click();
     }
 
+    // Ripristino di un peso già salvato: vale come registrato
     function selezionaPesoPicker(valore) {
-        const pickerList = document.getElementById('weight-picker');
-        if (!pickerList) return;
-        const allItems = pickerList.querySelectorAll('.picker-item');
-        let target = null;
-        allItems.forEach(el => { if (Math.abs(parseFloat(el.dataset.value) - valore) < 0.05) target = el; });
-        if (target) { pickerList.scrollTop = target.offsetTop - 40; handlePickerScroll(); }
+        pesoValore = Math.max(PESO_MIN, Math.min(PESO_MAX, +(+valore).toFixed(1)));
+        segnaPesoToccato();
     }
 
     function applicaStato(stato) {
@@ -1356,6 +2387,7 @@
         clickMatchingButton('gonfiore', stato.gonfiore);
         clickMatchingButton('allenamento', stato.allenamento);
         clickMatchingButton('sonno', stato.sonno);
+        clickMatchingButton('pianoforte', stato.pianoforte);
         clickMatchingButton('acqua', stato.acqua);
 
         if (stato.peso != null && !isNaN(stato.peso)) selezionaPesoPicker(parseFloat(stato.peso));
@@ -1366,6 +2398,7 @@
         // Fine ripristino: riabilito il salvataggio bozza dopo i click differiti
         setTimeout(() => {
             window._ripristinoInCorso = false;
+            if (window.aggiornaStatoPasti) window.aggiornaStatoPasti();
             salvaBozza();
         }, 600);
     }
@@ -1443,8 +2476,8 @@
             datasets = [{
                 label: 'Media settimanale',
                 data: chiavi.map(k => +mediaArr(gruppi.get(k)).toFixed(2)),
-                borderColor: '#27ae60',
-                backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                borderColor: '#E5483F',
+                backgroundColor: 'rgba(229, 72, 63, 0.16)',
                 borderWidth: 3, pointRadius: 4, fill: true, tension: 0.2
             }];
         } else {
@@ -1458,15 +2491,15 @@
                 {
                     label: 'Peso giornaliero',
                     data: idx.map(i => pesoStorico[i].peso),
-                    borderColor: 'rgba(39, 174, 96, 0.45)',
-                    backgroundColor: 'rgba(39, 174, 96, 0.45)',
+                    borderColor: 'rgba(229, 72, 63, 0.55)',
+                    backgroundColor: 'rgba(229, 72, 63, 0.55)',
                     borderWidth: 1, pointRadius: 2.5, fill: false, tension: 0
                 },
                 {
                     label: 'Media 7 giorni',
                     data: idx.map(i => mm[i]),
-                    borderColor: '#1b6b3f',
-                    backgroundColor: '#1b6b3f',
+                    borderColor: '#E8B08B',
+                    backgroundColor: '#E8B08B',
                     borderWidth: 3, pointRadius: 0, fill: false, tension: 0.3
                 }
             ];
@@ -1523,6 +2556,7 @@
                 .filter(r => !isNaN(r.peso))
                 .reverse();
             aggiornaGraficoPeso();
+            aggiornaPuntiLive();
         } catch (e) {
             console.error('Errore caricamento storico peso:', e);
             if (emptyNote) { emptyNote.textContent = 'Errore nel caricamento dello storico peso.'; emptyNote.style.display = 'block'; }
@@ -1671,6 +2705,7 @@
             gonfiore: stato.gonfiore,
             allenamento: stato.allenamento,
             sonno: stato.sonno,
+            pianoforte: stato.pianoforte,
             acqua: stato.acqua,
             peso: stato.peso,
             note: stato.note,
@@ -1682,7 +2717,12 @@
             extras_stepper: JSON.stringify(stato.extras_stepper || [])
         };
 
-        const { data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' });
+        let { data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' });
+        if (error && /pianoforte/i.test(error.message || '')) {
+            delete datiDaSalvare.pianoforte;
+            ({ data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' }));
+            if (!error) mostraAvviso('Pianoforte non salvato: aggiungi la colonna "pianoforte" su Supabase.', 6000);
+        }
 
         if (error) {
             console.error("Errore durante il salvataggio:", error);
@@ -1693,14 +2733,483 @@
             caricaStoricoPeso();
             caricaContatoriSettimana();
             caricaStoricoSettimana();
+            caricaPunti();
         }
     }
+
+    // ==========================================
+    // PUNTI, LIVELLI E SORPRESE
+    // ==========================================
+    const PUNTI_START = '2026-11-28';
+    const SOGLIA_SERIE = 20;
+    const SOGLIA_SORPRESA = 150;
+    const TRAGUARDO_PESO = 54;
+    const SEZIONI_PASTO = {
+        'sec-colazione': 'Colazione',
+        'sec-minipasto-pt': 'Spuntino',
+        'sec-pranzo': 'Pranzo',
+        'sec-cena': 'Cena'
+    };
+    const PENALITA_EXTRA = {
+        'Brioche': -4,
+        'Barretta dolce (Bounty/Twix/Mars e simili)': -4,
+        'Pane extra': -2,
+        'Marmellata extra': -1,
+        'Barretta proteica': 0
+    };
+    const LIVELLI = [
+        { nome: 'Bronzo',   min: 0,    bg: 'linear-gradient(145deg, #F0B17F, #9B542D 70%)', fg: '#4C2F19' },
+        { nome: 'Argento',  min: 300,  bg: 'linear-gradient(145deg, #F5F7F8, #9EA8AE 70%)', fg: '#3A4044' },
+        { nome: 'Oro',      min: 800,  bg: 'linear-gradient(145deg, #FFE98B, #C99B24 70%)', fg: '#5A4310' },
+        { nome: 'Platino',  min: 1500, bg: 'linear-gradient(145deg, #DBFAF6, #7EA6A6 70%)', fg: '#2F4A4A' },
+        { nome: 'Diamante', min: 2500, bg: 'linear-gradient(145deg, #E2F7FF, #76BBD0 60%, #B7E6F2)', fg: '#1F4F5E' }
+    ];
+    const SORPRESE_DEFAULT = [
+        'Colazione in pasticceria con un\'amica',
+        'Doccia lunga e calda',
+        'Maschera viso',
+        'Calzini',
+        'Indumenti'
+    ];
+    const MEDAGLIA_SVG_OLD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1.5 5h-3zM13 2h3l-1.5 5h-3z" fill="currentColor" opacity="0.7"/><circle cx="12" cy="15" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11.6l1.05 2.13 2.35.34-1.7 1.66.4 2.34L12 17l-2.1 1.07.4-2.34-1.7-1.66 2.35-.34z" fill="currentColor"/></svg>';
+    const MEDAGLIA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="7" height="7" transform="rotate(45 12 12)" fill="currentColor" opacity=".8"/></svg>';
+    const PESO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7.5v9M18 7.5v9M21 10v4M6 12h12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+    const GIORNI_SETT = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+
+    let righePunti = null;   // righe cloud dal lunedì della settimana di partenza (esclusa oggi)
+    let ultimoCalcolo = null;
+    let sorprese = [];
+    let estrazioni = [];
+    let sorpreseMode = 'cloud';   // 'cloud' | 'local'
+    let ultimoOggi = null;
+
+    function toArr(v) {
+        if (Array.isArray(v)) return v;
+        if (typeof v === 'string') { try { const p = JSON.parse(v); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+        return [];
+    }
+    function numDa(v) { const n = parseFloat(String(v ?? '0').replace(/[^\d.-]/g, '')); return isNaN(n) ? 0 : n; }
+    function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // Punti base di una giornata (mai sotto zero). "sett" = contatori della settimana, aggiornati qui.
+    function punteggioGiorno(r, sett) {
+        const det = [];
+        let p = 0;
+        const add = (txt, v) => { if (v !== 0) { det.push({ txt, v }); p += v; } };
+
+        const sezioni = new Set(toArr(r.pasti_selezionati).map(s => String(s).split('|||')[0]));
+        Object.entries(SEZIONI_PASTO).forEach(([id, nome]) => { if (sezioni.has(id)) add(nome, 2); });
+
+        const prot = numDa(r.proteine), carb = numDa(r.carboidrati), fat = numDa(r.grassi);
+        if (prot >= 80 && prot <= 85) add('Proteine', 10);
+        if (carb >= 160 && carb <= 165) add('Carbo', 4);
+        if (fat >= 40 && fat <= 50) add('Grassi', 4);
+
+        const acqua = String(r.acqua || '').trim();
+        if (acqua.startsWith('≥')) add('Acqua', 5);
+        else if (acqua === '1.5 L') add('Acqua', 2);
+        else if (acqua.startsWith('<')) add('Poca acqua', -3);
+
+        const all = String(r.allenamento || '');
+        const piano = String(r.pianoforte || '');
+        if (piano === 'Sì') add('Pianoforte', 5);
+        else if (piano === 'Lezione') add('Lezione di piano', 5);
+        else if (piano === 'No') add('Niente piano', -3);
+
+        if (all.includes('Autonomo')) add('Allenamento da sola', 12);
+        else if (all.includes('PT')) add('PT', 3);
+
+        toArr(r.extras_stepper).forEach(e => {
+            const pen = PENALITA_EXTRA[e.label];
+            const qty = parseInt(e.qty, 10) || 0;
+            if (pen && qty) add(`${e.label.split(' (')[0]}${qty > 1 ? ' ×' + qty : ''}`, pen * qty);
+        });
+
+        const vino = parseInt(r.vino_bicchieri || 0, 10) || 0;
+        const oltrePrima = Math.max(0, sett.vino - 2);
+        sett.vino += vino;
+        const oltre = Math.max(0, sett.vino - 2) - oltrePrima;
+        if (oltre > 0) add('Vino oltre quota', -5 * oltre);
+
+        if (r.formaggio_usato) {
+            if (sett.formaggio >= 1) add('Formaggio oltre quota', -5);
+            sett.formaggio++;
+        }
+        return { base: Math.max(0, p), det };
+    }
+
+    function bonusSerie(n) {
+        if (n === 3) return 5;
+        if (n === 7) return 15;
+        if (n === 14) return 30;
+        if (n > 14 && (n - 14) % 7 === 0) return 30;
+        return 0;
+    }
+
+    function calcolaPunti(righe, statoOggi) {
+        const oggi = getDataOggi();
+        const perData = new Map();
+        righe.forEach(r => perData.set(r.data, r));
+        if (statoOggi) perData.set(oggi, statoOggi);
+
+        const settimane = new Map();
+        const getSett = (d) => {
+            const k = formatLocalISO(mondayOf(parseISODate(d)));
+            if (!settimane.has(k)) settimane.set(k, { vino: 0, formaggio: 0, allenamenti: 0, bonusAll: false });
+            return settimane.get(k);
+        };
+        // Giorni della settimana di partenza prima del via: contano solo per le quote
+        righe.filter(r => r.data < PUNTI_START).forEach(r => {
+            const s = getSett(r.data);
+            s.vino += parseInt(r.vino_bicchieri || 0, 10) || 0;
+            if (r.formaggio_usato) s.formaggio++;
+        });
+
+        let totale = 0, serie = 0, risOggi = { punti: 0, det: [] };
+        const giorni = {};
+        for (let d = parseISODate(PUNTI_START); formatLocalISO(d) <= oggi; d = addDays(d, 1)) {
+            const ds = formatLocalISO(d);
+            const isOggi = ds === oggi;
+            const r = perData.get(ds);
+            let punti = 0, det = [], valido = false;
+            if (r) {
+                const s = getSett(ds);
+                const g = punteggioGiorno(r, s);
+                punti = g.base; det = g.det;
+                if (String(r.allenamento || '').startsWith('Sì')) {
+                    s.allenamenti++;
+                    if (s.allenamenti === 4 && !s.bonusAll) {
+                        s.bonusAll = true; punti += 25; det.push({ txt: '4 allenamenti', v: 25 });
+                    }
+                }
+                valido = g.base >= SOGLIA_SERIE;
+                if (valido) {
+                    serie++;
+                    const b = bonusSerie(serie);
+                    if (b) { punti += b; det.push({ txt: `${serie} giorni in fila`, v: b }); }
+                } else if (!isOggi) serie = 0;
+            } else if (!isOggi) serie = 0;   // oggi è in corso: non rompe la serie
+            giorni[ds] = { valido };
+            totale += punti;
+            if (isOggi) risOggi = { punti, det };
+        }
+        return { totale, serie, giorni, oggi: risOggi, allenamentiSett: getSett(oggi).allenamenti };
+    }
+
+    function livelloDa(totale) {
+        let i = 0;
+        LIVELLI.forEach((l, idx) => { if (totale >= l.min) i = idx; });
+        return i;
+    }
+
+    function statoTraguardoPeso() {
+        if (!pesoStorico.length) return null;
+        const mm = calcolaMediaMobile(pesoStorico);
+        const idxStart = pesoStorico.findIndex(p => p.data >= PUNTI_START);
+        const base = idxStart >= 0 ? mm[idxStart] : mm[mm.length - 1];
+        const attuale = mm[mm.length - 1];
+        const idxRagg = pesoStorico.findIndex((p, i) => p.data >= PUNTI_START && mm[i] <= TRAGUARDO_PESO);
+        let pct = base > TRAGUARDO_PESO ? (base - attuale) / (base - TRAGUARDO_PESO) * 100 : 100;
+        if (idxRagg >= 0) pct = 100;
+        return { attuale, pct: Math.max(0, Math.min(100, pct)), raggiunto: idxRagg >= 0 ? pesoStorico[idxRagg].data : null };
+    }
+
+    function coriandoli(n = 60) {
+        const colori = ['#E5483F', '#D34457', '#F0C7CE', '#790F20', '#E7DCDD'];
+        for (let i = 0; i < n; i++) {
+            const c = document.createElement('div');
+            c.className = 'coriandolo';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.background = colori[i % colori.length];
+            c.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+            c.style.animationDelay = (Math.random() * 0.4) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3600);
+        }
+    }
+
+    function aggiornaPuntiLive() {
+        const totEl = document.getElementById('punti-totale');
+        if (!totEl) return;
+        const ris = calcolaPunti(righePunti || [], raccogliStatoCorrente());
+        ultimoCalcolo = ris;
+        const pronto = righePunti !== null;
+
+        // Livello
+        const li = livelloDa(ris.totale);
+        const liv = LIVELLI[li], next = LIVELLI[li + 1];
+        totEl.textContent = pronto ? ris.totale : '…';
+        document.getElementById('liv-num').textContent = next ? `Mancano ${Math.max(0, next.min - ris.totale)} punti a ${next.nome}` : 'Hai raggiunto il livello massimo';
+        document.getElementById('liv-nome').textContent = 'Livello ' + liv.nome;
+        const med = document.getElementById('liv-medaglia');
+        med.innerHTML = MEDAGLIA_SVG; med.style.background = liv.bg; med.style.color = liv.fg;
+        const pctLiv = next ? (ris.totale - liv.min) / (next.min - liv.min) * 100 : 100;
+        document.getElementById('liv-bar').style.width = Math.min(100, pctLiv) + '%';
+        document.getElementById('liv-da').textContent = `${liv.nome} · ${liv.min}`;
+        document.getElementById('liv-a').textContent = next ? `${next.nome} · ${next.min}` : 'Livello massimo';
+
+        if (pronto) {
+            try {
+                const visto = localStorage.getItem('livello-visto');
+                if (visto !== null && li > parseInt(visto, 10)) {
+                    mostraAvviso(`🏅 Nuovo livello: ${liv.nome}!`, 5000);
+                    coriandoli();
+                }
+                if (visto === null || li > parseInt(visto, 10)) localStorage.setItem('livello-visto', String(li));
+            } catch (e) { /* ignora */ }
+        }
+
+        // Scala livelli
+        document.getElementById('livelli').innerHTML = LIVELLI.map((l, i) => {
+            const stato = i === li ? 'attuale' : (i > li ? 'bloccato' : '');
+            const stile = i <= li ? `background:${l.bg};color:${l.fg};` : '';
+            return `<div class="livello ${stato}"><div class="medaglia" style="${stile}">${i <= li ? MEDAGLIA_SVG : '🔒'}</div>${l.nome}<br>${l.min}</div>`;
+        }).join('');
+
+        // Oggi + serie
+        const oggiEl = document.getElementById('punti-oggi');
+        oggiEl.textContent = ris.oggi.punti;
+        if (ultimoOggi !== null && ris.oggi.punti > ultimoOggi) {
+            oggiEl.classList.remove('pulse'); void oggiEl.offsetWidth; oggiEl.classList.add('pulse');
+        }
+        ultimoOggi = ris.oggi.punti;
+        document.getElementById('punti-serie').textContent = ris.serie;
+        document.getElementById('serie-num').textContent = `${ris.serie} ${ris.serie === 1 ? 'giorno' : 'giorni'}`;
+        document.getElementById('allenamenti-num').textContent = `${Math.min(ris.allenamentiSett, 4)}/4`;
+        document.getElementById('punti-oggi-tot').textContent = `${ris.oggi.punti >= 0 ? '+' : ''}${ris.oggi.punti}`;
+        const sIco = document.getElementById('sorpresa-ico'); if (sIco && !sIco.innerHTML) sIco.innerHTML = ICO.gift;
+
+        // Striscia compatta in Oggi: il motore motivazionale resta visibile senza
+        // riportare tutta la scheda punti nella home.
+        const livelloOggi = LIVELLI[li] || LIVELLI[0];
+        const stripLevel = document.getElementById('today-points-level');
+        const stripPoints = document.getElementById('today-points-value');
+        const stripStreak = document.getElementById('today-points-streak');
+        const stripMedal = document.getElementById('today-points-medal');
+        if (stripLevel) stripLevel.textContent = `Livello ${livelloOggi.nome}`;
+        if (stripPoints) stripPoints.textContent = ris.oggi.punti;
+        if (stripStreak) stripStreak.innerHTML = `${ICO.flame}<strong>${ris.serie}</strong><span>giorni</span>`;
+        if (stripMedal) { stripMedal.innerHTML = MEDAGLIA_SVG; stripMedal.style.background = livelloOggi.bg; stripMedal.style.color = livelloOggi.fg; }
+
+        const prontaSorpresa = sorpresaPronta();
+        const gift = document.getElementById('today-points-gift');
+        if (gift) {
+            gift.classList.toggle('visible', prontaSorpresa);
+            gift.setAttribute('aria-hidden', prontaSorpresa ? 'false' : 'true');
+        }
+        const progressiBadge = document.getElementById('progressi-badge');
+        if (progressiBadge) progressiBadge.classList.toggle('visible', prontaSorpresa);
+
+        // Settimana
+        const oggi = getDataOggi();
+        const lun = mondayOf(new Date());
+        document.getElementById('settimana').innerHTML = GIORNI_SETT.map((g, i) => {
+            const ds = formatLocalISO(addDays(lun, i));
+            const info = ris.giorni[ds];
+            let cls = '';
+            if (ds === oggi) cls = info && info.valido ? 'on' : 'oggi';
+            else if (info && info.valido) cls = 'on';
+            return `<div class="giorno"><div class="pallino ${cls}">${cls === 'on' ? ICO.check : (cls === 'oggi' ? g : '')}</div>${g}</div>`;
+        }).join('');
+
+        // Allenamenti
+        document.getElementById('allenamenti-ico').innerHTML = [0, 1, 2, 3]
+            .map(i => `<span class="peso-ico ${i < ris.allenamentiSett ? 'on' : ''}">${ICO.dumbbell}</span>`).join('');
+
+        // Chips di oggi
+        document.getElementById('punti-chips').innerHTML = ris.oggi.det.length
+            ? ris.oggi.det.map(d => `<span class="chip ${d.v < 0 ? 'meno' : ''}">${d.v > 0 ? '+' : '−'}${Math.abs(d.v)} ${escapeHtml(d.txt)}</span>`).join('')
+            : '<span style="font-size:0.85rem; color:var(--text-muted); font-style:italic;">Ancora nessun punto oggi.</span>';
+
+        // Traguardo peso
+        const tp = statoTraguardoPeso();
+        const tVal = document.getElementById('traguardo-val');
+        const tNota = document.getElementById('traguardo-nota');
+        if (tp) {
+            tVal.textContent = tp.attuale.toFixed(1).replace('.', ',');
+            document.getElementById('traguardo-bar').style.width = tp.pct + '%';
+            tNota.textContent = tp.raggiunto ? `Raggiunto il ${formatDataBreve(tp.raggiunto)} 🎉` : '';
+            if (tp.raggiunto) {
+                try {
+                    if (!localStorage.getItem('traguardo-54-visto')) {
+                        localStorage.setItem('traguardo-54-visto', '1');
+                        mostraAvviso(`🏁 Traguardo ${TRAGUARDO_PESO} kg raggiunto!`, 5000);
+                        coriandoli();
+                    }
+                } catch (e) { /* ignora */ }
+            }
+        } else {
+            tVal.textContent = '–';
+            tNota.textContent = 'Registra il peso per iniziare.';
+        }
+
+        renderSorpresa();
+    }
+
+    async function caricaPunti() {
+        if (!supabaseClient || !currentUser) return;
+        try {
+            const daLunedi = formatLocalISO(mondayOf(parseISODate(PUNTI_START)));
+            const campi = 'data, proteine, carboidrati, grassi, acqua, allenamento, pasti_selezionati, extras_stepper, vino_bicchieri, formaggio_usato';
+            const leggi = (sel) => supabaseClient.from('diario').select(sel)
+                .eq('user_id', currentUser.id).gte('data', daLunedi).order('data', { ascending: true });
+            let { data, error } = await leggi(campi + ', pianoforte');
+            if (error && /pianoforte/i.test(error.message || '')) ({ data, error } = await leggi(campi));
+            if (error) { console.error('Errore caricamento punti:', error); return; }
+            const oggi = getDataOggi();
+            righePunti = (data || []).filter(r => r.data !== oggi);
+            aggiornaPuntiLive();
+        } catch (e) { console.error('Errore caricamento punti:', e); }
+    }
+
+    // ---- Sorprese: Supabase, con ripiego sul telefono se le tabelle non esistono ----
+    function salvaSorpreseLocali() {
+        try {
+            localStorage.setItem('sorprese-local', JSON.stringify(sorprese));
+            localStorage.setItem('estrazioni-local', JSON.stringify(estrazioni));
+        } catch (e) { console.error(e); }
+    }
+
+    async function caricaSorprese() {
+        try {
+            if (!supabaseClient || !currentUser) throw new Error('offline');
+            const [a, b] = await Promise.all([
+                supabaseClient.from('sorprese').select('*').eq('user_id', currentUser.id).order('id', { ascending: true }),
+                supabaseClient.from('estrazioni').select('*').eq('user_id', currentUser.id).order('id', { ascending: false })
+            ]);
+            if (a.error || b.error) throw (a.error || b.error);
+            sorpreseMode = 'cloud';
+            sorprese = a.data || [];
+            estrazioni = b.data || [];
+        } catch (e) {
+            console.warn('Sorprese in modalità locale:', e);
+            sorpreseMode = 'local';
+            try { sorprese = JSON.parse(localStorage.getItem('sorprese-local') || '[]'); } catch (_) { sorprese = []; }
+            try { estrazioni = JSON.parse(localStorage.getItem('estrazioni-local') || '[]'); } catch (_) { estrazioni = []; }
+        }
+
+        const seedKey = 'sorprese-seeded-' + sorpreseMode;
+        if (!sorprese.length && !localStorage.getItem(seedKey)) {
+            localStorage.setItem(seedKey, '1');
+            for (const nome of SORPRESE_DEFAULT) await aggiungiSorpresa(nome, true);
+        }
+
+        const note = document.getElementById('sorprese-storage-note');
+        if (note) note.textContent = sorpreseMode === 'local'
+            ? 'Sorprese salvate solo su questo dispositivo: crea le tabelle "sorprese" ed "estrazioni" su Supabase per sincronizzarle.'
+            : '';
+        renderSorpreseLista();
+        aggiornaPuntiLive();
+    }
+
+    async function aggiungiSorpresa(nome, silenzioso) {
+        if (sorpreseMode === 'cloud') {
+            const { data, error } = await supabaseClient.from('sorprese')
+                .insert([{ user_id: currentUser.id, nome }]).select();
+            if (error) { mostraAvviso('Errore nel salvare la sorpresa.'); console.error(error); return; }
+            sorprese.push(data[0]);
+        } else {
+            sorprese.push({ id: 'l' + Date.now() + Math.random().toString(36).slice(2, 6), nome });
+            salvaSorpreseLocali();
+        }
+        if (!silenzioso) { mostraAvviso('Sorpresa aggiunta 🎁'); renderSorpreseLista(); }
+    }
+
+    function aggiungiSorpresaDaForm() {
+        const el = document.getElementById('sorpresa-nome');
+        const nome = el.value.trim();
+        if (!nome) { mostraAvviso('Scrivi la sorpresa da aggiungere.'); return; }
+        aggiungiSorpresa(nome).then(() => { el.value = ''; });
+    }
+
+    async function eliminaSorpresa(id) {
+        const s = sorprese.find(x => String(x.id) === String(id));
+        if (!s || !confirm(`Togliere "${s.nome}" dalle sorprese?`)) return;
+        if (sorpreseMode === 'cloud') {
+            const { error } = await supabaseClient.from('sorprese').delete().eq('id', s.id);
+            if (error) { mostraAvviso('Errore nell\'eliminare la sorpresa.'); return; }
+        }
+        sorprese = sorprese.filter(x => x !== s);
+        if (sorpreseMode === 'local') salvaSorpreseLocali();
+        renderSorpreseLista();
+    }
+
+    function sorpresaPronta() {
+        if (!ultimoCalcolo || righePunti === null) return false;
+        return Math.floor(ultimoCalcolo.totale / SOGLIA_SORPRESA) > estrazioni.length;
+    }
+
+    function renderSorpresa() {
+        const box = document.getElementById('sorpresa-box');
+        if (!box || !ultimoCalcolo) return;
+        const pronta = sorpresaPronta();
+        const progresso = Math.max(0, ultimoCalcolo.totale - estrazioni.length * SOGLIA_SORPRESA);
+        box.classList.toggle('pronta', pronta);
+        document.getElementById('btn-sorpresa').style.display = pronta ? 'block' : 'none';
+        document.getElementById('sorpresa-bar').style.width = (pronta ? 100 : Math.min(100, progresso / SOGLIA_SORPRESA * 100)) + '%';
+        document.getElementById('sorpresa-testo').textContent = pronta
+            ? 'È pronta: aprila!'
+            : `Prossima tra ${SOGLIA_SORPRESA - progresso} punti`;
+    }
+
+    function renderSorpreseLista() {
+        const lista = document.getElementById('sorprese-lista');
+        const vinte = document.getElementById('estrazioni-lista');
+        if (lista) lista.innerHTML = sorprese.length
+            ? sorprese.map(s => `<div class="sorpresa-item"><span>${escapeHtml(s.nome)}</span><button type="button" class="btn-x" aria-label="Elimina" onclick="eliminaSorpresa('${s.id}')">×</button></div>`).join('')
+            : '<div class="cycle-note">Nessuna sorpresa: aggiungine una qui sotto.</div>';
+        if (vinte) vinte.innerHTML = estrazioni.length
+            ? estrazioni.map(e => `<li><span>${escapeHtml(e.nome)}</span><span style="color:var(--text-muted);">${formatDataBreve(e.data)}</span></li>`).join('')
+            : '<li><em>Ancora nessuna.</em></li>';
+    }
+
+    async function apriSorpresa() {
+        if (!sorpresaPronta()) return;
+        if (!sorprese.length) { mostraAvviso('Aggiungi almeno una sorpresa alla lista.'); return; }
+        let pool = sorprese;
+        if (sorprese.length > 1 && estrazioni.length) pool = sorprese.filter(s => s.nome !== estrazioni[0].nome);
+        const scelta = pool[Math.floor(Math.random() * pool.length)];
+
+        const estrazione = { nome: scelta.nome, data: getDataOggi() };
+        if (sorpreseMode === 'cloud') {
+            const { data, error } = await supabaseClient.from('estrazioni')
+                .insert([{ user_id: currentUser.id, ...estrazione }]).select();
+            if (error) { mostraAvviso('Errore nell\'aprire la sorpresa.'); console.error(error); return; }
+            estrazioni.unshift(data[0]);
+        } else {
+            estrazioni.unshift({ id: 'l' + Date.now(), ...estrazione });
+            salvaSorpreseLocali();
+        }
+
+        const overlay = document.getElementById('reveal');
+        const box = document.getElementById('reveal-box');
+        const titolo = document.getElementById('reveal-titolo');
+        const sub = document.getElementById('reveal-sub');
+        titolo.textContent = '';
+        sub.textContent = 'Apertura in corso…';
+        box.textContent = '🎁';
+        box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+        overlay.style.display = 'flex';
+        setTimeout(() => {
+            box.textContent = '🎉';
+            sub.textContent = 'Hai vinto';
+            titolo.textContent = scelta.nome;
+            coriandoli();
+        }, 1300);
+
+        renderSorpreseLista();
+        aggiornaPuntiLive();
+    }
+
+    function chiudiReveal() { document.getElementById('reveal').style.display = 'none'; }
 
     // ---- STAMPA PDF ----
     function elencoPastiSelezionati() {
         const sezioni = [
             { id: 'sec-colazione', titolo: 'Colazione' },
-            { id: 'sec-minipasto-pt', titolo: 'Mini-pasto pre-PT' },
+            { id: 'sec-minipasto-pt', titolo: 'Spuntino' },
             { id: 'sec-pranzo', titolo: 'Pranzo' },
             { id: 'sec-cena', titolo: 'Cena' },
             { id: 'sec-budget', titolo: 'Extra' }
@@ -1741,7 +3250,7 @@
         const allenamento = document.querySelector('[data-group="allenamento"] .active');
         const sonno = document.querySelector('[data-group="sonno"] .active');
         const acqua = document.querySelector('[data-group="acqua"] .active');
-        const peso = document.querySelector('#weight-picker .picker-item.selected');
+        const peso = pesoToccatoOggi() ? { textContent: pesoValore.toFixed(1).replace('.', ',') + ' kg' } : null;
         const vinoBtn = document.querySelector('[data-group="vino"] .active');
         const aperitivoBtn = document.querySelector('[data-group="aperitivo"] .active');
 
@@ -1771,6 +3280,7 @@
                 <li><strong>Gonfiore Addominale:</strong> ${gonfiore ? gonfiore.textContent : 'Non specificato'}</li>
                 <li><strong>Allenamento:</strong> ${allenamento ? allenamento.textContent : 'Non specificato'}</li>
                 <li><strong>Sonno:</strong> ${sonno ? sonno.textContent : 'Non specificato'}</li>
+                <li><strong>Pianoforte:</strong> ${document.querySelector('[data-group="pianoforte"] .active')?.textContent || 'Non specificato'}</li>
                 <li><strong>Acqua:</strong> ${acqua ? acqua.textContent : 'Non specificato'}</li>
             </ul>
             <h2>Note della Giornata</h2>
