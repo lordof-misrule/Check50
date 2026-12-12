@@ -10,14 +10,7 @@
     <style>
         :root {
             box-sizing: border-box;
-            --primary: #2c3e50;
-            --accent: #27ae60;
-            --pink: #d63384;
-            --bg: #f8f9fa;
-            --card-bg: #ffffff;
-            --border: #e9ecef;
-            --text: #333333;
-            --text-muted: #6c757d;
+
             padding-top: env(safe-area-inset-top, 0px);
             padding-bottom: env(safe-area-inset-bottom, 0px);
         }
@@ -25,28 +18,15 @@
         html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
+
             line-height: 1.5;
             margin: 0;
-            padding: 20px 12px 100px 12px;
+
         }
 
         .container {
-            max-width: 650px;
+
             margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin: 0 0 6px 0;
         }
 
         .subtitle {
@@ -60,10 +40,9 @@
             top: calc(10px + env(safe-area-inset-top, 0px));
             left: 50%;
             transform: translateX(-50%);
-            background: var(--primary);
-            color: #fff;
+
             padding: 9px 18px;
-            border-radius: 8px;
+
             font-size: 0.85rem;
             z-index: 2000;
             box-shadow: 0 4px 12px rgba(0,0,0,0.25);
@@ -74,146 +53,115 @@
         /* Fixed Top Summary Bar */
         .summary-sticky {
             position: sticky;
-            top: calc(10px + env(safe-area-inset-top, 0px));
+
             z-index: 100;
-            margin-bottom: 20px;
+
         }
         .summary-bar {
-            background: var(--primary);
+
             color: white;
-            border-radius: 12px 12px 0 0;
-            padding: 12px 20px;
+
             display: flex;
             justify-content: space-around;
             align-items: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
         }
 
         .summary-item { text-align: center; flex: 1; }
-        .summary-value { font-size: 1.05rem; font-weight: 700; color: #2ecc71; }
-        .summary-value.val-yellow { color: #f1c40f; }
-        .summary-value.val-green { color: #2ecc71; }
-        .summary-value.val-red { color: #e74c3c; }
-        .avg-metric.val-yellow { color: #d4a017; font-weight: 700; }
-        .avg-metric.val-green { color: #1b8744; font-weight: 700; }
+
+        .avg-metric.val-yellow { font-weight: 700; }
+        .avg-metric.val-green { font-weight: 700; }
         .avg-metric.val-red { color: #c0392b; font-weight: 700; }
-        .summary-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.3px; opacity: 0.9; }
+        .summary-label { text-transform: uppercase; letter-spacing: 0.3px; opacity: 0.9; }
         .target-note {
             text-align: center;
-            font-size: 0.72rem;
-            color: #ffffffcc;
-            background: #1a2530;
-            padding: 6px 10px 8px;
-            border-radius: 0 0 12px 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
 
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: 1px solid var(--border);
+            padding: 6px 10px 8px;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 8px;
-            margin-bottom: 14px;
+
         }
 
-        .card-header.toggleable { cursor: pointer; margin-bottom: 0; border-bottom: none; }
-        .card-header.toggleable.open { border-bottom: 2px solid var(--border); margin-bottom: 14px; }
-
-        .card-title { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
-        .card-meta { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+        .card-title { font-weight: 700; }
+        .card-meta { font-size: 0.8rem; font-weight: 600; }
         .chevron { font-size: 0.8rem; color: var(--text-muted); margin-left: 6px; }
 
         .section-subtitle {
-            font-size: 0.85rem;
+
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
+
             margin: 14px 0 8px 0;
         }
 
         .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
 
         label.check-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.95rem;
+
             cursor: pointer;
             user-select: none;
-            padding: 4px 0;
+
         }
         label.check-item.disabled { opacity: 0.4; pointer-events: none; text-decoration: line-through; }
-        label.check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+        label.check-item input[type="checkbox"] { margin-top: 2px; cursor: pointer; }
 
         .counter-note {
             font-size: 0.78rem;
-            color: var(--accent);
-            background: #eafaf1;
+
             border-radius: 6px;
             padding: 4px 8px;
             margin: 6px 0 4px 0;
             display: inline-block;
         }
-        .counter-note.val-green { color: #1b8744; background: #eafaf1; }
-        .counter-note.val-yellow { color: #b7791f; background: #fff8e1; }
-        .counter-note.val-red { color: #c0392b; background: #fdecea; }
 
         .stepper-group { display: flex; flex-direction: column; gap: 10px; }
         .stepper-item {
             display: flex; align-items: center; justify-content: space-between;
-            gap: 10px; padding: 6px 0;
+            gap: 10px;
         }
         .stepper-label { font-size: 0.95rem; flex: 1; }
         .stepper-controls { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
         .stepper-btn {
-            width: 30px; height: 30px; border-radius: 50%;
-            border: 1px solid var(--accent); background: var(--card-bg);
-            color: var(--accent); font-size: 1.1rem; font-weight: 700;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            font-size: 1.1rem; font-weight: 700;
             cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1;
         }
         .stepper-btn:active { background: #eafaf1; }
         .stepper-value { min-width: 20px; text-align: center; font-weight: 600; font-size: 0.95rem; }
 
-        /* Cycle Component */
-        .cycle-card { border-left: 6px solid var(--pink); }
-        .cycle-status { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-bottom: 12px; }
-        .cycle-days-badge { background: #fce4ec; color: var(--pink); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; }
-        .cycle-phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; margin-bottom: 10px; }
-        .phase-box { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 2px; font-size: 0.75rem; color: var(--text-muted); }
-        .phase-box.active { background: var(--pink); color: white; border-color: var(--pink); font-weight: bold; }
-        .cycle-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin-top: 6px; }
+        .cycle-status { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .cycle-days-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; }
+        .cycle-phases { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; margin-bottom: 10px; }
+        .phase-box { border: 1px solid var(--border); border-radius: 6px; padding: 6px 2px; font-size: 0.75rem; }
+        .phase-box.active { font-weight: bold; }
+        .cycle-note { font-size: 0.8rem; font-style: italic; margin-top: 6px; }
         .cycle-input-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
         .cycle-input-row label { font-size: 0.8rem; color: var(--text-muted); }
-        .cycle-input-row input[type="date"] { flex: 1; min-width: 140px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.85rem; }
-        .btn-save-period { background: var(--pink); color: white; border: none; padding: 7px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+        .cycle-input-row input[type="date"] { flex: 1; min-width: 140px; padding: 6px 8px; border-radius: 6px; font-family: inherit; font-size: 0.85rem; }
+        .btn-save-period { border: none; padding: 7px 14px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
         .btn-save-period:hover { opacity: 0.9; }
         .cycle-save-msg { font-size: 0.75rem; color: var(--accent); min-height: 14px; margin-bottom: 8px; }
 
-        .button-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .button-group { display: flex; flex-wrap: wrap; }
         .btn-option {
-            flex: 1; min-width: 60px; padding: 10px 8px;
-            border: 1px solid #cbd5e0; border-radius: 8px;
-            background-color: var(--card-bg); color: var(--text-muted);
+            flex: 1; min-width: 60px;
+
             font-weight: 500; font-size: 0.9rem; cursor: pointer; text-align: center;
-            transition: all 0.2s ease;
+
         }
         .btn-option:hover { border-color: var(--accent); color: var(--accent); }
-        .btn-option.active { background-color: #e8f8f5; border-color: var(--accent); color: #1b8744; font-weight: 600; }
+        .btn-option.active { font-weight: 600; }
 
         .description-text {
-            margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); font-style: italic;
-            background-color: var(--bg); padding: 8px 12px; border-left: 3px solid var(--accent);
+            margin-top: 8px; font-size: 0.85rem; font-style: italic;
+            padding: 8px 12px; border-left: 3px solid var(--accent);
             border-radius: 4px; display: none;
         }
         #bristol-section { display: none; }
@@ -226,131 +174,124 @@
         .picker-selection-highlight { position: absolute; top: 40px; left: 0; right: 0; height: 40px; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); background-color: rgba(39, 174, 96, 0.05); pointer-events: none; }
 
         textarea {
-            width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+            width: 100%; padding: 10px; border-radius: 8px;
             box-sizing: border-box; font-family: inherit; font-size: 0.9rem; margin-top: 6px;
             resize: vertical; min-height: 70px;
         }
         textarea:focus { outline: none; border-color: var(--accent); }
 
-        .badge-max { font-size: 0.75rem; color: #d35400; font-weight: normal; }
+        .badge-max { font-weight: normal; }
 
         /* Blocco orario pranzo/cena */
         .meal-lock-note {
-            display: none; margin-top: 12px; padding: 10px 12px;
-            background: var(--bg); border: 1px dashed var(--border); border-radius: 8px;
-            font-size: 0.85rem; color: var(--text-muted); text-align: center;
+
+            text-align: center;
         }
         .card.meal-locked .card-title { opacity: 0.55; }
         .card.meal-locked .card-header { cursor: default; }
 
         .action-bar {
-            position: fixed; bottom: 0; left: 0; right: 0;
-            background: #ffffff; border-top: 1px solid var(--border);
-            padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
-            display: flex; justify-content: center; gap: 12px;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 1000;
+            position: fixed; left: 0; right: 0;
+            border-top: 1px solid var(--border);
+
+            justify-content: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
         }
         .btn-action {
-            background-color: var(--primary); color: white; border: none;
-            padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+            border: none;
+            padding: 10px 18px; font-size: 0.9rem; font-weight: 600;
             cursor: pointer; display: flex; align-items: center; gap: 6px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: background 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
         .btn-action:hover { background-color: #1a252f; }
         .btn-cloud { background-color: var(--accent); }
         .btn-cloud:hover { background-color: #219653; }
 
         .chart-container { position: relative; height: 220px; width: 100%; margin-top: 10px; }
-        .chart-empty-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; text-align: center; margin-top: 8px; display: none; }
+        .chart-empty-note { font-size: 0.8rem; font-style: italic; text-align: center; margin-top: 8px; }
 
         /* Selettore periodo grafico peso */
         .range-switch { display: flex; gap: 4px; }
         .range-btn {
-            border: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted);
+            border: 1px solid var(--border);
             border-radius: 6px; padding: 3px 9px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
         }
-        .range-btn.active { background: #e8f8f5; border-color: var(--accent); color: #1b8744; }
-        .peso-summary { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; text-align: center; }
+
+        .peso-summary { font-size: 0.8rem; margin-top: 8px; text-align: center; }
 
         .test-mode-note { margin: 0 0 12px; padding: 8px 11px; border-radius: 9px; background: #fff8e6; color: #80621c; font-size: .72rem; font-weight: 700; letter-spacing: .035em; text-align: center; }
         .btn-cloud:disabled { pointer-events:none; }
         #auth-overlay {
-            display: flex; position: fixed; inset: 0; background: rgba(44, 62, 80, 0.94);
+            position: fixed; inset: 0;
             z-index: 3000; align-items: center; justify-content: center; padding: 20px;
         }
-        .auth-box { background: #fff; border-radius: 14px; padding: 28px 24px; max-width: 340px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .auth-box h2 { margin: 0 0 4px 0; font-size: 1.2rem; color: var(--primary); text-align: center; }
-        .auth-box p { margin: 0 0 18px 0; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+        .auth-box { border-radius: 14px; padding: 28px 24px; max-width: 340px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .auth-box h2 { margin: 0 0 4px 0; font-size: 1.2rem; text-align: center; }
+        .auth-box p { margin: 0 0 18px 0; font-size: 0.85rem; text-align: center; }
         .auth-box input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; font-family: inherit; }
-        #auth-error { font-size: 0.8rem; color: #c0392b; margin-bottom: 10px; min-height: 16px; }
+        #auth-error { font-size: 0.8rem; margin-bottom: 10px; min-height: 16px; }
         .auth-box button { width: 100%; border: none; padding: 11px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 8px; font-size: 0.9rem; }
-        .btn-auth-login { background: var(--primary); color: #fff; }
-        .btn-auth-signup { background: var(--accent); color: #fff; margin-bottom: 0; }
-        #user-bar { display: none; justify-content: center; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.8rem; color: var(--text-muted); }
-        #user-bar button { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 0.75rem; color: var(--text-muted); }
 
-        /* Punti, livelli e sorprese — palette blu notte + senape */
-        :root {
-            --navy: #1F2D3D; --navy-2: #34475C; --navy-soft: #B5C2D0;
-            --senape: #D4A72C; --senape-l: #E3BE52; --senape-p: #F6EDCC; --senape-d: #5C4610; --senape-m: #A07D1C;
-        }
-        .liv-box { background: var(--navy); border-radius: 12px; padding: 14px 16px; color: #fff; }
-        .liv-top { display: flex; align-items: center; gap: 12px; }
-        .medaglia { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.75); flex: 0 0 auto; }
-        .medaglia svg { width: 26px; height: 26px; }
-        .liv-sub { font-size: 0.75rem; color: var(--navy-soft); }
-        .liv-nome { font-size: 1.2rem; font-weight: 700; }
+        #user-bar { align-items: center; gap: 10px; font-size: 0.8rem; }
+        #user-bar button { border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 0.75rem; }
+
+        .liv-box { padding: 14px 16px; color: #fff; }
+        .liv-top { display: flex; gap: 12px; }
+        .medaglia { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+
+        .liv-sub { font-size: 0.75rem; }
+
         .liv-pt { text-align: right; }
-        .liv-pt .n { font-size: 1.25rem; font-weight: 800; color: var(--senape-l); }
-        .liv-bar { height: 8px; background: var(--navy-2); border-radius: 4px; margin-top: 12px; overflow: hidden; }
-        .liv-bar > div { height: 100%; background: var(--senape); border-radius: 4px; transition: width 0.6s ease; }
-        .liv-range { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--navy-soft); margin-top: 6px; }
-        .sorpresa-box { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
+
+        .liv-bar { height: 8px; border-radius: 4px; margin-top: 12px; overflow: hidden; }
+        .liv-bar > div { height: 100%; border-radius: 4px; }
+        .liv-range { display: flex; justify-content: space-between; font-size: 0.72rem; margin-top: 6px; }
+        .sorpresa-box { display: flex; align-items: center; gap: 12px; }
         .sorpresa-box.pronta { border: 2px solid var(--senape); background: #fffbef; }
-        .ico-tondo { width: 46px; height: 46px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex: 0 0 auto; }
-        .barra { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
-        .barra > div { height: 100%; background: var(--senape); border-radius: 4px; transition: width 0.6s ease; }
-        .btn-sorpresa { background: var(--navy); color: var(--senape-l); border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-        .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-        .metric { background: var(--bg); border-radius: 10px; padding: 10px 12px; }
-        .metric .l { font-size: 0.75rem; color: var(--text-muted); }
-        .metric .v { font-size: 1.35rem; font-weight: 800; color: var(--navy); display: inline-block; }
-        .pulse { animation: pulse 0.5s ease; }
+        .ico-tondo { display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex: 0 0 auto; }
+        .barra { height: 8px; border-radius: 4px; overflow: hidden; }
+        .barra > div { height: 100%; border-radius: 4px; }
+        .btn-sorpresa { border: none; border-radius: 8px; padding: 9px 14px; font-size: 0.85rem; cursor: pointer; }
+        .metric-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .metric { border-radius: 10px; padding: 10px 12px; }
+        .metric .l { font-size: 0.75rem; }
+        .metric .v { font-size: 1.35rem; font-weight: 800; display: inline-block; }
+
         @keyframes pulse { 50% { transform: scale(1.2); } }
         .settimana { display: flex; justify-content: space-between; }
-        .giorno { text-align: center; font-size: 0.72rem; color: var(--text-muted); }
-        .pallino { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 800; margin-bottom: 3px; background: var(--bg); color: transparent; }
+        .giorno { text-align: center; }
+        .pallino { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 3px; }
         .pallino.on { background: var(--navy); color: var(--senape-l); }
         .pallino.oggi { border: 2px dashed var(--senape); color: var(--senape-m); background: transparent; }
-        .riga-box { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem; }
+        .riga-box { align-items: center; justify-content: space-between; border: 1px solid var(--border); font-size: 0.85rem; }
         .pesi { display: flex; gap: 4px; }
-        .peso-ico { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg); color: #b8c0c8; }
+        .peso-ico { display: flex; align-items: center; justify-content: center; }
         .peso-ico.on { background: var(--navy); color: var(--senape-l); }
-        .peso-ico svg { width: 16px; height: 16px; }
+
         .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .chip { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--senape-p); color: var(--senape-d); font-weight: 600; }
-        .chip.meno { background: #eef0f2; color: var(--text-muted); }
+        .chip { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+
         .livelli { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-        .livello { text-align: center; font-size: 0.7rem; color: var(--text-muted); line-height: 1.3; }
-        .livello .medaglia { width: 40px; height: 40px; margin: 0 auto 4px; border: none; }
-        .livello .medaglia svg { width: 22px; height: 22px; }
-        .livello.attuale { color: var(--navy); font-weight: 700; }
-        .livello.attuale .medaglia { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--senape); }
-        .livello.bloccato .medaglia { background: var(--bg); color: #b8c0c8; font-size: 1rem; }
+        .livello { text-align: center; font-size: 0.7rem; line-height: 1.3; }
+        .livello .medaglia { margin: 0 auto 4px; }
+
+        .livello.attuale { font-weight: 700; }
+
+        .livello.bloccato .medaglia { font-size: 1rem; }
         .punti-details { margin-top: 10px; font-size: 0.88rem; }
-        .punti-details summary { cursor: pointer; color: var(--navy); font-weight: 600; padding: 4px 0; }
+        .punti-details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
         .punti-details ul { list-style: none; padding: 0; margin: 6px 0 0 0; }
         .punti-details li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border); }
         .sorpresa-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); }
         .btn-x { background: none; border: none; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; padding: 2px 6px; }
         .add-row { display: flex; gap: 6px; margin-top: 10px; }
         .add-row input { flex: 1; min-width: 0; padding: 7px 8px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.85rem; }
-        .add-row button { background: var(--navy); color: var(--senape-l); border: none; border-radius: 6px; padding: 7px 12px; font-weight: 700; cursor: pointer; }
-        #reveal { display: none; position: fixed; inset: 0; background: rgba(31, 45, 61, 0.94); z-index: 2500; align-items: center; justify-content: center; flex-direction: column; color: #fff; text-align: center; padding: 24px; }
+        .add-row button { border: none; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+        #reveal { display: none; position: fixed; inset: 0; z-index: 2500; align-items: center; justify-content: center; flex-direction: column; color: #fff; text-align: center; padding: 24px; }
         #reveal .box { font-size: 4.5rem; }
         #reveal .box.shake { animation: shake 0.4s ease 3; }
         @keyframes shake { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
-        #reveal .titolo { font-size: 1.5rem; font-weight: 800; color: var(--senape-l); margin-top: 14px; min-height: 2rem; }
+        #reveal .titolo { font-size: 1.5rem; font-weight: 800; margin-top: 14px; min-height: 2rem; }
         .coriandolo { position: fixed; top: -14px; width: 8px; height: 13px; z-index: 2600; pointer-events: none; animation: cade linear forwards; }
         @keyframes cade { to { transform: translateY(110vh) rotate(720deg); } }
 
@@ -367,78 +308,76 @@
             .print-summary-container li { font-size: 0.85rem; padding: 1px 0; }
             .print-summary-container .notes-box { font-size: 0.85rem; font-style: italic; background: #fafafa; border: 1px dashed #ccc; padding: 6px; border-radius: 4px; margin-top: 4px; }
         }
-    
+
         /* ===== UX V2: mobile-first wellness layout ===== */
-        body { background:#f5f6f7; padding:16px 14px 104px; }
+        body { padding:16px 14px 104px; }
         .container { max-width:680px; }
         header { text-align:left; margin:4px 2px 14px; }
-        h1 { font-size:1.55rem; letter-spacing:-0.02em; margin-bottom:2px; }
+        h1 { letter-spacing:-0.02em; }
         .subtitle { font-size:.82rem; }
         #user-bar { justify-content:flex-start; margin-top:7px; }
         .summary-sticky { top:calc(8px + env(safe-area-inset-top,0px)); margin-bottom:14px; }
-        .summary-bar { border-radius:14px 14px 0 0; padding:11px 12px; box-shadow:0 6px 18px rgba(31,45,61,.12); }
+        .summary-bar { border-radius:14px 14px 0 0; padding:11px 12px; }
         .summary-item { min-width:0; }
         .summary-value { font-size:.98rem; }
         .summary-label { font-size:.62rem; }
         .target-note { border-radius:0 0 14px 14px; font-size:.69rem; }
-        .card { border:0; border-radius:16px; padding:18px; margin-bottom:12px; box-shadow:0 2px 12px rgba(31,45,61,.055); }
+        .card { border-radius:16px; padding:18px; margin-bottom:12px; }
         .card-header { border-bottom:1px solid #edf0f2; padding-bottom:11px; margin-bottom:13px; }
         .card-title { font-size:1.02rem; }
         .section-subtitle { font-size:.72rem; letter-spacing:.55px; margin-top:17px; }
-        label.check-item { padding:9px 0; gap:11px; line-height:1.35; }
-        label.check-item input[type="checkbox"] { width:20px; height:20px; flex:0 0 auto; }
+
         .button-group { gap:7px; }
-        .btn-option { min-height:42px; padding:10px 9px; border-radius:10px; }
+        .btn-option { padding:10px 9px; }
         .stepper-item { padding:9px 0; }
         .stepper-btn { width:34px; height:34px; }
-        .meal-lock-note { display:none; margin:10px 0 0; padding:12px 13px; border:0; background:#f1f3f5; border-radius:11px; font-size:.82rem; }
+        .meal-lock-note { margin:10px 0 0; padding:12px 13px; border:0; border-radius:11px; font-size:.82rem; }
         .card.meal-locked .card-header { opacity:.72; }
         .card.meal-locked .card-title { opacity:1; }
         .card.meal-locked .card-meta { color:#8a929a; }
         .card.meal-locked .meal-lock-note { display:block; }
         /* La barra delle sezioni resta sempre sotto l'intero riepilogo macro, anche quando
            la riga dei target va su due righe. L'altezza viene aggiornata via JS. */
-        .ux-nav { position:sticky; top:calc(var(--summary-stack-height, 116px) + env(safe-area-inset-top,0px)); z-index:90; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:rgba(245,246,247,.94); backdrop-filter:blur(12px); padding:5px; margin:0 -2px 12px; border-radius:14px; border:1px solid rgba(220,224,228,.8); }
-        .ux-tab { border:0; background:transparent; color:#69737d; padding:9px 6px; border-radius:10px; font-family:inherit; font-size:.78rem; font-weight:600; line-height:1.2; cursor:pointer; position:relative; }
-        .ux-tab.active { background:#fff; color:#1f2d3d; box-shadow:0 2px 8px rgba(31,45,61,.08); }
-        .ux-tab-badge { position:absolute; top:4px; right:12%; width:7px; height:7px; border-radius:50%; background:var(--senape); box-shadow:0 0 0 2px #fff; display:none; }
+        .ux-nav { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+        .ux-tab { border:0; background:transparent; border-radius:10px; font-family:inherit; font-weight:600; line-height:1.2; cursor:pointer; position:relative; }
+
+        .ux-tab-badge { position:absolute; width:7px; height:7px; border-radius:50%; display:none; }
         .ux-tab-badge.visible { display:block; }
 
         /* Striscia motivazionale compatta, sempre visibile nella sezione Oggi */
-        .today-points-strip { display:flex; align-items:center; gap:10px; min-height:48px; margin:0 2px 12px; padding:9px 11px; background:#fff; border-radius:13px; box-shadow:0 2px 10px rgba(31,45,61,.045); }
-        .today-points-medal { width:32px; height:32px; border-radius:50%; background:var(--navy); color:var(--senape-l); display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:.9rem; font-weight:800; }
+        .today-points-strip { display:flex; align-items:center; gap:10px; min-height:48px; }
+        .today-points-medal { width:32px; height:32px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:.9rem; font-weight:800; }
         .today-points-copy { flex:1; min-width:0; line-height:1.1; }
         .today-points-medal svg { width:20px; height:20px; }
-        .today-points-level { font-size:.7rem; color:#8a929a; text-transform:uppercase; letter-spacing:.45px; font-weight:700; }
-        .today-points-value { font-size:.92rem; color:var(--navy); font-weight:800; margin-top:2px; }
-        .today-points-gift { display:none; border:0; background:#fffbef; color:var(--senape-d); width:34px; height:34px; border-radius:10px; font-size:1.05rem; cursor:pointer; }
+
+        .today-points-value { font-size:.92rem; font-weight:800; margin-top:2px; }
+        .today-points-gift { display:none; border:0; width:34px; height:34px; border-radius:10px; font-size:1.05rem; cursor:pointer; }
         .today-points-gift.visible { display:flex; align-items:center; justify-content:center; }
-        .today-points-streak { font-size:.72rem; color:#69737d; white-space:nowrap; }
+        .today-points-streak { font-size:.72rem; white-space:nowrap; }
         /* Peso: controllo compatto +/- al posto del selettore verticale */
-        .weight-stepper { display:flex; align-items:center; justify-content:center; gap:22px; padding:12px 10px; background:#f6f7f8; border-radius:14px; }
-        .weight-stepper button { width:42px; height:42px; border:0; border-radius:50%; background:#fff; color:var(--primary); font-size:1.55rem; font-weight:500; box-shadow:0 2px 8px rgba(31,45,61,.08); }
-        .weight-stepper-value { min-width:105px; text-align:center; color:var(--primary); font-size:1.65rem; font-weight:800; letter-spacing:-.6px; }
+        .weight-stepper { display:flex; align-items:center; justify-content:center; gap:22px; padding:12px 10px; border-radius:14px; }
+        .weight-stepper button { width:42px; height:42px; border-radius:50%; font-size:1.55rem; font-weight:500; }
+        .weight-stepper-value { min-width:105px; text-align:center; font-size:1.65rem; font-weight:800; }
         .weight-stepper-value small { font-size:.75rem; color:#89939c; font-weight:600; }
         #weight-picker { display:none !important; }
         .weight-stepper-value { cursor:pointer; }
-        .weight-stepper.non-registrato .weight-stepper-value { color:#a8b1b9; }
-        .peso-stato { font-size:.76rem; color:#8a929a; text-align:center; margin-top:7px; }
-        .peso-stato.ok { color:#27845c; font-weight:600; }
-        .meal-card-collapsible .meal-content { overflow:hidden; transition:max-height .22s ease, opacity .18s ease; }
-        .meal-card-collapsible.is-collapsed .meal-content { display:none !important; }
-        .meal-card-collapsible .card-header { display:flex; align-items:center; cursor:pointer; }
-        .meal-card-collapsible .meal-status { margin-left:auto; padding-left:8px; color:#87919a; font-size:.72rem; font-weight:600; text-align:right; }
-        .meal-card-collapsible.is-complete .meal-status { color:#27845c; }
-        .meal-card-collapsible .meal-confirm { display:block; width:100%; margin-top:14px; padding:12px; border:0; border-radius:11px; background:var(--navy); color:#fff; font-family:inherit; font-size:.86rem; font-weight:600; }
-        .meal-card-collapsible .meal-chevron { margin-left:8px; color:#89939c; }
-        .meal-card-collapsible.is-collapsed .meal-chevron { transform:rotate(-90deg); }
+
+        .peso-stato { font-size:.76rem; text-align:center; margin-top:7px; }
+        .peso-stato.ok { font-weight:600; }
+        .meal-card-collapsible .meal-content { overflow:hidden; }
+
+        .meal-card-collapsible .card-header { display:flex; align-items:center; }
+        .meal-card-collapsible .meal-status { padding-left:8px; text-align:right; }
+
+        .meal-card-collapsible .meal-confirm { display:block; width:100%; margin-top:14px; padding:12px; border:0; font-family:inherit; font-size:.86rem; }
+
         /* OGGI — home operativa, gerarchia e ritmo mobile */
-        .today-hero { padding:8px 3px 14px; margin:0 2px 2px; }
-        .today-eyebrow { color:#8a929a; font-size:.7rem; font-weight:750; letter-spacing:1.15px; text-transform:uppercase; }
-        .today-date { color:var(--primary); font-size:1.48rem; line-height:1.15; font-weight:800; letter-spacing:-.55px; margin-top:4px; }
+        .today-hero { margin:0 2px 2px; }
+        .today-eyebrow { font-size:.7rem; font-weight:750; letter-spacing:1.15px; text-transform:uppercase; }
+        .today-date { line-height:1.15; font-weight:800; margin-top:4px; }
         .today-weightline { display:flex; align-items:baseline; gap:7px; margin-top:8px; color:#737d87; font-size:.8rem; }
         .today-weightline strong { color:var(--primary); font-size:1rem; font-weight:750; }
-        .today-macro-card { background:#fff; border-radius:16px; padding:15px 16px 13px; margin:0 0 15px; box-shadow:0 3px 14px rgba(31,45,61,.055); }
+        .today-macro-card { border-radius:16px; padding:15px 16px 13px; margin:0 0 15px; }
         .today-macro-top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
         .today-macro-kcal { color:var(--primary); font-size:1.55rem; font-weight:800; letter-spacing:-.5px; }
         .today-macro-kcal small { color:#8b949d; font-size:.78rem; font-weight:600; letter-spacing:0; }
@@ -449,63 +388,57 @@
         .today-macro-item { min-width:0; }
         .today-macro-label { display:flex; justify-content:space-between; gap:3px; color:#707b85; font-size:.68rem; font-weight:650; }
         .today-macro-label strong { color:var(--primary); font-size:.7rem; white-space:nowrap; }
-        .today-macro-track { height:5px; background:#edf0f2; border-radius:9px; overflow:hidden; margin-top:6px; }
-        .today-macro-fill { height:100%; width:0; border-radius:9px; background:#718a9d; transition:width .25s ease; }
+        .today-macro-track { border-radius:9px; overflow:hidden; }
+        .today-macro-fill { height:100%; border-radius:9px; }
         .today-macro-foot { margin-top:10px; color:#929aa2; font-size:.67rem; }
-        #ux-oggi .card { border:0; border-radius:15px; box-shadow:0 2px 12px rgba(31,45,61,.045); padding:16px; margin-bottom:11px; }
+        #ux-oggi .card { border-radius:15px; padding:16px; margin-bottom:11px; }
         #ux-oggi .card-header { border-bottom:1px solid #edf0f2; padding-bottom:10px; margin-bottom:12px; }
         #ux-oggi .card-title { font-size:1.02rem; letter-spacing:-.2px; }
-        #ux-oggi .card-meta { font-size:.72rem; color:#89939c; }
+        #ux-oggi .card-meta { font-size:.72rem; }
         #ux-oggi .section-subtitle { margin:13px 0 7px; font-size:.72rem; letter-spacing:.55px; }
-        #ux-oggi label.check-item { padding:9px 3px; gap:11px; font-size:.9rem; line-height:1.35; border-bottom:1px solid #f1f3f4; }
-        #ux-oggi label.check-item:last-child { border-bottom:0; }
+        #ux-oggi label.check-item { gap:11px; font-size:.9rem; line-height:1.35; }
+
         #ux-oggi label.check-item input[type="checkbox"] { width:20px; height:20px; flex:0 0 20px; }
         #ux-oggi .button-group .btn-option { min-height:43px; border-radius:11px; }
-        #ux-oggi #riepilogo-giornata { background:#f7f8f9; box-shadow:none; }
+
         #ux-oggi #riepilogo-giornata .card-header { border:0; margin-bottom:4px; }
-        #ux-oggi .today-points-strip { box-shadow:none; background:#f5f6f7; margin:0 2px 13px; }
+        #ux-oggi .today-points-strip { margin:0 2px 13px; }
         @media (max-width:380px) { .today-macro-grid { gap:7px; } .today-macro-label { font-size:.63rem; } .today-macro-label strong { font-size:.65rem; } }
 
         .ux-view { display:none; }
         .ux-view.active { display:block; }
         .ux-section-label { font-size:.68rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#8a929a; margin:16px 4px 8px; }
         #sec-punti .liv-box { border-radius:14px; }
-        .action-bar { padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px)); gap:8px; }
+        .action-bar { gap:8px; }
         .btn-action { flex:1; justify-content:center; min-height:44px; border-radius:11px; }
-        @media (min-width:700px){ .ux-tab { font-size:.82rem; } .today-points-strip { margin-left:4px; margin-right:4px; } }
 
-
-        /* Passaggio UX definitivo: navigazione mobile, pasti a schede e check-in */
-        body { padding-bottom: calc(82px + env(safe-area-inset-bottom,0px)); }
-        .ux-nav { position:fixed; top:auto !important; bottom:0; left:0; right:0; z-index:1200; margin:0; padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); border:0; border-top:1px solid #e8ebee; border-radius:16px 16px 0 0; background:rgba(255,255,255,.96); backdrop-filter:blur(16px); box-shadow:0 -4px 18px rgba(31,45,61,.07); }
-        .ux-tab { min-height:44px; font-size:.78rem; }
+        .ux-nav { position:fixed; top:auto !important; bottom:0; left:0; right:0; z-index:1200; margin:0; padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); border:0; border-radius:16px 16px 0 0; backdrop-filter:blur(16px); }
+        .ux-tab { min-height:44px; }
         .today-utilities { display:flex; justify-content:flex-end; margin:-7px 2px 12px; }
         .today-utilities button { border:0; background:transparent; color:#7b8791; font-family:inherit; font-size:.72rem; font-weight:600; padding:6px 2px; }
-        .meal-card-collapsible { transition:box-shadow .2s ease; }
+
         .meal-card-collapsible .card-header { min-height:42px; margin:0; padding:0 0 10px; border:0; cursor:pointer; }
         .meal-card-collapsible.is-collapsed .card-header { padding:0; }
         .meal-card-collapsible.is-collapsed .meal-content { display:none !important; }
         .meal-card-collapsible .meal-content { padding-top:10px; }
-        .meal-card-collapsible .meal-status { font-size:.72rem; color:#7a8791; }
-        .meal-card-collapsible.is-complete { background:#fbfdfb; }
-        .meal-card-collapsible.is-complete .meal-status { color:#27845c; }
-        .meal-card-collapsible .meal-confirm { background:#1f2d3d; color:#fff; border-radius:12px; min-height:46px; }
-        #ux-oggi .check-item { position:relative; display:flex; align-items:center; min-height:50px; padding:11px 42px 11px 13px !important; margin:7px 0; border:1px solid #e9edf0 !important; border-radius:12px; background:#fff; gap:10px; }
-        #ux-oggi .check-item:has(input:checked) { border-color:#9fc9b1 !important; background:#f3faf6; }
-        #ux-oggi .check-item input[type=checkbox] { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
-        #ux-oggi .check-item:after { content:''; position:absolute; right:14px; width:19px; height:19px; border:1.5px solid #cbd3d9; border-radius:6px; background:#fff; }
-        #ux-oggi .check-item:has(input:checked):after { content:'✓'; display:flex; align-items:center; justify-content:center; border-color:#27845c; background:#27845c; color:#fff; font-size:13px; font-weight:800; }
+
+        .meal-card-collapsible .meal-confirm { border-radius:12px; min-height:46px; }
+        #ux-oggi .check-item { position:relative; display:flex; align-items:center; min-height:50px; padding:11px 42px 11px 13px !important; margin:7px 0; border:1px solid #e9edf0 !important; border-radius:12px; }
+
+        #ux-oggi .check-item input[type=checkbox] { position:absolute; opacity:0; pointer-events:none; }
+        #ux-oggi .check-item:after { content:''; position:absolute; right:14px; width:19px; height:19px; border:1.5px solid #cbd3d9; border-radius:6px; }
+        #ux-oggi .check-item:has(input:checked):after { content:'✓'; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; }
         #ux-oggi .check-item span { font-size:.86rem; }
-        .quick-checkin { background:#fff; }
+
         .quick-checkin-row { padding:10px 0 12px; border-bottom:1px solid #f0f2f4; }
         .quick-checkin-row:last-child { border-bottom:0; }
-        .quick-checkin-label { color:#687580; font-size:.75rem; font-weight:750; margin:0 0 8px 2px; }
+        .quick-checkin-label { font-size:.75rem; font-weight:750; margin:0 0 8px 2px; }
         .quick-checkin .button-group { display:grid; grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:7px; }
         .quick-checkin .btn-option { min-height:42px; border-radius:11px; }
         .cycle-compact { padding:14px 15px !important; }
         .cycle-compact .cycle-status { margin-bottom:0; }
-        .cycle-details { margin-top:10px; }
-        .cycle-details summary { color:#6f7b85; font-size:.75rem; font-weight:650; padding:8px 0 2px; cursor:pointer; }
+
+        .cycle-details summary { font-size:.75rem; font-weight:650; padding:8px 0 2px; cursor:pointer; }
         .cycle-compact .cycle-phases { gap:5px; }
         .today-macro-top { flex-direction:row; align-items:center; }
         .today-macro-top > div:first-child { font-size:.74rem; }
@@ -516,16 +449,13 @@
         .prot-row { display:flex; align-items:baseline; gap:8px; margin:8px 0 7px; }
         .prot-row strong { color:var(--primary); font-size:1.35rem; font-weight:800; letter-spacing:-.4px; }
         .prot-target { color:#89929b; font-size:.78rem; font-weight:600; }
-        .prot-track { height:8px; margin-top:0; }
-        .prot-track .today-macro-fill { background:#718a9d; }
-        .prot-track .today-macro-fill.ok { background:#27845c; }
+
         .macro-alerts:empty { display:none; }
         .macro-alerts { margin-top:11px; display:flex; flex-direction:column; gap:6px; }
         .macro-alert { background:#fdecea; color:#a8322a; font-size:.8rem; font-weight:600; padding:7px 10px; border-radius:9px; }
         .summary-sticky.senza-nota .summary-bar { border-radius:14px; }
         .summary-sticky.senza-nota .target-note { display:none; }
         @media (max-width:380px) { .quick-checkin .button-group { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-
 
 /* =====================================================
    Palette Figma — rosso e nero
@@ -545,69 +475,54 @@
   --senape: #E5483F; --senape-l: #E8B08B; --senape-p: #3A2026; --senape-d: #FFFFFF; --senape-m: #E8B08B;
 }
 html { background: var(--bl-bg); }
-body { background: radial-gradient(ellipse at 50% -18%, #090A0B 0, #090A0B 48rem) fixed; color: var(--bl-text); -webkit-font-smoothing: antialiased; }
-header h1 { color: var(--bl-title); letter-spacing: .02em; }
+body { color: var(--bl-text); -webkit-font-smoothing: antialiased; }
+
 .subtitle, #user-bar { color: var(--bl-muted); }
 #user-bar button { background: var(--bl-card-2); color: var(--bl-text); border-color: var(--bl-line-2); }
 .test-mode-note { background: #382A1C; color: #E7C88C; }
-#toast { background: var(--bl-red-2); border: 1px solid #FF806B; border-radius: 12px; color: #fff; }
+#toast { border-radius: 12px; }
 
 /* Riquadro fisso dei macro */
-.summary-bar { background: #151719; border: 1px solid var(--bl-line-2); box-shadow: 0 10px 28px #0006; }
+.summary-bar { border: 1px solid var(--bl-line-2); box-shadow: 0 10px 28px #0006; }
 .summary-label { color: #C9C7C2; }
-.summary-value { color: var(--bl-ok); }
-.summary-value.val-green { color: var(--bl-ok); }
-.summary-value.val-yellow { color: var(--bl-warn); }
-.summary-value.val-red { color: var(--bl-over); }
-.target-note { background: #2B1110; color: #FFB3BD; border: 1px solid var(--bl-line-2); border-top: 0; }
 
-/* Card */
-.card, #ux-oggi .card, #ux-diario .card, .quick-checkin {
-  background: linear-gradient(155deg, #151719, #151719 72%); border: 1px solid var(--bl-line) !important; box-shadow: 0 9px 24px #0003; }
+.target-note { border: 1px solid var(--bl-line-2); border-top: 0; }
+
 .card-header, #ux-oggi .card-header { border-bottom-color: var(--bl-line-2); }
 .card-title, #ux-oggi .card-title { color: #FFFFFF; }
 .card-meta, #ux-oggi .card-meta { color: var(--bl-rose); }
 .section-subtitle, #ux-oggi .section-subtitle { color: var(--bl-soft); }
 .cycle-note, .chart-empty-note, .peso-summary { color: var(--bl-muted); }
-.badge-max { color: #E8A37A; }
 
 /* Home */
 .today-eyebrow { color: var(--bl-muted); }
 .today-date { color: var(--bl-title); }
 .today-weightline { color: var(--bl-muted); }
 .today-weightline strong { color: var(--bl-rose-l); }
-.today-points-strip, #ux-oggi .today-points-strip { background: var(--bl-card-2); border: 1px solid var(--bl-line); box-shadow: none; }
+.today-points-strip, #ux-oggi .today-points-strip { box-shadow: none; }
 .today-points-level { color: var(--bl-muted); }
 .today-points-value { color: var(--bl-title); }
-.today-points-streak { color: var(--bl-soft); }
+
 .today-points-gift { background: var(--bl-red-bg); color: #fff; }
-.today-macro-card { background: linear-gradient(155deg, #151719, #151719 72%); border: 1px solid var(--bl-line); box-shadow: 0 9px 24px #0003; }
+
 .today-macro-caption, .prot-target, .today-macro-kcal, .today-macro-kcal small { color: var(--bl-muted); }
 .prot-row strong { color: var(--bl-title); }
 .today-macro-track, .prot-track { background: #1F2224; }
-.prot-track .today-macro-fill { background: var(--bl-rose); }
-.prot-track .today-macro-fill.ok { background: var(--bl-ok); }
+
 .today-utilities button { color: var(--bl-muted); }
 
-/* Pasti */
-.meal-card-collapsible.is-complete { background: linear-gradient(155deg, #151719, #151719 72%); border-color: #5A2622 !important; }
-.meal-card-collapsible .meal-status { color: var(--bl-muted); }
-.meal-card-collapsible.is-complete .meal-status { color: var(--bl-ok); }
-.meal-card-collapsible .meal-chevron { color: var(--bl-muted); }
-.meal-card-collapsible .meal-confirm { background: var(--bl-red-2); color: #fff; }
 .meal-lock-note { background: var(--bl-sunk); color: var(--bl-muted); }
-#ux-oggi .check-item { background: var(--bl-sunk); border-color: var(--bl-line) !important; color: var(--bl-text); }
+#ux-oggi .check-item { color: var(--bl-text); }
 #ux-oggi .check-item span { color: var(--bl-text); }
-#ux-oggi .check-item:has(input:checked) { background: var(--bl-red-bg); border-color: var(--bl-red) !important; }
+
 #ux-oggi .check-item:after { background: var(--bl-card); border-color: #6E6F70; }
-#ux-oggi .check-item:has(input:checked):after { background: var(--bl-red); border-color: var(--bl-red); color: #fff; }
-label.check-item { color: var(--bl-text); }
+
 label.check-item input[type="checkbox"] { accent-color: var(--bl-red); }
 
 /* Bottoni e controlli */
 .btn-option, #ux-oggi .button-group .btn-option { background: var(--bl-card-2); color: #C9C7C2; border: 1px solid var(--bl-line-2); }
 .btn-option:hover { border-color: var(--bl-red); color: #FFFFFF; }
-.btn-option.active { background: var(--bl-red-active); border-color: var(--bl-red); color: #FFFFFF; box-shadow: inset 0 0 0 1px var(--bl-red); }
+
 .stepper-btn { background: #1B1D1F; border-color: #B83A33; color: #FFFFFF; }
 .stepper-value, .stepper-label { color: var(--bl-text); }
 .counter-note, .counter-note.val-green, .counter-note.val-yellow, .counter-note.val-red { background: #2B1110; color: #E8B08B; border: 1px solid #5A2622; }
@@ -622,43 +537,32 @@ textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px
 .weight-stepper-value { color: var(--bl-title); }
 .weight-stepper.non-registrato .weight-stepper-value { color: #6E6F70; }
 .peso-stato { color: var(--bl-muted); }
-.peso-stato.ok { color: var(--bl-ok); }
 
-/* Ciclo */
-.cycle-card { border-left: 3px solid var(--bl-red) !important; }
 .cycle-status { color: var(--bl-title); }
-.cycle-days-badge { background: #351C1B; color: var(--bl-rose-l); }
+
 .phase-box { background: var(--bl-card-2); border-color: var(--bl-line-2); color: var(--bl-muted); }
-.phase-box.active { background: var(--bl-red-2); border-color: var(--bl-red); color: #fff; }
-.btn-save-period { background: var(--bl-red-2); }
+
 .cycle-details summary { color: var(--bl-soft); }
 
-/* Progressi e punti */
-.liv-box { background: linear-gradient(120deg, #32151C, #151719 75%); border: 1px solid #5A2622; }
 .liv-sub, .liv-range { color: var(--bl-soft); }
 .liv-nome { color: #FFFFFF; }
-.liv-pt .n { color: var(--bl-rose-l); }
+
 .liv-bar, .barra { background: #1F2224; }
-.liv-bar > div, .barra > div { background: linear-gradient(90deg, #B83A33, #FF806B); }
-.sorpresa-box { background: #151719; border-color: var(--bl-line-2); }
+
 .sorpresa-box.pronta { background: #2B1110; border: 1px solid var(--bl-red); }
-.ico-tondo { background: #351C1B; }
-.btn-sorpresa, .add-row button { background: var(--bl-red-2); color: #FFFFFF; }
+
 .metric { background: var(--bl-sunk); }
 .metric .l { color: var(--bl-muted); }
 .metric .v { color: var(--bl-title); }
-.pallino { background: #1F2224; }
+
 .pallino.on { background: var(--bl-red-2); color: #fff; }
 .pallino.oggi { border-color: var(--bl-red); color: var(--bl-rose-l); background: transparent; }
 .giorno, .livello { color: var(--bl-muted); }
-.livello.attuale { color: var(--bl-title); }
-.livello.attuale .medaglia { box-shadow: 0 0 0 2px var(--bl-bg), 0 0 0 4px var(--bl-red); }
-.livello.bloccato .medaglia { background: #1F2224; color: #6E6F70; }
+
 .riga-box { border-color: var(--bl-line-2); color: var(--bl-text); }
-.peso-ico { background: #1F2224; color: #6E6F70; }
+
 .peso-ico.on { background: var(--bl-red-2); color: #fff; }
-.chip { background: #351C1B; color: #FFFFFF; }
-.chip.meno { background: #1F2224; color: var(--bl-muted); }
+
 .punti-details summary { color: var(--bl-rose-l); }
 .punti-details li, .sorpresa-item { border-color: var(--bl-line); }
 .range-btn { background: var(--bl-card-2); border-color: var(--bl-line-2); color: #C9C7C2; }
@@ -670,10 +574,10 @@ textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px
 #reveal .titolo { color: var(--bl-rose-l); }
 
 /* Navigazione in basso */
-.ux-nav { background: #101213F2; border-top: 1px solid var(--bl-line); box-shadow: 0 -4px 18px #0006; }
+.ux-nav { border-top: 1px solid var(--bl-line); box-shadow: 0 -4px 18px #0006; }
 .ux-tab { color: #8C8B88; }
-.ux-tab.active { background: var(--bl-red-bg); color: var(--bl-rose-l); box-shadow: none; }
-.ux-tab-badge { background: #FF806B; box-shadow: 0 0 0 2px #101213; }
+.ux-tab.active { box-shadow: none; }
+.ux-tab-badge { box-shadow: 0 0 0 2px #101213; }
 
 /* Login */
 #auth-overlay { background: #090A0BF2; }
@@ -688,17 +592,16 @@ textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px
 /* Card richiudibili compatte */
 .meal-card-collapsible.is-collapsed, .card-toggle.is-collapsed { padding-top: 14px !important; padding-bottom: 14px !important; }
 .meal-card-collapsible.is-collapsed .card-header, .card-toggle.is-collapsed .card-header { border-bottom: 0 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
-.card-toggle .card-header { cursor: pointer; align-items: center; }
+.card-toggle .card-header { cursor: pointer; }
 .card-toggle.is-collapsed .toggle-body { display: none; }
-.card-toggle .toggle-status { margin-left: auto; padding-left: 8px; font-size: .72rem; font-weight: 600; color: var(--bl-muted); }
+.card-toggle .toggle-status { font-weight: 600; }
 .card-toggle .card-meta { display: none; }
 #ux-oggi .check-item .badge-max { color: #E8A37A; }
-#ux-oggi #riepilogo-giornata { background: linear-gradient(155deg, #151719, #151719 72%); }
+
 #riepilogo-list { color: var(--bl-text); }
 .range-btn { white-space: nowrap; }
-.card-toggle .meal-chevron { margin-left: 8px; }
 
-.meal-card-collapsible .meal-chevron { margin-left: 10px; font-size: .9rem; transition: transform .2s; }
+.meal-card-collapsible .meal-chevron { font-size: .9rem; }
 .meal-card-collapsible .meal-status { margin-left: auto; }
 .cycle-details summary { display: none; }
 .cycle-details { margin-top: 12px; }
@@ -711,11 +614,7 @@ textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px
 .ct-nero { color: #090A0B; }
 .ct-bianco { color: #FFFFFF; }
 .a-flip { display: inline-block; transform: scaleY(-1); }
-.summary-value.val-yellow { color: #FFFFFF; }
 
-.summary-value, .summary-value.val-green, .summary-value.val-yellow { color: #FFFFFF; }
-.summary-value.val-red { color: #FF806B; }
-.prot-track .today-macro-fill { background: #E5483F; }
 .today-weightline strong { color: #FFFFFF; }
 .ct-title { font-size: 2.6rem; letter-spacing: .06em; padding: 18px 18px 16px; }
 
@@ -734,7 +633,7 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 .target-note { background: #2B1110; color: #FF806B; border-color: #5A2622; }
 /* striscia livello come nel Figma: senza riquadro, con linee sopra e sotto */
 .today-points-strip, #ux-oggi .today-points-strip { background: transparent; border: 0; border-top: 1px solid #353739; border-bottom: 1px solid #353739; border-radius: 0; padding: 10px 3px; }
-.today-points-streak { color: #E8B08B; }
+
 /* medaglie esagonali */
 .medaglia, .today-points-medal { border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
   clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
@@ -766,7 +665,7 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 .ux-tab-badge { background: #E5483F; }
 .cycle-days-badge { background: #351C1B; color: #E8B08B; }
 .phase-box.active { background: #E5483F; border-color: #E5483F; color: #090A0B; }
-.cycle-card { border-left: 3px solid #E5483F !important; }
+
 #toast { background: #E5483F; color: #090A0B; border: 0; font-weight: 600; }
 
 /* ===== Template e icone dalla proposta Figma ===== */
@@ -851,15 +750,59 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 .today-weightline { max-width: 42%; text-align: right; }
 .today-weightline strong { font-size: 1.15rem; white-space: nowrap; }
 .meal-card-collapsible.is-collapsed .meal-lock-note { display: none !important; }
-    
+
 /* Login: barra Salva sopra la navigazione */
 .action-bar { bottom: calc(62px + env(safe-area-inset-bottom,0px)) !important; padding: 8px 14px !important; z-index: 1100; border-radius: 14px 14px 0 0; }
 body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important; }
 /* Fasi del ciclo: toccabili */
-.phase-box { cursor: pointer; transition: border-color .15s; }
+.phase-box { cursor: pointer; }
 .phase-box.viewing:not(.active) { border-color: #E5483F; color: #F5F4F1; }
 .cycle-hint { font-size: .72rem; color: #AAA9A6; margin: 8px 2px 2px; }
 #cycle-advice b { color: #F5F4F1; font-style: normal; }
+
+/* Giro dicembre: quote settimanali, alcol da compilare */
+.limiti-sett { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 11px; }
+.limiti-sett .limiti-tit { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: #AAA9A6; margin-right: 2px; }
+.limiti-sett .limite { font-size: .74rem; padding: 4px 9px; border-radius: 999px; background: #151719; border: 1px solid #353739; color: #C9C7C2; }
+.limiti-sett .limite strong { color: #F5F4F1; }
+.limiti-sett .limite.pieno { border-color: #E8B08B; }
+.limiti-sett .limite.oltre { border-color: #E5483F; background: #351C1B; }
+.limiti-sett .limite.oltre strong { color: #E5483F; }
+#sec-alcol.da-compilare { border-color: #E5483F !important; }
+#sec-alcol.da-compilare .toggle-status { color: #E5483F; font-weight: 700; }
+#sec-alcol .stepper-label { font-size: .85rem; }
+
+/* Selettore Ufficio / Casa / Fuori */
+.modo-switch { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin: 4px 0 12px; background: #090A0B; border: 1px solid #353739; border-radius: 12px; }
+.modo-switch button { min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: #AAA9A6; font: 600 .88rem/1 "Inter", sans-serif; cursor: pointer; }
+.modo-switch button.active { background: #351C1B; color: #E5483F; }
+.modo-sez[hidden] { display: none !important; }
+/* Pallini proposti dall'app */
+.settimana .giorno { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.settimana .giorno:disabled { cursor: default; opacity: .55; }
+.pallino.verde { background: #83958F; border-color: #83958F; color: #151719; }
+.pallino.rosso { background: #E5483F; border-color: #E5483F; color: #151719; }
+.pallino.corso { border: 1.5px dashed #E5483F; color: #E5483F; background: transparent; font-weight: 800; }
+.pallino.manuale { box-shadow: 0 0 0 2px #090A0B, 0 0 0 3.5px #E8B08B; }
+.pallino.aperto { transform: scale(1.12); }
+.sett-card .settimana { margin-top: 10px; }
+.today-weightline { cursor: pointer; }
+.giorno-det { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #151719; border: 1px solid #353739; font-size: .84rem; color: #C9C7C2; }
+.giorno-det strong { color: #F5F4F1; }
+.giorno-prop { margin-top: 4px; color: #AAA9A6; font-size: .8rem; }
+.giorno-azioni { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.giorno-azioni button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #353739; background: transparent; color: #C9C7C2; font: 600 .8rem/1 "Inter", sans-serif; cursor: pointer; }
+.giorno-azioni button.active { background: #351C1B; border-color: #E5483F; color: #E5483F; }
+.sett-legenda { margin-top: 8px; font-size: .72rem; color: #AAA9A6; }
+.summary-sticky[hidden] { display: none !important; }
+#ux-oggi .button-group .btn-option.active { background: #351C1B; border-color: #E5483F; color: #E5483F; box-shadow: inset 0 0 0 1px #E5483F; }
+.btn-peso { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 12px; background: #E5483F; color: #090A0B; font: 800 .92rem/1 "Inter", sans-serif; cursor: pointer; }
+.btn-peso[hidden] { display: none; }
+
+.barretta-toggle { display: block; width: 100%; min-height: 42px; margin: 0 0 10px; border-radius: 11px; border: 1px dashed #353739; background: transparent; color: #C9C7C2; font: 600 .85rem/1.2 "Inter", sans-serif; cursor: pointer; }
+.barretta-toggle.active { border: 1px solid #E5483F; background: #351C1B; color: #E5483F; }
+.barretta-toggle.active::before { content: "✓ "; }
+.con-carbo[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -950,8 +893,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
 
         <div class="sub-card">
-            <div class="card-heading"><div><span class="overline">Costanza</span><div class="card-title">La tua serie</div></div><strong class="accent-num" id="serie-num">0 giorni</strong></div>
+            <div class="card-heading"><div><span class="overline">Costanza</span><div class="card-title">Giorni in linea di fila</div></div><strong class="accent-num" id="serie-num">0 giorni</strong></div>
             <div class="settimana" id="settimana"></div>
+            <div id="settimana-det"></div>
+            <div class="sett-legenda">Verde: in linea, +10 · 5 verdi in una settimana: +30 · Rosso: fuori piano · tocca un giorno per vedere il perché o correggerlo</div>
             <div class="workout-row"><span>Allenamenti <small>· a 4 bonus +25</small></span><div class="pesi" id="allenamenti-ico"></div><strong class="accent-num" id="allenamenti-num">0/4</strong></div>
         </div>
 
@@ -979,7 +924,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <summary>Sorprese vinte</summary>
             <ul id="estrazioni-lista"></ul>
         </details>
-        <div class="cycle-note">I punti di oggi diventano definitivi quando salvi nel Cloud. Una giornata vale per la serie da 20 punti in su.</div>
+        <div class="cycle-note">La giornata si salva da sola nel Cloud mentre la compili. La serie conta i giorni verdi di fila: l'app propone il colore, tu puoi correggerlo.</div>
     </div>
 
     <div class="card">
@@ -1038,8 +983,9 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
         <div class="section-subtitle">Fuori (sostituisce quella di casa)</div>
         <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="300" data-prot="4" data-carb="38" data-fatg="12" name="colazione"><span>Colazione fuori (caffè/cappuccino + brioche o dolce)</span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="300" data-prot="4" data-carb="38" data-fatg="12" name="colazione"><span>Colazione fuori (caffè/cappuccino + brioche o dolce) <span class="badge-max">(max 1×/settimana)</span></span></label>
         </div>
+        <div id="colfuori-counter" class="counter-note"></div>
     </div>
 
     <div class="card" id="sec-minipasto-pt">
@@ -1048,10 +994,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
         <div class="checkbox-group">
             <label class="check-item"><input type="checkbox" data-kcal="100" data-prot="1" data-carb="25" data-fatg="0" name="minipasto-carb"><span>Banana</span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="85" data-prot="2" data-carb="20" data-fatg="1" name="minipasto-carb"><span>Kiwi (2)</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="116" data-prot="3" data-carb="20" data-fatg="3" name="minipasto-carb"><span>Crackers, un pacchetto</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="4" data-carb="15" data-fatg="12" id="check-noci"><span>Noci 25g + frutta <span class="badge-max">(2-3×/settimana)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" class="meal-replace-checkbox" data-target-card="sec-minipasto-pt" name="spuntino-nessuno"><span>Niente spuntino oggi</span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="194" data-prot="14.5" data-carb="19" data-fatg="6.5" id="check-barretta"><span>Volchem 50 g <span class="badge-max">(max 1 al giorno)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="4" data-carb="15" data-fatg="12" id="check-noci"><span>Noci 25g + frutta (banana o kiwi) <span class="badge-max">(2-3×/settimana)</span></span></label>
         </div>
         <div id="noci-counter" class="counter-note"></div>
+        <div id="nota-barretta-spuntino" class="counter-note"></div>
     </div>
 
     <div class="card" id="sec-pranzo">
@@ -1060,40 +1010,67 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
         <div class="meal-lock-note" id="pranzo-lock-note">🔒 Il pranzo si apre alle 12:30</div>
         <div id="pranzo-body" style="display:none;">
-            <div class="section-subtitle">Al lavoro — scegli 1 opzione</div>
+            <button type="button" class="barretta-toggle" id="barretta-toggle">Oggi Volchem prima dell'allenamento</button>
+            <div id="nota-barretta-pranzo" class="counter-note"></div>
+            <div class="modo-switch" data-pasto="pranzo">
+                <button type="button" data-modo="ufficio">Ufficio</button>
+                <button type="button" data-modo="casa">Casa</button>
+                <button type="button" data-modo="fuori">Fuori</button>
+            </div>
+<div class="modo-sez" data-modo="ufficio">
+            <div class="section-subtitle">Opzione 1</div>
+            <div class="checkbox-group">
+                <label class="check-item"><input type="checkbox" data-kcal="250" data-prot="30" data-carb="6" data-fatg="12" name="pranzo-main"><span>Tonno al naturale 100-120g + 200g Verdura + 10g Olio EVO</span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="310" data-prot="30" data-carb="6" data-fatg="17" name="pranzo-main"><span>130g Macinato magro + 200g Verdura + 10g Olio EVO</span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="260" data-prot="30" data-carb="6" data-fatg="13" name="pranzo-main"><span>120g Pollo / Tacchino + 200g Verdura + 10g Olio EVO</span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="340" data-prot="31" data-carb="8" data-fatg="20" name="pranzo-main"><span>Frittata di 2 Uova + 150g Albume + 200g Verdura + 10g Olio EVO</span></label>
+            </div>
+<div class="con-carbo">
+            <div class="section-subtitle">Opzione 2</div>
             <div class="checkbox-group">
                 <label class="check-item"><input type="checkbox" data-kcal="330" data-prot="28" data-carb="45" data-fatg="6" name="pranzo-main"><span>Panino 70-80g con Tonno al naturale 90-100g</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="330" data-prot="26" data-carb="45" data-fatg="8" name="pranzo-main"><span>Panino 70-80g con Fesa/Bresaola/Arrosto 70-80g <span class="badge-max">(max 1-2×/settimana)</span></span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="400" data-prot="30" data-carb="42" data-fatg="14" name="pranzo-main"><span>Panino 70-80g con Frittata di 2 Uova</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="250" data-prot="20" data-carb="25" data-fatg="6" name="pranzo-main"><span>Emergenza: Barretta (18-20g prot) + Banana o Crackers</span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="110" data-prot="2" data-carb="22" data-fatg="1" name="pranzo-main"><span>Emergenza: Banana o Crackers</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="400" data-prot="25" data-carb="35" data-fatg="18" data-formaggio="true" name="pranzo-main" data-toast="true"><span>Toast prosciutto e formaggio <span class="badge-max">(max 1×/settimana)</span></span></label>
             </div>
+</div>
+</div>
+<div class="modo-sez" data-modo="casa">
+<div class="con-carbo">
             <div class="section-subtitle">A casa — Carboidrato (facoltativo, al massimo 1)</div>
             <div class="checkbox-group">
                 <label class="check-item"><input type="checkbox" data-kcal="270" data-prot="8" data-carb="55" data-fatg="1" name="pranzo-carb"><span>Pasta/Riso/Grano Saraceno 60-70g</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="210" data-prot="6" data-carb="42" data-fatg="1" name="pranzo-carb"><span>Pane 70-80g</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="220" data-prot="5" data-carb="45" data-fatg="0" name="pranzo-carb"><span>Patate 250-300g</span></label>
             </div>
+</div>
             <div class="section-subtitle">A casa — Proteina (scegli 1)</div>
             <div class="checkbox-group">
                 <label class="check-item"><input type="checkbox" data-kcal="210" data-prot="29" data-carb="2" data-fatg="10" name="pranzo-prot"><span>2 Uova + 150g Albume</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="130" data-prot="28" data-carb="0" data-fatg="3" name="pranzo-prot"><span>120g Pollo / Tacchino</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="110" data-prot="26" data-carb="0" data-fatg="2" name="pranzo-prot"><span>150g Nasello / Merluzzo</span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="150" data-prot="29" data-carb="0" data-fatg="4" name="pranzo-prot"><span>150g Pesce bianco (branzino, orata, nasello)</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="120" data-prot="28" data-carb="0" data-fatg="2" name="pranzo-prot"><span>100-120g Tonno al naturale sgocciolato</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="28" data-carb="0" data-fatg="7" name="pranzo-prot"><span>130g Macinato magro</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="160" data-prot="25" data-carb="4" data-fatg="8" name="pranzo-prot"><span>180-200g Tofu al naturale</span></label>
             </div>
-            <div class="section-subtitle">Uscite</div>
+</div>
+<div class="modo-sez" data-modo="fuori">
+            <div class="section-subtitle">Fuori (sostituisce il pasto · niente punti) — alcol e dolci si segnano a parte</div>
             <div class="checkbox-group">
-                <label class="check-item"><input type="checkbox" data-kcal="550" data-prot="35" data-carb="55" data-fatg="18" name="pranzo-main"><span>Pranzo fuori – in linea con il piano</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="650" data-prot="20" data-carb="60" data-fatg="30" name="pranzo-main"><span>Pranzo fuori – ristorante, primo/secondo condiviso + vino</span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="450" data-prot="25" data-carb="45" data-fatg="18" name="pranzo-fuori" class="meal-replace-checkbox" data-target-card="sec-pranzo" data-fuori="S"><span>Pranzo fuori · S <span class="badge-max">(un piatto smezzato o un piatto leggero · ~450 kcal)</span></span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="700" data-prot="35" data-carb="70" data-fatg="30" name="pranzo-fuori" class="meal-replace-checkbox" data-target-card="sec-pranzo" data-fuori="M"><span>Pranzo fuori · M <span class="badge-max">(due piatti smezzati o un piatto + pane/contorno · ~700 kcal)</span></span></label>
+                <label class="check-item"><input type="checkbox" data-kcal="1000" data-prot="45" data-carb="100" data-fatg="45" name="pranzo-fuori" class="meal-replace-checkbox" data-target-card="sec-pranzo" data-fuori="L"><span>Pranzo fuori · L <span class="badge-max">(primo + secondo, pizza intera o con dolce · ~1000 kcal)</span></span></label>
             </div>
+</div>
+<div class="modo-sez" data-modo="casa">
             <div class="section-subtitle">Contorno e Condimento</div>
             <div class="checkbox-group">
                 <label class="check-item"><input type="checkbox" data-kcal="40" data-prot="2" data-carb="6" data-fatg="0"><span>200g Verdura cotta</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="45" data-prot="0" data-carb="0" data-fatg="5"><span>5g Olio EVO</span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="90" data-prot="0" data-carb="0" data-fatg="10"><span>10g Olio EVO</span></label>
             </div>
+</div>
         </div>
     </div>
 
@@ -1103,12 +1080,16 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
         <div class="meal-lock-note" id="cena-lock-note">🔒 La cena si apre alle 19:00</div>
         <div id="cena-body">
+        <div class="modo-switch" data-pasto="cena">
+            <button type="button" data-modo="casa">Casa</button>
+            <button type="button" data-modo="fuori">Fuori</button>
+        </div>
+<div class="modo-sez" data-modo="casa">
         <div class="section-subtitle">Proteine — scegli 1 opzione</div>
         <div class="checkbox-group">
             <label class="check-item"><input type="checkbox" data-kcal="130" data-prot="28" data-carb="0" data-fatg="3" data-fat="magra" name="cena-prot"><span>120g Pollo / Tacchino</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="120" data-prot="28" data-carb="0" data-fatg="2" data-fat="magra" name="cena-prot"><span>120g Tonno al naturale sgocciolato</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="110" data-prot="26" data-carb="0" data-fatg="2" data-fat="magra" name="cena-prot"><span>150g Nasello</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="160" data-prot="31" data-carb="0" data-fatg="5" data-fat="media" name="cena-prot"><span>150g Orata / Spigola</span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="150" data-prot="29" data-carb="0" data-fatg="4" data-fat="magra" name="cena-prot"><span>150g Pesce bianco (branzino, orata, nasello)</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="28" data-carb="0" data-fatg="7" data-fat="media" name="cena-prot"><span>130g Macinato magro</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="160" data-prot="25" data-carb="4" data-fatg="8" data-fat="media" name="cena-prot"><span>180-200g Tofu al naturale</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="210" data-prot="29" data-carb="2" data-fatg="10" data-fat="media" name="cena-prot"><span>2 Uova + 150g Albume</span></label>
@@ -1131,11 +1112,17 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
         <div class="section-subtitle">Oppure: sostituisce l'intero pasto</div>
         <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="300" data-prot="22" data-carb="30" data-fatg="8" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena"><span>Barretta proteica (20-25g prot) + banana/frutto se fame</span></label>
             <label class="check-item"><input type="checkbox" data-kcal="400" data-prot="25" data-carb="35" data-fatg="18" data-formaggio="true" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-toast="true"><span>Toast prosciutto e formaggio <span class="badge-max">(max 1×/settimana)</span></span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="550" data-prot="35" data-carb="50" data-fatg="20" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena"><span>Cena fuori – in linea con il piano</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="650" data-prot="20" data-carb="55" data-fatg="30" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena"><span>Cena fuori – libero (ristorante)</span></label>
         </div>
+</div>
+<div class="modo-sez" data-modo="fuori">
+        <div class="section-subtitle">Fuori (sostituisce il pasto · niente punti) — alcol e dolci si segnano a parte</div>
+        <div class="checkbox-group">
+            <label class="check-item"><input type="checkbox" data-kcal="450" data-prot="25" data-carb="45" data-fatg="18" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-fuori="S"><span>Cena fuori · S <span class="badge-max">(un piatto smezzato o un piatto leggero · ~450 kcal)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="700" data-prot="35" data-carb="70" data-fatg="30" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-fuori="M"><span>Cena fuori · M <span class="badge-max">(due piatti smezzati o un piatto + pane/contorno · ~700 kcal)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="1000" data-prot="45" data-carb="100" data-fatg="45" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-fuori="L"><span>Cena fuori · L <span class="badge-max">(primo + secondo, pizza intera o con dolce · ~1000 kcal)</span></span></label>
+        </div>
+</div>
         </div><!-- /cena-body -->
     </div>
 
@@ -1144,21 +1131,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <span class="card-title">Extra / Sociale</span>
             <span class="card-meta">Con moderazione</span>
         </div>
-        <div class="section-subtitle">Vino (totale settimanale 2 bicchieri)</div>
-        <div class="button-group" data-group="vino">
-            <button type="button" class="btn-option" data-value="0" onclick="selectVino(this)">0</button>
-            <button type="button" class="btn-option" data-value="1" onclick="selectVino(this)">1</button>
-            <button type="button" class="btn-option" data-value="2" onclick="selectVino(this)">2</button>
-        </div>
-        <div id="vino-counter" class="counter-note"></div>
-        <div class="section-subtitle" style="margin-top:14px;">Aperitivo di oggi</div>
-        <div class="button-group" data-group="aperitivo">
-            <button type="button" class="btn-option" data-kcal="0" data-carb="0" data-fatg="0" onclick="selectOption(this)">No</button>
-            <button type="button" class="btn-option" data-kcal="170" data-carb="12" data-fatg="10" onclick="selectOption(this)">Sì</button>
-        </div>
-        <div class="cycle-note">Se "Sì", l'olio in cena si riduce automaticamente a 5g; regola tu la cena (proteina più leggera, meno carbo) in base a cosa hai preso.</div>
-        <div class="checkbox-group" style="margin-top:8px;">
-            <label class="check-item"><input type="checkbox" data-kcal="80" data-prot="4" data-carb="1" data-fatg="6" data-formaggio="true"><span>L'aperitivo includeva formaggio <span class="badge-max">(conta nella quota 1×/settimana)</span></span></label>
+        <div class="checkbox-group">
+            <label class="check-item"><input type="checkbox" data-kcal="80" data-prot="4" data-carb="1" data-fatg="6" data-formaggio="true"><span>Formaggio all'aperitivo <span class="badge-max">(conta nella quota 1×/settimana)</span></span></label>
         </div>
         <div id="formaggio-counter" class="counter-note" style="margin-top:8px;"></div>
         <div class="section-subtitle" style="margin-top:14px;">Altri extra</div>
@@ -1179,8 +1153,40 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
                 </div>
             </div>
-            <div class="stepper-item" data-kcal="200" data-prot="20" data-carb="15" data-fatg="6" data-qty="0">
-                <span class="stepper-label">Barretta proteica</span>
+            <div class="stepper-item" data-kcal="45" data-prot="1" data-carb="5" data-fatg="3" data-qty="0">
+                <span class="stepper-label">Cioccolatino</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+            <div class="stepper-item" data-kcal="150" data-prot="2" data-carb="15" data-fatg="9" data-qty="0">
+                <span class="stepper-label">Patatine (una manciata)</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+            <div class="stepper-item" data-kcal="150" data-prot="8" data-carb="15" data-fatg="6" data-qty="0">
+                <span class="stepper-label">Mezzo toast</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+            <div class="stepper-item" data-kcal="130" data-prot="2" data-carb="16" data-fatg="7" data-qty="0">
+                <span class="stepper-label">Biscotti / Loacker (porzione)</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+            <div class="stepper-item" data-kcal="194" data-prot="14.5" data-carb="19" data-fatg="6.5" data-qty="0">
+                <span class="stepper-label">Volchem in più (oltre la prima)</span>
                 <div class="stepper-controls">
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
                     <span class="stepper-value">0</span>
@@ -1206,9 +1212,69 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
     </div>
 
+    <div class="card" id="sec-alcol">
+        <div class="card-header">
+            <span class="card-title">Alcol</span>
+        </div>
+        <div class="section-subtitle">Oggi hai bevuto? (da compilare sempre)</div>
+        <div class="button-group" data-group="alcol">
+            <button type="button" class="btn-option" onclick="selectNessunAlcol(this)">Nessuno</button>
+        </div>
+        <div class="stepper-group" style="margin-top:10px;">
+            <div class="stepper-item" data-kcal="200" data-prot="0" data-carb="15" data-fatg="0" data-qty="0">
+                <span class="stepper-label">Negroni</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+            <div class="stepper-item" data-kcal="110" data-prot="0" data-carb="12" data-fatg="0" data-qty="0">
+                <span class="stepper-label">Campari</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+            <div class="stepper-item" data-kcal="120" data-prot="0" data-carb="4" data-fatg="0" data-qty="0">
+                <span class="stepper-label">Vino (un bicchiere)</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+            <div class="stepper-item" data-kcal="100" data-prot="0" data-carb="0" data-fatg="0" data-qty="0">
+                <span class="stepper-label">Whisky</span>
+                <div class="stepper-controls">
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
+                    <span class="stepper-value">0</span>
+                    <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
+                </div>
+            </div>
+        </div>
+        <div id="vino-counter" class="counter-note"></div>
+    </div>
+
+    <div class="card" id="sec-peso">
+        <div class="card-header">
+            <span class="card-title">Peso del mattino</span>
+            <span class="card-meta">kg</span>
+        </div>
+        <div class="weight-stepper" aria-label="Seleziona il peso">
+            <button type="button" id="weight-minus" aria-label="Diminuisci peso">−</button>
+            <div class="weight-stepper-value"><span id="weight-stepper-value">56,0</span> <small>kg</small></div>
+            <button type="button" id="weight-plus" aria-label="Aumenta peso">+</button>
+        </div>
+        <div class="peso-stato" id="peso-stato"></div>
+        <button type="button" class="btn-peso" id="weight-save">Registra peso</button>
+        <div class="picker-list" id="weight-picker"></div>
+    </div>
+
     <div class="card" id="sec-diario">
         <div class="card-header">
-            <span class="card-title">Diario Sintomi (Fine Giornata)</span>
+            <span class="card-title">Diario sintomi</span>
         </div>
 
         <div class="section-subtitle">Evacuazione</div>
@@ -1269,14 +1335,6 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <button type="button" class="btn-option" onclick="selectOption(this)">&ge; 1.8 L</button>
         </div>
 
-        <div class="section-subtitle">Peso del Mattino (kg)</div>
-        <div class="weight-stepper" aria-label="Seleziona il peso">
-            <button type="button" id="weight-minus" aria-label="Diminuisci peso">−</button>
-            <div class="weight-stepper-value"><span id="weight-stepper-value">56,0</span> <small>kg</small></div>
-            <button type="button" id="weight-plus" aria-label="Aumenta peso">+</button>
-        </div>
-        <div class="peso-stato" id="peso-stato"></div>
-        <div class="picker-list" id="weight-picker"></div>
 
         <div class="section-subtitle">Note / Altri Sintomi</div>
         <textarea id="diary-notes" placeholder="Inserisci note su energia, alimentazione o altri sintomi..."></textarea>
@@ -1291,7 +1349,6 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 </div>
 
 <div class="action-bar">
-    <button class="btn-action btn-cloud" onclick="salvaNelCloud()">☁️ Salva nel Cloud</button>
     <button class="btn-action" onclick="generaStampaSintetica()">📄 PDF</button>
 </div>
 
@@ -1494,8 +1551,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             gift: s('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'),
             flame: s('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
             check: s('<path d="M20 6 9 17l-5-5"/>'),
+            x: s('<path d="M18 6 6 18M6 6l12 12"/>'),
             chevron: s('<path d="m6 9 6 6 6-6"/>'),
             list: s('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+            wine: s('<path d="M8 22h8M7 10h10M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/>'),
             dumbbell: s('<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>')
         };
     })();
@@ -1527,10 +1586,17 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         window.scrollTo({ top: Math.max(0, top + window.scrollY - off), behavior: 'smooth' });
     }
     // Dopo un ripristino (bozza o cloud) i pasti già compilati risultano registrati
-    window.aggiornaStatoPasti = () => pastiAccordion.forEach(p => {
-        if (p.content.querySelector('input[type="checkbox"]:checked')) p.card.dataset.mealConfirmed = '1';
-        p.chiudi(false); p.refresh();
-    });
+    // Se la bozza ricorda quali pasti erano confermati uso quella; i dati dal Cloud valgono come confermati.
+    window.aggiornaStatoPasti = () => {
+        const conf = window._confermatiRipristino;
+        pastiAccordion.forEach(p => {
+            const pieno = !!p.content.querySelector('input[type="checkbox"]:checked');
+            p.card.dataset.mealConfirmed = pieno && (!conf || conf.includes(p.card.id)) ? '1' : '0';
+            p.chiudi(false); p.refresh();
+        });
+        window._confermatiRipristino = null;
+        if (typeof allineaModi === 'function') allineaModi();
+    };
 
     // Card semplici che si aprono e chiudono (senza conferma): Extra e Riepilogo
     function rendiRichiudibile(id, statoFn, icona) {
@@ -1563,8 +1629,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     function inizializzaMealCards() {
         const config = [
             { id:'sec-colazione', body:null },
-            { id:'sec-minipasto-pt', body:null },
             { id:'sec-pranzo', body:'pranzo-body' },
+            { id:'sec-minipasto-pt', body:null },
             { id:'sec-cena', body:'cena-body' }
         ];
         config.forEach(cfg => {
@@ -1611,6 +1677,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 card.dataset.mealConfirmed='1';
                 chiudi(true);
                 refresh();
+                if (window.updateTotalsAndRules) window.updateTotalsAndRules();
                 if (window._salvaBozzaDebounced) window._salvaBozzaDebounced(); else salvaBozza();
             });
             content.appendChild(confirm);
@@ -1667,7 +1734,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <div class="today-points-medal" id="today-points-medal">1</div>
             <div class="today-points-copy">
                 <div class="today-points-level" id="today-points-level">Livello 1 · Bronzo</div>
-                <div class="today-points-value">+<span id="today-points-value">0</span> punti oggi</div>
+                <div class="today-points-value"><span id="today-points-value">0</span>/<span id="today-points-max">48</span> punti oggi</div>
             </div>
             <div class="today-points-streak" id="today-points-streak"></div>
             <button type="button" class="today-points-gift" id="today-points-gift" aria-label="Apri la sorpresa" onclick="apriSorpresa()">${ICO.gift}</button>`;
@@ -1675,22 +1742,24 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         nav.insertAdjacentElement('afterend', oggi);
         const hero = document.createElement('div');
         hero.className = 'today-hero';
-        hero.innerHTML = `<div><div class="today-eyebrow">Oggi</div><div class="today-date" id="today-date-label"></div></div><div class="today-weightline"><span>Peso del mattino</span><strong id="today-weight-value">—</strong></div>`;
+        hero.innerHTML = `<div><div class="today-eyebrow">Oggi</div><div class="today-date" id="today-date-label"></div></div>`;
         oggi.appendChild(hero);
         oggi.appendChild(pointsStrip);
-        const utility = document.createElement('div'); utility.className='today-utilities'; utility.innerHTML='<button type="button" onclick="generaStampaSintetica()">Esporta giornata · PDF</button>';
         const macroCard = document.createElement('section');
         macroCard.className = 'today-macro-card';
         macroCard.id = 'today-macro-card';
         macroCard.innerHTML = `<div class="card-heading"><div><span class="overline">Obiettivo quotidiano</span><div class="card-title">Proteine di oggi</div></div><div class="metric-number"><span id="today-prot-label">0</span><small>/80 g</small></div></div><div class="today-macro-track prot-track"><div class="today-macro-fill" id="today-prot-fill"></div></div>`;
         oggi.appendChild(macroCard);
+        const limiti = document.createElement('div');
+        limiti.className = 'limiti-sett'; limiti.id = 'limiti-sett';
+        oggi.appendChild(limiti);
         oggi.insertAdjacentElement('afterend', diario);
         diario.insertAdjacentElement('afterend', progressi);
 
         const move = (id, target) => { const el=document.getElementById(id); if(el) target.appendChild(el); };
         move('sec-colazione', oggi);
-        move('sec-minipasto-pt', oggi);
         move('sec-pranzo', oggi);
+        move('sec-minipasto-pt', oggi);
         move('sec-cena', oggi);
         inizializzaMealCards();
         // Acqua in Oggi, subito prima degli extra
@@ -1706,23 +1775,25 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const tiles = document.createElement('div'); tiles.className = 'tile-grid';
         oggi.appendChild(tiles);
         tiles.appendChild(acquaCard);
+        move('sec-alcol', tiles);
         move('sec-budget', tiles);
         rendiRichiudibile('quick-acqua', () => document.querySelector('[data-group="acqua"] .active')?.textContent.trim() || 'Da registrare', ICO.drop);
         move('riepilogo-giornata', oggi);
+        rendiRichiudibile('sec-alcol', () => {
+            const a = statoAlcol();
+            document.getElementById('sec-alcol')?.classList.toggle('da-compilare', !a.risposto);
+            return a.risposto ? (a.tot ? a.elenco.join(' · ') : 'Nessuno') : 'Da compilare';
+        }, ICO.wine);
         rendiRichiudibile('sec-budget', () => {
             let n = 0;
             document.querySelectorAll('#sec-budget .stepper-item').forEach(it => n += parseInt(it.dataset.qty, 10) || 0);
-            const vino = parseInt(document.querySelector('[data-group="vino"] .active')?.dataset.value || '0', 10);
-            const aper = document.querySelector('[data-group="aperitivo"] .active')?.textContent.trim() === 'Sì';
-            const parti = [];
-            if (vino) parti.push(`${vino} vino`);
-            if (aper) parti.push('aperitivo');
-            if (n) parti.push(`${n} extra`);
-            return parti.length ? parti.join(' · ') : 'Nessuno oggi';
+            n += document.querySelectorAll('#sec-budget input[type="checkbox"]:checked').length;
+            return n ? `${n} extra` : 'Nessuno oggi';
         }, ICO.sparkles);
         rendiRichiudibile('riepilogo-giornata', null, ICO.list);
         aggiornaHomeOggi();
         move('sec-diario', diario);
+        move('sec-peso', diario);
         // Check-in essenziale direttamente in Oggi; i dettagli restano nel Diario.
         const symptomCard = document.getElementById('sec-diario');
         const quick = document.createElement('section');
@@ -1751,7 +1822,6 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         moveGroup('pianoforte','Pianoforte');
         moveGroup('sonno','Sonno');
         diario.insertBefore(quick, symptomCard);
-        oggi.appendChild(utility);
 
         const cards = Array.from(app.children);
         cards.forEach(el => {
@@ -1765,6 +1835,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const cycle = Array.from(app.querySelectorAll('.card.cycle-card'))[0];
         if(cycle) {
             diario.insertBefore(cycle, diario.firstChild);
+            const pesoCard = document.getElementById('sec-peso');
+            if (pesoCard) diario.insertBefore(pesoCard, diario.firstChild);
             cycle.classList.add('cycle-compact');
             const detailNodes = Array.from(cycle.children).filter(el => !el.classList.contains('cycle-status'));
             const details = document.createElement('details'); details.className='cycle-details'; details.open = true;
@@ -1788,6 +1860,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         nav.querySelectorAll('.ux-tab').forEach(btn => btn.addEventListener('click', () => {
             nav.querySelectorAll('.ux-tab').forEach(b=>b.classList.remove('active'));
             document.querySelectorAll('.ux-view').forEach(v=>v.classList.remove('active'));
+            document.querySelector('.summary-sticky').hidden = btn.dataset.view !== 'oggi';
             btn.classList.add('active');
             const view=document.getElementById('ux-'+btn.dataset.view);
             if(view) view.classList.add('active');
@@ -1816,13 +1889,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         function updateTotalsAndRules() {
             let kcal = 0, prot = 0, carb = 0, fat = 0;
             const cenaFuoriSelezionata = document.querySelector('input[name="cena-fuori"]:checked');
-            const aperitivoBtn = document.querySelector('[data-group="aperitivo"] .active');
-
             if (!cenaFuoriSelezionata) {
                 const selectedCenaProt = document.querySelector('input[name="cena-prot"]:checked');
                 const fatType = selectedCenaProt ? selectedCenaProt.dataset.fat : null;
                 const hasNoci = checkNoci.checked;
-                const aperitivoAttivo = aperitivoBtn && aperitivoBtn.textContent.trim() === 'Sì';
+                const aperitivoAttivo = statoAlcol().tot > 0;
 
                 if (fatType === 'grassa') {
                     itemOlio5.classList.add('disabled'); itemOlio10.classList.add('disabled');
@@ -1840,37 +1911,27 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
             checkboxes.forEach(cb => {
                 if (cb.checked) {
-                    kcal += parseInt(cb.dataset.kcal || 0, 10);
-                    prot += parseInt(cb.dataset.prot || 0, 10);
-                    carb += parseInt(cb.dataset.carb || 0, 10);
-                    fat += parseInt(cb.dataset.fatg || 0, 10);
+                    kcal += parseFloat(cb.dataset.kcal || 0);
+                    prot += parseFloat(cb.dataset.prot || 0);
+                    carb += parseFloat(cb.dataset.carb || 0);
+                    fat += parseFloat(cb.dataset.fatg || 0);
                 }
             });
 
-            // Vino: stima ~120 kcal e ~4g carbo a bicchiere
-            const vinoBtn = document.querySelector('[data-group="vino"] .active');
-            const vinoBicchieri = vinoBtn ? parseInt(vinoBtn.dataset.value, 10) : 0;
-            kcal += vinoBicchieri * 120;
-            carb += vinoBicchieri * 4;
-
-            // Aperitivo: kcal/carbo/grassi del cibo che accompagna il vino
-            if (aperitivoBtn) {
-                kcal += parseInt(aperitivoBtn.dataset.kcal || 0, 10);
-                carb += parseInt(aperitivoBtn.dataset.carb || 0, 10);
-                fat += parseInt(aperitivoBtn.dataset.fatg || 0, 10);
-            }
-
+            // Alcol ed extra: tutti stepper con quantità (sotto)
             // Altri extra (stepper con quantità)
             document.querySelectorAll('.stepper-item').forEach(item => {
                 const qty = parseInt(item.dataset.qty, 10) || 0;
                 if (qty > 0) {
-                    kcal += qty * parseInt(item.dataset.kcal || 0, 10);
-                    prot += qty * parseInt(item.dataset.prot || 0, 10);
-                    carb += qty * parseInt(item.dataset.carb || 0, 10);
-                    fat += qty * parseInt(item.dataset.fatg || 0, 10);
+                    kcal += qty * parseFloat(item.dataset.kcal || 0);
+                    prot += qty * parseFloat(item.dataset.prot || 0);
+                    carb += qty * parseFloat(item.dataset.carb || 0);
+                    fat += qty * parseFloat(item.dataset.fatg || 0);
                 }
             });
 
+            kcal = Math.round(kcal); prot = Math.round(prot); carb = Math.round(carb); fat = Math.round(fat);
+            aggiornaNoteBarretta();
             totalKcalEl.textContent = kcal;
             totalProtEl.textContent = prot + ' g';
             totalCarbEl.textContent = carb + ' g';
@@ -1928,6 +1989,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         updateTotalsAndRules();
         inizializzaSostitutivi();
+        inizializzaModi();
         // Il toggle pranzo è gestito dall'accordion unificato dei pasti.
         inizializzaBlocchiOrari();
 
@@ -2025,14 +2087,19 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const salvaBozzaDebounced = debounce(() => salvaBozza(), 400);
         window._salvaBozzaDebounced = salvaBozzaDebounced;
         window.handlePickerScroll = function () {};   // vecchio selettore a scorrimento non più usato
+        const pesoGiaRegistrato = pesoRegistratoOggi();
+        if (pesoGiaRegistrato !== null) pesoValore = pesoGiaRegistrato;
         window.cambiaPeso = delta => {
             pesoValore = Math.max(PESO_MIN, Math.min(PESO_MAX, +(pesoValore + delta).toFixed(1)));
-            segnaPesoToccato();
-            salvaBozzaDebounced();
+            aggiornaPesoStepper();
         };
+        document.getElementById('weight-save')?.addEventListener('click', () => {
+            registraPeso(pesoValore);
+            mostraAvviso(`Peso registrato: ${fmtPeso(pesoValore)} kg`);
+            salvaBozza();
+        });
         document.getElementById('weight-minus')?.addEventListener('click', () => cambiaPeso(-0.1));
         document.getElementById('weight-plus')?.addEventListener('click', () => cambiaPeso(0.1));
-        document.querySelector('.weight-stepper-value')?.addEventListener('click', () => { segnaPesoToccato(); salvaBozzaDebounced(); });
         aggiornaPesoStepper();
 
         const notesEl = document.getElementById('diary-notes');
@@ -2161,6 +2228,9 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         item.dataset.qty = qty;
         const valueEl = item.querySelector('.stepper-value');
         if (valueEl) valueEl.textContent = qty;
+        if (item.closest('#sec-alcol') && qty > 0) {
+            document.querySelectorAll('[data-group="alcol"] .btn-option').forEach(b => b.classList.remove('active'));
+        }
         if (delta > 0) {
             const label = item.querySelector('.stepper-label').textContent.trim();
             const pen = PENALITA_EXTRA[label];
@@ -2170,12 +2240,121 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         salvaBozza();
     }
 
-    function selectVino(btn) {
-        const group = btn.parentElement;
-        group.querySelectorAll('.btn-option').forEach(b => b.classList.remove('active'));
+    // ---- ALCOL: domanda obbligatoria (Nessuno oppure almeno un drink) ----
+    function selectNessunAlcol(btn) {
         btn.classList.add('active');
+        document.querySelectorAll('#sec-alcol .stepper-item').forEach(it => {
+            it.dataset.qty = 0;
+            const v = it.querySelector('.stepper-value'); if (v) v.textContent = '0';
+        });
         if (window.updateTotalsAndRules) window.updateTotalsAndRules();
+        document.getElementById('sec-alcol')?.dispatchEvent(new Event('change'));
         salvaBozza();
+    }
+
+    function statoAlcol() {
+        let tot = 0, vino = 0; const elenco = [];
+        document.querySelectorAll('#sec-alcol .stepper-item').forEach(it => {
+            const q = parseInt(it.dataset.qty, 10) || 0;
+            if (!q) return;
+            const nome = it.querySelector('.stepper-label').textContent.trim().split(' (')[0];
+            tot += q; if (nome === 'Vino') vino += q;
+            elenco.push(q > 1 ? `${nome} ×${q}` : nome);
+        });
+        const nessuno = !!document.querySelector('[data-group="alcol"] .btn-option.active');
+        return { tot, vino, elenco, risposto: tot > 0 || nessuno, nessuno: !tot && nessuno };
+    }
+
+    // ---- SELETTORE UFFICIO / CASA / FUORI (pranzo) e CASA / FUORI (cena) ----
+    const BODY_MODO = { pranzo: 'pranzo-body', cena: 'cena-body' };
+    function modoPredefinito(pasto) {
+        const g = new Date().getDay();   // 0 domenica, 6 sabato
+        return pasto === 'pranzo' && g >= 1 && g <= 5 ? 'ufficio' : 'casa';
+    }
+    function modoDaSelezioni(pasto) {
+        const body = document.getElementById(BODY_MODO[pasto]);
+        if (!body) return null;
+        for (const m of ['fuori', 'ufficio', 'casa']) {
+            if (body.querySelector(`.modo-sez[data-modo="${m}"] input:checked`)) return m;
+        }
+        return null;
+    }
+    function setModo(pasto, modo, pulisci) {
+        const body = document.getElementById(BODY_MODO[pasto]);
+        if (!body) return;
+        body.dataset.modo = modo;
+        body.querySelectorAll('.modo-switch button').forEach(b => b.classList.toggle('active', b.dataset.modo === modo));
+        body.querySelectorAll('.modo-sez').forEach(sez => {
+            const vis = sez.dataset.modo.split(' ').includes(modo);
+            sez.hidden = !vis;
+            if (!vis && pulisci) sez.querySelectorAll('input:checked').forEach(cb => { cb.checked = false; });
+        });
+        if (pulisci) {
+            const card = body.closest('.card');
+            if (!body.querySelector('.meal-replace-checkbox:checked')) {
+                const una = body.querySelector('.meal-replace-checkbox');
+                if (una) applicaSostitutivo(una);
+            }
+            if (card) card.dataset.mealConfirmed = '0';
+            if (window.updateTotalsAndRules) window.updateTotalsAndRules();
+            if (typeof pastiAccordion !== 'undefined') pastiAccordion.forEach(p => p.refresh());
+            salvaBozza();
+        }
+    }
+    function allineaModi() {
+        ['pranzo', 'cena'].forEach(p => setModo(p, modoDaSelezioni(p) || modoPredefinito(p), false));
+    }
+    function inizializzaModi() {
+        document.querySelectorAll('.modo-switch').forEach(sw => {
+            sw.addEventListener('click', e => {
+                const b = e.target.closest('button[data-modo]');
+                if (!b) return;
+                e.stopPropagation();
+                setModo(sw.dataset.pasto, b.dataset.modo, true);
+            });
+        });
+        allineaModi();
+    }
+
+    // ---- GIORNO BARRETTA: a pranzo niente carboidrati ----
+    function pranzoConCarbo() {
+        return Array.from(document.querySelectorAll('#pranzo-body input[type="checkbox"]:checked'))
+            .some(cb => !cb.classList.contains('meal-replace-checkbox') && (parseFloat(cb.dataset.carb) || 0) >= 20);
+    }
+    document.addEventListener('click', e => {
+        if (!e.target.closest('#barretta-toggle')) return;
+        const cb = document.getElementById('check-barretta');
+        if (!cb) return;
+        const niente = document.querySelector('input[name="spuntino-nessuno"]:checked');
+        if (niente) { niente.checked = false; applicaSostitutivo(niente); }
+        cb.checked = !cb.checked;
+        cb.dispatchEvent(new Event('change', { bubbles: true }));
+        if (cb.checked) mostraAvviso('Volchem segnata nello spuntino: a pranzo restano solo le opzioni senza carboidrati');
+    });
+    function aggiornaNoteBarretta() {
+        const barretta = document.getElementById('check-barretta')?.checked;
+        document.getElementById('barretta-toggle')?.classList.toggle('active', !!barretta);
+        // Se il pranzo è già confermato non lo tocco: Volchem segnata nel pomeriggio non cancella il pranzo fatto
+        const pranzoFatto = document.getElementById('sec-pranzo')?.dataset.mealConfirmed === '1';
+        document.querySelectorAll('#pranzo-body .con-carbo').forEach(g => {
+            g.hidden = !!barretta && !pranzoFatto;
+            if (barretta && !pranzoFatto) g.querySelectorAll('input:checked').forEach(cb => {
+                cb.checked = false;
+                cb.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        });
+        const carbo = pranzoConCarbo();
+        const nP = document.getElementById('nota-barretta-pranzo');
+        const nS = document.getElementById('nota-barretta-spuntino');
+        if (nP) {
+            nP.textContent = !barretta ? '' : carbo
+                ? '⚠️ Giorno Volchem: a pranzo hai preso i carboidrati'
+                : 'Giorno Volchem: a pranzo solo opzioni senza carboidrati';
+            nP.classList.toggle('val-red', !!(barretta && carbo));
+        }
+        if (nS) {
+            nS.textContent = barretta && carbo ? '⚠️ Oggi a pranzo hai già preso i carboidrati' : '';
+        }
     }
 
     // ==========================================
@@ -2183,27 +2362,39 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     // ==========================================
     const PESO_MIN = 48.0, PESO_MAX = 62.0;
     let pesoValore = 56.0;
-    function pesoToccatoOggi() {
-        try { return localStorage.getItem('peso-toccato-' + getDataOggi()) === '1'; } catch (e) { return false; }
+    // Il peso si registra solo con il pulsante: + e − cambiano il numero senza salvarlo
+    function pesoRegistratoOggi() {
+        try {
+            const v = localStorage.getItem('peso-registrato-' + getDataOggi());
+            return v === null ? null : parseFloat(v);
+        } catch (e) { return null; }
     }
-    function segnaPesoToccato() {
-        try { localStorage.setItem('peso-toccato-' + getDataOggi(), '1'); } catch (e) { /* ignora */ }
+    function pesoToccatoOggi() { return pesoRegistratoOggi() !== null; }
+    function registraPeso(valore) {
+        try { localStorage.setItem('peso-registrato-' + getDataOggi(), String(valore)); } catch (e) { /* ignora */ }
         aggiornaPesoStepper();
     }
+    function segnaPesoToccato() { registraPeso(pesoValore); }
+    function fmtPeso(v) { return v.toFixed(1).replace('.', ','); }
     function aggiornaPesoStepper() {
-        const ok = pesoToccatoOggi();
-        const testo = pesoValore.toFixed(1).replace('.', ',');
+        const reg = pesoRegistratoOggi();
+        const uguale = reg !== null && Math.abs(reg - pesoValore) < 0.05;
         const out = document.getElementById('weight-stepper-value');
-        if (out) out.textContent = testo;
+        if (out) out.textContent = fmtPeso(pesoValore);
         const box = document.querySelector('.weight-stepper');
-        if (box) box.classList.toggle('non-registrato', !ok);
+        if (box) box.classList.toggle('non-registrato', !uguale);
         const nota = document.getElementById('peso-stato');
         if (nota) {
-            nota.textContent = ok ? 'Peso di oggi registrato' : 'Non ancora registrato: usa + / − oppure tocca il numero';
-            nota.classList.toggle('ok', ok);
+            nota.textContent = reg === null ? 'Non ancora registrato'
+                : uguale ? `Registrato: ${fmtPeso(reg)} kg ✓`
+                : `Registrato: ${fmtPeso(reg)} kg · modifica non ancora registrata`;
+            nota.classList.toggle('ok', uguale);
         }
-        const today = document.getElementById('today-weight-value');
-        if (today) today.textContent = ok ? testo + ' kg' : 'Da registrare';
+        const btn = document.getElementById('weight-save');
+        if (btn) {
+            btn.hidden = uguale;
+            btn.textContent = reg === null ? 'Registra peso' : 'Aggiorna peso';
+        }
     }
 
     // ==========================================
@@ -2227,18 +2418,19 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const sonno = document.querySelector('[data-group="sonno"] .active');
         const piano = document.querySelector('[data-group="pianoforte"] .active');
         const acqua = document.querySelector('[data-group="acqua"] .active');
-        const vinoBtn = document.querySelector('[data-group="vino"] .active');
-        const aperitivoBtn = document.querySelector('[data-group="aperitivo"] .active');
         const notesEl = document.getElementById('diary-notes');
-
-        const vinoBicchieri = vinoBtn ? parseInt(vinoBtn.dataset.value, 10) : 0;
+        const alcol = statoAlcol();
+        const vinoBicchieri = alcol.tot;   // tutti i drink: servono per la quota settimanale
         const nociSelezionate = document.getElementById('check-noci') ? document.getElementById('check-noci').checked : false;
         const toastSelezionato = document.querySelectorAll('input[data-toast="true"]:checked').length > 0;
         const formaggioUsato = document.querySelectorAll('input[data-formaggio="true"]:checked').length > 0;
         const extrasStepper = Array.from(document.querySelectorAll('.stepper-item'))
             .map(item => ({ label: item.querySelector('.stepper-label').textContent.trim(), qty: parseInt(item.dataset.qty, 10) || 0 }))
             .filter(e => e.qty > 0);
-        const aperitivoTipo = aperitivoBtn ? aperitivoBtn.textContent.trim() : 'Nessuno';
+        // La colonna aperitivo_tipo ora tiene la risposta sull'alcol
+        const aperitivoTipo = alcol.tot ? 'Alcol: ' + alcol.elenco.join(', ') : (alcol.nessuno ? 'Nessun alcol' : null);
+        const pastiConfermati = (typeof pastiAccordion !== 'undefined' ? pastiAccordion : [])
+            .filter(p => p.card.dataset.mealConfirmed === '1').map(p => p.card.id);
 
         return {
             data: getDataOggi(),
@@ -2254,14 +2446,16 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             sonno: sonno ? sonno.textContent.trim() : null,
             pianoforte: piano ? piano.textContent.trim() : null,
             acqua: acqua ? acqua.textContent.trim() : null,
-            peso: pesoToccatoOggi() ? pesoValore : null,
+            peso: pesoRegistratoOggi(),
             note: notesEl ? notesEl.value : '',
             vino_bicchieri: vinoBicchieri,
             noci_25g: nociSelezionate,
             toast_prosciutto_formaggio: toastSelezionato,
             formaggio_usato: formaggioUsato,
             aperitivo_tipo: aperitivoTipo,
-            extras_stepper: extrasStepper
+            extras_stepper: extrasStepper,
+            pasti_confermati: pastiConfermati,
+            valutazione: (() => { const v = leggiValutazioni()[getDataOggi()]; return v && v !== 'auto' ? v : null; })()
         };
     }
 
@@ -2270,10 +2464,24 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (window._ripristinoInCorso) return;
         try {
             const stato = raccogliStatoCorrente();
+            if (stato.data !== DATA_SESSIONE) return;   // l'app è rimasta aperta oltre mezzanotte
             localStorage.setItem('bozza-' + stato.data, JSON.stringify(stato));
+            if (statoInizialeCaricato && currentUser) autoSalvaCloud();
         } catch (e) { console.error('Errore salvataggio bozza locale:', e); }
     }
+    const DATA_SESSIONE = getDataOggi();
+    let statoInizialeCaricato = false;
+    const autoSalvaCloud = debounce(() => salvaNelCloud(true), 3000);
+    // Se il giorno cambia con l'app aperta, riparto da una giornata pulita
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && getDataOggi() !== DATA_SESSIONE) location.reload();
+    });
     window.salvaBozza = salvaBozza;
+    window.addEventListener('totali-aggiornati', () => {
+        if (!document.querySelector('.manca-campo')) return;
+        const ancora = new Set(vociMancantiOggi().map(m => m.id));
+        document.querySelectorAll('.manca-campo').forEach(el => { if (!ancora.has(el.id)) el.classList.remove('manca-campo'); });
+    });
 
     // Se un pasto sostitutivo è selezionato, disabilita le altre opzioni della sua card
     function applicaSostitutivo(cb) {
@@ -2317,12 +2525,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         window._ripristinoInCorso = true;
 
         // 1) Extra e bottoni che influenzano le regole (aperitivo, vino, stepper)
-        if (stato.aperitivo_tipo) clickMatchingButton('aperitivo', stato.aperitivo_tipo);
-
-        if (stato.vino_bicchieri !== undefined && stato.vino_bicchieri !== null) {
-            const vinoBtn = document.querySelector(`[data-group="vino"] .btn-option[data-value="${stato.vino_bicchieri}"]`);
-            if (vinoBtn) vinoBtn.click();
-        }
+        if (stato.aperitivo_tipo === 'Nessun alcol') document.querySelector('[data-group="alcol"] .btn-option')?.classList.add('active');
+        window._confermatiRipristino = Array.isArray(stato.pasti_confermati) ? stato.pasti_confermati : null;
 
         let extrasStepperData = stato.extras_stepper;
         if (typeof extrasStepperData === 'string') {
@@ -2416,13 +2620,15 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
     async function caricaStatoIniziale() {
         const dataOggi = getDataOggi();
+        const fine = () => setTimeout(() => { statoInizialeCaricato = true; }, 700);
         const bozzaLocale = localStorage.getItem('bozza-' + dataOggi);
         if (bozzaLocale) {
-            try { applicaStato(JSON.parse(bozzaLocale)); mostraAvviso('Bozza di oggi ripristinata.'); return; }
+            try { applicaStato(JSON.parse(bozzaLocale)); mostraAvviso('Bozza di oggi ripristinata.'); fine(); return; }
             catch (e) { console.error('Bozza locale corrotta, provo dal cloud:', e); window._ripristinoInCorso = false; }
         }
         const datiCloud = await caricaDatiOggiDalCloud(dataOggi);
         if (datiCloud) { applicaStato(datiCloud); mostraAvviso('Dati di oggi già salvati nel Cloud: ripristinati.'); }
+        fine();
     }
 
     // ==========================================
@@ -2582,23 +2788,17 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         else el.classList.add('val-green');
     }
 
+    // Noci dal Cloud; formaggio, colazione fuori e drink si contano dal vivo (aggiornaContatoriLive)
     async function caricaContatoriSettimana() {
-        const vinoEl = document.getElementById('vino-counter');
         const nociEl = document.getElementById('noci-counter');
-        const formaggioEl = document.getElementById('formaggio-counter');
         if (!supabaseClient || !currentUser) return;
         try {
-            const dataLimite = getMondayOfThisWeek();
             const { data, error } = await supabaseClient
-                .from('diario').select('vino_bicchieri, noci_25g, formaggio_usato')
-                .eq('user_id', currentUser.id).gte('data', dataLimite);
+                .from('diario').select('noci_25g')
+                .eq('user_id', currentUser.id).gte('data', getMondayOfThisWeek());
             if (error) { console.error('Errore caricamento contatori settimana:', error); return; }
-            const vinoTot = (data || []).reduce((s, r) => s + (r.vino_bicchieri || 0), 0);
             const nociTot = (data || []).filter(r => r.noci_25g).length;
-            const formaggioTot = (data || []).filter(r => r.formaggio_usato).length;
-            if (vinoEl) { vinoEl.textContent = `${vinoTot}/2 bicchieri questa settimana`; applyQuotaMaxColor(vinoEl, vinoTot, 2); }
             if (nociEl) { nociEl.textContent = `${nociTot}/2-3 questa settimana`; applyQuotaRangeColor(nociEl, nociTot, 2, 3); }
-            if (formaggioEl) { formaggioEl.textContent = `Formaggio: ${formaggioTot}/1 questa settimana`; applyQuotaMaxColor(formaggioEl, formaggioTot, 1); }
         } catch (e) { console.error('Errore caricamento contatori settimana:', e); }
     }
 
@@ -2609,7 +2809,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         try {
             const { data, error } = await supabaseClient
                 .from('diario').select('data, kcal, proteine, carboidrati, grassi')
-                .eq('user_id', currentUser.id).order('data', { ascending: false }).limit(7);
+                .eq('user_id', currentUser.id).gte('data', formatLocalISO(addDays(new Date(), -6)))
+                .order('data', { ascending: false });
             if (error) { console.error('Errore caricamento storico settimana:', error); return; }
             if (!data || !data.length) { el.innerHTML = '<div style="color:var(--text-muted); font-style:italic;">Nessuno storico ancora disponibile.</div>'; return; }
 
@@ -2621,7 +2822,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const avgFat = Math.round(data.reduce((s, r) => s + parseNum(r.grassi), 0) / n);
 
             const avgHtml = `<div style="display:flex; justify-content:space-between; padding:6px 0 10px; margin-bottom:6px; border-bottom:2px solid var(--border); font-weight:700; color:var(--primary);">
-                <span>Media (${n} giorni)</span>
+                <span>Media (${n} ${n === 1 ? 'giorno registrato' : 'giorni registrati'})</span>
                 <span>
                     <span class="avg-metric" id="avg-kcal">${avgKcal} kcal</span> ·
                     <span class="avg-metric" id="avg-prot">${avgProt}g P</span> ·
@@ -2687,11 +2888,13 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     }
 
     // ---- SALVATAGGIO CLOUD ----
-    async function salvaNelCloud() {
-        if (!supabaseClient) { alert("Errore: Connessione a Supabase non inizializzata."); return; }
-        if (!currentUser) { alert("Devi effettuare l'accesso per salvare i dati."); return; }
+    let erroreAutoMostrato = false;
+    async function salvaNelCloud(automatico) {
+        if (!supabaseClient) { if (!automatico) alert("Errore: Connessione a Supabase non inizializzata."); return; }
+        if (!currentUser) { if (!automatico) alert("Devi effettuare l'accesso per salvare i dati."); return; }
 
         const stato = raccogliStatoCorrente();
+        if (stato.data !== DATA_SESSIONE) { if (!automatico) location.reload(); return; }
         const datiDaSalvare = {
             user_id: currentUser.id,
             data: stato.data,
@@ -2716,8 +2919,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             aperitivo_tipo: stato.aperitivo_tipo,
             extras_stepper: JSON.stringify(stato.extras_stepper || [])
         };
+        if (colonnaValutazione) datiDaSalvare.valutazione = stato.valutazione;
 
         let { data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' });
+        if (error && /valutazione/i.test(error.message || '')) {
+            colonnaValutazione = false;
+            delete datiDaSalvare.valutazione;
+            ({ data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' }));
+        }
         if (error && /pianoforte/i.test(error.message || '')) {
             delete datiDaSalvare.pianoforte;
             ({ data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' }));
@@ -2726,10 +2935,12 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         if (error) {
             console.error("Errore durante il salvataggio:", error);
-            alert("Errore nel salvataggio su Supabase: " + error.message);
+            if (!automatico) alert("Errore nel salvataggio su Supabase: " + error.message);
+            else if (!erroreAutoMostrato) { erroreAutoMostrato = true; mostraAvviso('Salvataggio automatico non riuscito: riprova con "Salva nel Cloud".', 5000); }
+        } else if (automatico) {
+            erroreAutoMostrato = false;
         } else {
-            alert("☁️ Dati salvati con successo nel Cloud!");
-            salvaBozza();
+            mostraAvviso("☁️ Dati salvati nel Cloud");
             caricaStoricoPeso();
             caricaContatoriSettimana();
             caricaStoricoSettimana();
@@ -2755,14 +2966,19 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         'Barretta dolce (Bounty/Twix/Mars e simili)': -4,
         'Pane extra': -2,
         'Marmellata extra': -1,
-        'Barretta proteica': 0
+        'Barretta proteica': 0,
+        'Cioccolatino': -1,
+        'Patatine (una manciata)': -3,
+        'Mezzo toast': -2,
+        'Biscotti / Loacker (porzione)': -3,
+        'Volchem in più (oltre la prima)': -15
     };
     const LIVELLI = [
         { nome: 'Bronzo',   min: 0,    bg: 'linear-gradient(145deg, #F0B17F, #9B542D 70%)', fg: '#4C2F19' },
-        { nome: 'Argento',  min: 300,  bg: 'linear-gradient(145deg, #F5F7F8, #9EA8AE 70%)', fg: '#3A4044' },
-        { nome: 'Oro',      min: 800,  bg: 'linear-gradient(145deg, #FFE98B, #C99B24 70%)', fg: '#5A4310' },
-        { nome: 'Platino',  min: 1500, bg: 'linear-gradient(145deg, #DBFAF6, #7EA6A6 70%)', fg: '#2F4A4A' },
-        { nome: 'Diamante', min: 2500, bg: 'linear-gradient(145deg, #E2F7FF, #76BBD0 60%, #B7E6F2)', fg: '#1F4F5E' }
+        { nome: 'Argento',  min: 500,  bg: 'linear-gradient(145deg, #F5F7F8, #9EA8AE 70%)', fg: '#3A4044' },
+        { nome: 'Oro',      min: 1200,  bg: 'linear-gradient(145deg, #FFE98B, #C99B24 70%)', fg: '#5A4310' },
+        { nome: 'Platino',  min: 2100, bg: 'linear-gradient(145deg, #DBFAF6, #7EA6A6 70%)', fg: '#2F4A4A' },
+        { nome: 'Diamante', min: 3000, bg: 'linear-gradient(145deg, #E2F7FF, #76BBD0 60%, #B7E6F2)', fg: '#1F4F5E' }
     ];
     const SORPRESE_DEFAULT = [
         'Colazione in pasticceria con un\'amica',
@@ -2799,8 +3015,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         let p = 0;
         const add = (txt, v) => { if (v !== 0) { det.push({ txt, v }); p += v; } };
 
-        const sezioni = new Set(toArr(r.pasti_selezionati).map(s => String(s).split('|||')[0]));
+        // Un pasto dà punti solo se non è fuori casa (i pasti fuori valgono 0, non tolgono)
+        const voci = toArr(r.pasti_selezionati).map(x => String(x).split('|||'));
+        const sezioni = new Set(voci.filter(([, l]) => !/fuori|^Niente spuntino/i.test(l || '')).map(([id]) => id));
         Object.entries(SEZIONI_PASTO).forEach(([id, nome]) => { if (sezioni.has(id)) add(nome, 2); });
+        if (voci.some(([, l]) => /^Colazione fuori/i.test(l || ''))) {
+            if (sett.colfuori >= 1) add('Colazione fuori oltre quota', -5);
+            sett.colfuori++;
+        }
 
         const prot = numDa(r.proteine), carb = numDa(r.carboidrati), fat = numDa(r.grassi);
         if (prot >= 80 && prot <= 85) add('Proteine', 10);
@@ -2831,7 +3053,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const oltrePrima = Math.max(0, sett.vino - 2);
         sett.vino += vino;
         const oltre = Math.max(0, sett.vino - 2) - oltrePrima;
-        if (oltre > 0) add('Vino oltre quota', -5 * oltre);
+        if (oltre > 0) add('Alcol oltre quota', -5 * oltre);
 
         if (r.formaggio_usato) {
             if (sett.formaggio >= 1) add('Formaggio oltre quota', -5);
@@ -2839,6 +3061,98 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         }
         return { base: Math.max(0, p), det };
     }
+
+    // ---- GIORNATA IN LINEA: proposta dell'app, correggibile a mano ----
+    const SOGLIA_PROT_LINEA = 75, MAX_KCAL_LINEA = 1600, MAX_DRINK_LINEA = 1;
+    function valutaGiorno(r) {
+        const motivi = [];
+        const prot = Math.round(numDa(r.proteine)), kcal = Math.round(numDa(r.kcal));
+        if (prot < SOGLIA_PROT_LINEA) motivi.push(`proteine ${prot} g (sotto ${SOGLIA_PROT_LINEA})`);
+        if (kcal > MAX_KCAL_LINEA) motivi.push(`${kcal} kcal (oltre ${MAX_KCAL_LINEA})`);
+        const drink = parseInt(r.vino_bicchieri || 0, 10) || 0;
+        if (drink > MAX_DRINK_LINEA) motivi.push(`${drink} drink`);
+        if (toArr(r.pasti_selezionati).some(x => /fuori · L/.test(String(x)))) motivi.push('pasto fuori L');
+        let extra = 0, barrettaPiu = 0;
+        toArr(r.extras_stepper).forEach(e => {
+            const q = parseInt(e.qty, 10) || 0;
+            if (/Volchem in più/.test(e.label)) barrettaPiu += q;
+            else if ((PENALITA_EXTRA[e.label] || 0) < 0) extra += q;
+        });
+        if (barrettaPiu) motivi.push('Volchem in più');
+        if (extra >= 2) motivi.push(`${extra} extra`);
+        return { verde: !motivi.length, motivi };
+    }
+    function leggiValutazioni() {
+        try { return JSON.parse(localStorage.getItem('valutazioni-giorni') || '{}'); } catch (e) { return {}; }
+    }
+    function valutazioneManuale(ds, r) {
+        const m = leggiValutazioni();
+        if (ds in m) return m[ds] === 'auto' ? null : m[ds];
+        return r && (r.valutazione === 'verde' || r.valutazione === 'rosso') ? r.valutazione : null;
+    }
+    let colonnaValutazione = true;
+    async function impostaValutazione(ds, valore) {   // 'verde' | 'rosso' | 'auto'
+        const m = leggiValutazioni(); m[ds] = valore;
+        try { localStorage.setItem('valutazioni-giorni', JSON.stringify(m)); } catch (e) { /* ignora */ }
+        giornoAperto = ds;
+        aggiornaPuntiLive();
+        if (ds === getDataOggi()) { salvaBozza(); return; }
+        if (!supabaseClient || !currentUser || !colonnaValutazione) return;
+        const { error } = await supabaseClient.from('diario')
+            .update({ valutazione: valore === 'auto' ? null : valore })
+            .eq('user_id', currentUser.id).eq('data', ds);
+        if (error && /valutazione/i.test(error.message || '')) {
+            colonnaValutazione = false;
+            mostraAvviso('Correzione salvata solo su questo telefono: aggiungi la colonna "valutazione" su Supabase.', 6000);
+        }
+    }
+    let giornoAperto = null;
+    const NOMI_GIORNI = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+    function renderSettimane(ris) {
+        const oggi = getDataOggi();
+        const lun = mondayOf(new Date());
+        const html = GIORNI_SETT.map((g, i) => {
+            const ds = formatLocalISO(addDays(lun, i));
+            const info = ris.giorni[ds];
+            const stato = ds > oggi ? 'futuro' : info ? info.stato : 'vuoto';
+            const ico = stato === 'verde' ? ICO.check : stato === 'rosso' ? ICO.x : stato === 'corso' ? g : '';
+            const man = info && info.manuale ? ' manuale' : '';
+            const sel = ds === giornoAperto ? ' aperto' : '';
+            return `<button type="button" class="giorno" data-data="${ds}" ${stato === 'futuro' ? 'disabled' : ''}><div class="pallino ${stato}${man}${sel}">${ico}</div>${g}</button>`;
+        }).join('');
+        let det = '';
+        if (giornoAperto && ris.giorni[giornoAperto]) {
+            const info = ris.giorni[giornoAperto];
+            const d = parseISODate(giornoAperto);
+            const nome = `${NOMI_GIORNI[(d.getDay() + 6) % 7]} ${d.getDate()}`;
+            const proposta = info.proposta.verde ? 'in linea' : 'fuori piano: ' + info.proposta.motivi.join(', ');
+            const stato = info.stato === 'corso' ? 'giornata in corso' : info.stato === 'verde' ? 'In linea' : info.stato === 'rosso' ? 'Fuori piano' : 'nessun dato';
+            det = `<div class="giorno-det"><div><strong>${nome}</strong> · ${stato}${info.manuale ? ' (scelto da te)' : ''}</div>
+                <div class="giorno-prop">Proposta dell'app: ${escapeHtml(proposta)}</div>
+                <div class="giorno-azioni">
+                    <button type="button" data-val="verde" class="${info.manuale === 'verde' ? 'active' : ''}">In linea</button>
+                    <button type="button" data-val="rosso" class="${info.manuale === 'rosso' ? 'active' : ''}">Fuori piano</button>
+                    <button type="button" data-val="auto" class="${!info.manuale ? 'active' : ''}">Usa la proposta</button>
+                </div></div>`;
+        } else if (giornoAperto) {
+            det = '<div class="giorno-det">Nessun dato registrato per questo giorno.</div>';
+        }
+        ['settimana', 'settimana-oggi'].forEach(id => {
+            const el = document.getElementById(id); if (el) el.innerHTML = html;
+            const dEl = document.getElementById(id + '-det'); if (dEl) dEl.innerHTML = det;
+        });
+    }
+    document.addEventListener('click', e => {
+        const g = e.target.closest('.settimana .giorno[data-data]');
+        if (g) { giornoAperto = giornoAperto === g.dataset.data ? null : g.dataset.data; if (ultimoCalcolo) renderSettimane(ultimoCalcolo); return; }
+        const b = e.target.closest('.giorno-azioni button[data-val]');
+        if (b && giornoAperto) impostaValutazione(giornoAperto, b.dataset.val);
+    });
+
+    // Massimo dei punti delle voci che si compilano in Oggi: 4 pasti ×2, proteine 10,
+    // carbo 4, grassi 4, acqua 5. Pianoforte, allenamento e bonus vivono altrove.
+    const MAX_PUNTI_GIORNO = 4 * 2 + 10 + 4 + 4 + 5;
+    const VOCI_FUORI_OGGI = /^(Pianoforte|Lezione di piano|Niente piano|Allenamento da sola|PT|4 allenamenti|\d+ giorni in fila|Giorno in linea|5 giorni in linea)$/;
 
     function bonusSerie(n) {
         if (n === 3) return 5;
@@ -2857,7 +3171,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const settimane = new Map();
         const getSett = (d) => {
             const k = formatLocalISO(mondayOf(parseISODate(d)));
-            if (!settimane.has(k)) settimane.set(k, { vino: 0, formaggio: 0, allenamenti: 0, bonusAll: false });
+            if (!settimane.has(k)) settimane.set(k, { vino: 0, formaggio: 0, colfuori: 0, allenamenti: 0, bonusAll: false, verdi: 0, bonusVerdi: false });
             return settimane.get(k);
         };
         // Giorni della settimana di partenza prima del via: contano solo per le quote
@@ -2873,7 +3187,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const ds = formatLocalISO(d);
             const isOggi = ds === oggi;
             const r = perData.get(ds);
-            let punti = 0, det = [], valido = false;
+            let punti = 0, det = [], valido = false, stato = 'vuoto', proposta = null, manuale = null;
             if (r) {
                 const s = getSett(ds);
                 const g = punteggioGiorno(r, s);
@@ -2884,14 +3198,27 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                         s.bonusAll = true; punti += 25; det.push({ txt: '4 allenamenti', v: 25 });
                     }
                 }
-                valido = g.base >= SOGLIA_SERIE;
+                // La serie conta i giorni in linea: proposta dell'app o scelta manuale
+                proposta = valutaGiorno(r);
+                manuale = valutazioneManuale(ds, r);
+                const cenaFatta = toArr(r.pasti_selezionati).some(x => String(x).startsWith('sec-cena|||'));
+                if (manuale) stato = manuale;
+                else if (isOggi && !cenaFatta) stato = 'corso';
+                else stato = proposta.verde ? 'verde' : 'rosso';
+                valido = stato === 'verde';
                 if (valido) {
+                    // La costanza pesa nel totale: ogni giorno verde vale, 5 verdi in una settimana di più
+                    punti += 10; det.push({ txt: 'Giorno in linea', v: 10 });
+                    s.verdi++;
+                    if (s.verdi === 5 && !s.bonusVerdi) {
+                        s.bonusVerdi = true; punti += 30; det.push({ txt: '5 giorni in linea', v: 30 });
+                    }
                     serie++;
                     const b = bonusSerie(serie);
                     if (b) { punti += b; det.push({ txt: `${serie} giorni in fila`, v: b }); }
                 } else if (!isOggi) serie = 0;
             } else if (!isOggi) serie = 0;   // oggi è in corso: non rompe la serie
-            giorni[ds] = { valido };
+            giorni[ds] = r ? { valido, stato, proposta, manuale } : null;
             totale += punti;
             if (isOggi) risOggi = { punti, det };
         }
@@ -2989,7 +3316,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const stripStreak = document.getElementById('today-points-streak');
         const stripMedal = document.getElementById('today-points-medal');
         if (stripLevel) stripLevel.textContent = `Livello ${livelloOggi.nome}`;
-        if (stripPoints) stripPoints.textContent = ris.oggi.punti;
+        if (stripPoints) stripPoints.textContent = Math.max(0, ris.oggi.det
+            .filter(d => !VOCI_FUORI_OGGI.test(d.txt)).reduce((t, d) => t + d.v, 0));
+        const stripMax = document.getElementById('today-points-max');
+        if (stripMax) stripMax.textContent = MAX_PUNTI_GIORNO;
         if (stripStreak) stripStreak.innerHTML = `${ICO.flame}<strong>${ris.serie}</strong><span>giorni</span>`;
         if (stripMedal) { stripMedal.innerHTML = MEDAGLIA_SVG; stripMedal.style.background = livelloOggi.bg; stripMedal.style.color = livelloOggi.fg; }
 
@@ -3002,17 +3332,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const progressiBadge = document.getElementById('progressi-badge');
         if (progressiBadge) progressiBadge.classList.toggle('visible', prontaSorpresa);
 
-        // Settimana
-        const oggi = getDataOggi();
-        const lun = mondayOf(new Date());
-        document.getElementById('settimana').innerHTML = GIORNI_SETT.map((g, i) => {
-            const ds = formatLocalISO(addDays(lun, i));
-            const info = ris.giorni[ds];
-            let cls = '';
-            if (ds === oggi) cls = info && info.valido ? 'on' : 'oggi';
-            else if (info && info.valido) cls = 'on';
-            return `<div class="giorno"><div class="pallino ${cls}">${cls === 'on' ? ICO.check : (cls === 'oggi' ? g : '')}</div>${g}</div>`;
-        }).join('');
+        // Settimana: pallini in Oggi e in Progressi
+        renderSettimane(ris);
+        const so = document.getElementById('serie-oggi');
+        if (so) so.textContent = `${ris.serie} ${ris.serie === 1 ? 'giorno' : 'giorni'} di fila`;
 
         // Allenamenti
         document.getElementById('allenamenti-ico').innerHTML = [0, 1, 2, 3]
@@ -3045,17 +3368,44 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             tNota.textContent = 'Registra il peso per iniziare.';
         }
 
+        aggiornaContatoriLive();
         renderSorpresa();
+    }
+
+    // Quote settimanali: righe Cloud della settimana (senza oggi) + la giornata in corso
+    function aggiornaContatoriLive() {
+        const lun = formatLocalISO(mondayOf(new Date()));
+        const righe = (righePunti || []).filter(r => r.data >= lun);
+        const oggi = raccogliStatoCorrente();
+        const tutte = righe.concat([oggi]);
+        const colFuori = r => toArr(r.pasti_selezionati).some(x => /\|\|\|Colazione fuori/i.test(String(x)));
+        const drink = tutte.reduce((s, r) => s + (parseInt(r.vino_bicchieri || 0, 10) || 0), 0);
+        const formaggio = tutte.filter(r => r.formaggio_usato).length;
+        const cf = tutte.filter(colFuori).length;
+        const set = (id, testo, v, max) => {
+            const el = document.getElementById(id); if (!el) return;
+            el.textContent = testo; applyQuotaMaxColor(el, v, max);
+        };
+        set('vino-counter', `${drink}/2 drink questa settimana`, drink, 2);
+        set('formaggio-counter', `Formaggio: ${formaggio}/1 questa settimana`, formaggio, 1);
+        set('colfuori-counter', `Colazione fuori: ${cf}/1 questa settimana`, cf, 1);
+        const box = document.getElementById('limiti-sett');
+        if (box) {
+            const chip = (nome, v, max) => `<span class="limite ${v > max ? 'oltre' : v === max ? 'pieno' : ''}">${nome} <strong>${v}/${max}</strong></span>`;
+            box.innerHTML = `<span class="limiti-tit">Questa settimana</span>` +
+                chip('Formaggio', formaggio, 1) + chip('Colazione fuori', cf, 1) + chip('Drink', drink, 2);
+        }
     }
 
     async function caricaPunti() {
         if (!supabaseClient || !currentUser) return;
         try {
             const daLunedi = formatLocalISO(mondayOf(parseISODate(PUNTI_START)));
-            const campi = 'data, proteine, carboidrati, grassi, acqua, allenamento, pasti_selezionati, extras_stepper, vino_bicchieri, formaggio_usato';
+            const campi = 'data, kcal, proteine, carboidrati, grassi, acqua, allenamento, pasti_selezionati, extras_stepper, vino_bicchieri, formaggio_usato, noci_25g';
             const leggi = (sel) => supabaseClient.from('diario').select(sel)
                 .eq('user_id', currentUser.id).gte('data', daLunedi).order('data', { ascending: true });
-            let { data, error } = await leggi(campi + ', pianoforte');
+            let { data, error } = await leggi(campi + ', pianoforte, valutazione');
+            if (error && /valutazione/i.test(error.message || '')) { colonnaValutazione = false; ({ data, error } = await leggi(campi + ', pianoforte')); }
             if (error && /pianoforte/i.test(error.message || '')) ({ data, error } = await leggi(campi));
             if (error) { console.error('Errore caricamento punti:', error); return; }
             const oggi = getDataOggi();
@@ -3209,10 +3559,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     function elencoPastiSelezionati() {
         const sezioni = [
             { id: 'sec-colazione', titolo: 'Colazione' },
-            { id: 'sec-minipasto-pt', titolo: 'Spuntino' },
             { id: 'sec-pranzo', titolo: 'Pranzo' },
+            { id: 'sec-minipasto-pt', titolo: 'Spuntino' },
             { id: 'sec-cena', titolo: 'Cena' },
-            { id: 'sec-budget', titolo: 'Extra' }
+            { id: 'sec-budget', titolo: 'Extra' },
+            { id: 'sec-alcol', titolo: 'Alcol' }
         ];
         let html = '';
         sezioni.forEach(sez => {
@@ -3221,7 +3572,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const selezionati = Array.from(card.querySelectorAll('input[type="checkbox"]:checked'))
                 .map(cb => { const span = cb.parentElement.querySelector('span'); return span ? span.textContent.trim() : ''; })
                 .filter(Boolean);
-            if (sez.id === 'sec-budget') {
+            if (sez.id === 'sec-budget' || sez.id === 'sec-alcol') {
                 Array.from(card.querySelectorAll('.stepper-item')).forEach(item => {
                     const qty = parseInt(item.dataset.qty, 10) || 0;
                     if (qty > 0) {
@@ -3235,7 +3586,27 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         return html || '<li><em>Nessun pasto selezionato.</em></li>';
     }
 
+    // Voci di Oggi da completare prima del PDF
+    function vociMancantiOggi() {
+        const mancano = [];
+        [['sec-colazione', 'Colazione'], ['sec-pranzo', 'Pranzo'], ['sec-minipasto-pt', 'Spuntino'], ['sec-cena', 'Cena']].forEach(([id, nome]) => {
+            const c = document.getElementById(id);
+            if (!c || c.dataset.mealConfirmed !== '1') mancano.push({ id, nome: c && c.querySelector('input:checked') ? nome + ' (da confermare)' : nome });
+        });
+        if (!document.querySelector('[data-group="acqua"] .active')) mancano.push({ id: 'quick-acqua', nome: 'Acqua' });
+        if (!statoAlcol().risposto) mancano.push({ id: 'sec-alcol', nome: 'Alcol' });
+        return mancano;
+    }
     function generaStampaSintetica() {
+        document.querySelectorAll('.manca-campo').forEach(el => el.classList.remove('manca-campo'));
+        const mancano = vociMancantiOggi();
+        if (mancano.length) {
+            mancano.forEach(m => document.getElementById(m.id)?.classList.add('manca-campo'));
+            document.querySelector('.ux-tab[data-view="oggi"]')?.click();
+            setTimeout(() => document.getElementById(mancano[0].id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+            mostraAvviso('PDF non creato. Manca: ' + mancano.map(m => m.nome).join(', '), 6000);
+            return;
+        }
         const container = document.getElementById('print-summary');
         const oggi = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' });
         const kcal = document.getElementById('total-kcal').textContent;
@@ -3250,9 +3621,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const allenamento = document.querySelector('[data-group="allenamento"] .active');
         const sonno = document.querySelector('[data-group="sonno"] .active');
         const acqua = document.querySelector('[data-group="acqua"] .active');
-        const peso = pesoToccatoOggi() ? { textContent: pesoValore.toFixed(1).replace('.', ',') + ' kg' } : null;
-        const vinoBtn = document.querySelector('[data-group="vino"] .active');
-        const aperitivoBtn = document.querySelector('[data-group="aperitivo"] .active');
+        const pesoReg = pesoRegistratoOggi();
+        const peso = pesoReg !== null ? { textContent: fmtPeso(pesoReg) + ' kg' } : null;
+        const alcol = statoAlcol();
+        const testoAlcol = alcol.tot ? alcol.elenco.join(', ') : (alcol.nessuno ? 'Nessuno' : 'Non compilato');
 
         const cicloBadge = document.getElementById('cycle-days-left');
         const faseAttivaBox = document.querySelector('.phase-box.active');
@@ -3268,8 +3640,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <div class="summary-box">
                 <strong>Totale kcal:</strong> ${kcal} kcal &nbsp;|&nbsp; <strong>Proteine:</strong> ${prot} &nbsp;|&nbsp; <strong>Carbo:</strong> ${carb} &nbsp;|&nbsp; <strong>Grassi:</strong> ${fat}
                 ${peso ? `<br><strong>Peso registrato:</strong> ${peso.textContent}` : ''}
-                ${vinoBtn ? `<br><strong>Vino:</strong> ${vinoBtn.textContent} bicchieri` : ''}
-                ${aperitivoBtn && aperitivoBtn.textContent.trim() !== 'Nessuno' ? `<br><strong>Aperitivo:</strong> ${aperitivoBtn.textContent}` : ''}
+                <br><strong>Alcol:</strong> ${testoAlcol}
                 ${testoFaseCiclo ? `<br><strong>Fase del ciclo:</strong> ${testoFaseCiclo}` : ''}
             </div>
             <h2>Pasti della Giornata</h2>
@@ -3284,9 +3655,15 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 <li><strong>Acqua:</strong> ${acqua ? acqua.textContent : 'Non specificato'}</li>
             </ul>
             <h2>Note della Giornata</h2>
-            <div class="notes-box">${note}</div>
+            <div class="notes-box">${escapeHtml(note)}</div>
         `;
         container.innerHTML = html;
+        // Il nome del PDF salvato viene dal titolo della pagina
+        const d = new Date();
+        const titoloPrima = document.title;
+        document.title = `Diario del ${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+        const ripristina = () => { document.title = titoloPrima; window.removeEventListener('afterprint', ripristina); };
+        window.addEventListener('afterprint', ripristina);
         window.print();
     }
 </script>
