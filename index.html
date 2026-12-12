@@ -803,6 +803,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .barretta-toggle.active { border: 1px solid #E5483F; background: #351C1B; color: #E5483F; }
 .barretta-toggle.active::before { content: "✓ "; }
 .con-carbo[hidden] { display: none !important; }
+.qta-sel { display: flex; align-items: center; gap: 6px; margin: -2px 0 8px 34px; }
+.qta-sel[hidden] { display: none; }
+.qta-sel button { min-height: 34px; min-width: 46px; border-radius: 999px; border: 1px solid #353739; background: transparent; color: #C9C7C2; font: 700 .82rem/1 "Inter", sans-serif; cursor: pointer; }
+.qta-sel button.active { background: #351C1B; border-color: #E5483F; color: #E5483F; }
+.qta-g { font-size: .78rem; color: #AAA9A6; margin-left: 2px; }
 </style>
 </head>
 <body>
@@ -1911,10 +1916,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
             checkboxes.forEach(cb => {
                 if (cb.checked) {
-                    kcal += parseFloat(cb.dataset.kcal || 0);
-                    prot += parseFloat(cb.dataset.prot || 0);
-                    carb += parseFloat(cb.dataset.carb || 0);
-                    fat += parseFloat(cb.dataset.fatg || 0);
+                    const q = parseFloat(cb.dataset.qta || 1);
+                    kcal += q * parseFloat(cb.dataset.kcal || 0);
+                    prot += q * parseFloat(cb.dataset.prot || 0);
+                    carb += q * parseFloat(cb.dataset.carb || 0);
+                    fat += q * parseFloat(cb.dataset.fatg || 0);
                 }
             });
 
@@ -1932,6 +1938,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
             kcal = Math.round(kcal); prot = Math.round(prot); carb = Math.round(carb); fat = Math.round(fat);
             aggiornaNoteBarretta();
+            // una proteina deselezionata (anche dal gruppo a scelta unica) torna a ×1
+            document.querySelectorAll('input[name="pranzo-prot"], input[name="cena-prot"]').forEach(cb => {
+                if (cb._qtaBox && (!cb.checked) !== cb._qtaBox.hidden) { if (!cb.checked) cb.dataset.qta = 1; aggiornaSelettoreQta(cb); }
+            });
             totalKcalEl.textContent = kcal;
             totalProtEl.textContent = prot + ' g';
             totalCarbEl.textContent = carb + ' g';
@@ -1989,6 +1999,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         updateTotalsAndRules();
         inizializzaSostitutivi();
+        inizializzaQuantita();
         inizializzaModi();
         // Il toggle pranzo è gestito dall'accordion unificato dei pasti.
         inizializzaBlocchiOrari();
@@ -2265,6 +2276,49 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         return { tot, vino, elenco, risposto: tot > 0 || nessuno, nessuno: !tot && nessuno };
     }
 
+    // ---- QUANTITÀ DELLE PROTEINE (×1 … ×2,5) ----
+    const QTA = [1, 1.5, 2, 2.5];
+    const fmtQta = q => String(q).replace('.', ',');
+    function etichettaCb(cb) {
+        const span = cb.parentElement.querySelector('span');
+        const base = span ? span.textContent.trim() : cb.id;
+        const q = parseFloat(cb.dataset.qta || 1);
+        return q !== 1 ? `${base} ×${fmtQta(q)}` : base;
+    }
+    function aggiornaSelettoreQta(cb) {
+        const box = cb._qtaBox; if (!box) return;
+        box.hidden = !cb.checked;
+        const q = parseFloat(cb.dataset.qta || 1);
+        box.querySelectorAll('button').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.q) === q));
+        const g = box.dataset.grammi ? Math.round(parseFloat(box.dataset.grammi) * q) : null;
+        const out = box.querySelector('.qta-g'); if (out) out.textContent = g ? `≈ ${g} g` : '';
+    }
+    function inizializzaQuantita() {
+        document.querySelectorAll('input[name="pranzo-prot"], input[name="cena-prot"]').forEach(cb => {
+            const label = cb.closest('label');
+            const testo = label.querySelector('span')?.textContent || '';
+            const m = testo.match(/^(\d+)g\b/);
+            const box = document.createElement('div');
+            box.className = 'qta-sel';
+            if (m) box.dataset.grammi = m[1];
+            box.innerHTML = QTA.map(q => `<button type="button" data-q="${q}">×${fmtQta(q)}</button>`).join('') + '<span class="qta-g"></span>';
+            label.after(box);
+            cb._qtaBox = box;
+            box.addEventListener('click', e => {
+                const b = e.target.closest('button[data-q]'); if (!b) return;
+                e.stopPropagation();
+                cb.dataset.qta = b.dataset.q;
+                aggiornaSelettoreQta(cb);
+                cb.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            cb.addEventListener('change', () => {
+                if (!cb.checked) cb.dataset.qta = 1;
+                aggiornaSelettoreQta(cb);
+            });
+            aggiornaSelettoreQta(cb);
+        });
+    }
+
     // ---- SELETTORE UFFICIO / CASA / FUORI (pranzo) e CASA / FUORI (cena) ----
     const BODY_MODO = { pranzo: 'pranzo-body', cena: 'cena-body' };
     function modoPredefinito(pasto) {
@@ -2404,8 +2458,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const dietCbs = Array.from(document.querySelectorAll('input[type="checkbox"]'))
             .filter(cb => cb.checked)
             .map(cb => {
-                const span = cb.parentElement.querySelector('span');
-                const label = span ? span.textContent.trim() : cb.id;
+                const label = etichettaCb(cb);
                 const card = cb.closest('.card');
                 const sectionId = card ? card.id : 'unknown';
                 return sectionId + '|||' + label;
@@ -2553,8 +2606,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             pasti.forEach(valore => {
                 let match = null;
                 const testo = String(valore);
+                let qta = 1;
                 if (testo.includes('|||')) {
-                    const [sectionId, label] = testo.split('|||');
+                    let [sectionId, label] = testo.split('|||');
+                    const mq = label.match(/\s×([\d,]+)$/);
+                    if (mq) { qta = parseFloat(mq[1].replace(',', '.')); label = label.slice(0, mq.index); }
                     const scope = sectionId && sectionId !== 'unknown' ? document.getElementById(sectionId) : document;
                     if (scope) {
                         match = Array.from(scope.querySelectorAll('input[type="checkbox"]'))
@@ -2568,7 +2624,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                             .find(cb => { const span = cb.parentElement.querySelector('span'); return span && span.textContent.trim() === testo.trim(); });
                     }
                 }
-                if (match) match.checked = true;
+                if (match) {
+                    match.checked = true;
+                    match.dataset.qta = qta;
+                    if (typeof aggiornaSelettoreQta === 'function') aggiornaSelettoreQta(match);
+                }
             });
         }
 
@@ -3570,7 +3630,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const card = document.getElementById(sez.id);
             if (!card) return;
             const selezionati = Array.from(card.querySelectorAll('input[type="checkbox"]:checked'))
-                .map(cb => { const span = cb.parentElement.querySelector('span'); return span ? span.textContent.trim() : ''; })
+                .map(cb => etichettaCb(cb))
                 .filter(Boolean);
             if (sez.id === 'sec-budget' || sez.id === 'sec-alcol') {
                 Array.from(card.querySelectorAll('.stepper-item')).forEach(item => {
