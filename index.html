@@ -989,6 +989,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         <div class="section-subtitle">Fuori (sostituisce quella di casa)</div>
         <div class="checkbox-group">
             <label class="check-item"><input type="checkbox" data-kcal="300" data-prot="4" data-carb="38" data-fatg="12" name="colazione"><span>Colazione fuori (caffè/cappuccino + brioche o dolce) <span class="badge-max">(max 1×/settimana)</span></span></label>
+            <label class="check-item"><input type="checkbox" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" class="meal-replace-checkbox" data-target-card="sec-colazione" name="colazione-nessuna"><span>Niente colazione oggi <span class="badge-max">(quello che hai mangiato va in Extra)</span></span></label>
         </div>
         <div id="colfuori-counter" class="counter-note"></div>
     </div>
@@ -3077,7 +3078,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         // Un pasto dà punti solo se non è fuori casa (i pasti fuori valgono 0, non tolgono)
         const voci = toArr(r.pasti_selezionati).map(x => String(x).split('|||'));
-        const sezioni = new Set(voci.filter(([, l]) => !/fuori|^Niente spuntino/i.test(l || '')).map(([id]) => id));
+        const sezioni = new Set(voci.filter(([, l]) => !/fuori|^Niente (spuntino|colazione)/i.test(l || '')).map(([id]) => id));
         Object.entries(SEZIONI_PASTO).forEach(([id, nome]) => { if (sezioni.has(id)) add(nome, 2); });
         if (voci.some(([, l]) => /^Colazione fuori/i.test(l || ''))) {
             if (sett.colfuori >= 1) add('Colazione fuori oltre quota', -5);
