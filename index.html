@@ -907,6 +907,16 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .rel-cycle-chart .analytics-chart-card {border-top:0;margin:0;padding:0;}
 .rel-composition .rel-subtitle {margin-bottom:0;}
 
+
+.cycle-analysis-info {background:#202526;border:1px solid #3c4444;padding:12px;border-radius:12px;margin:12px 0;}
+.cycle-analysis-counts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.cycle-analysis-counts>div {background:#293031;border-radius:9px;padding:10px 8px;display:grid;gap:4px;}
+.cycle-analysis-counts strong {font-size:1.45rem;color:#c0d8d1;line-height:1.1;}
+.cycle-analysis-counts small {font-size:.72rem;color:#c2c8c5;line-height:1.35;}
+#ux-analisi .cycle-analysis-scope {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0;}
+#ux-analisi .cycle-analysis-scope .btn-option {font-size:.75rem;min-height:40px;padding:8px 4px;line-height:1.25;}
+.cycle-analysis-info p {font-size:.73rem;line-height:1.45;color:#b9bfba;margin:0;}
+
 </style>
 </head>
 <body>
@@ -1502,7 +1512,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     let weightChartInstance = null;
     const CYCLE_LENGTH_DEFAULT = 29;
     const STORAGE_KEY = 'last-period-start-date';
-    let cycleStarts=[],cycleDirty=false;
+    let cycleStarts=[];
     let aggiornaCicloUI=()=>{};
 
     // ==========================================
@@ -1583,7 +1593,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     let currentUser = null;
     let appInitialized = false;
 
-    document.addEventListener('DOMContentLoaded', () => { bootstrapAuth(); document.addEventListener('change', e => { if (e.target.matches('input, textarea, select')) setTimeout(() => { if (!window._ripristinoInCorso && typeof salvaBozza==='function') salvaBozza(); }, 0); }); document.addEventListener('input', e => { if (e.target.matches('textarea')) { if (window._salvaBozzaDebounced) window._salvaBozzaDebounced(); } }); });
+    document.addEventListener('DOMContentLoaded', () => { bootstrapAuth(); document.addEventListener('change', e => { if (e.target.id!=='last-period-input' && e.target.matches('input, textarea, select')) setTimeout(() => { if (!window._ripristinoInCorso && typeof salvaBozza==='function') salvaBozza(); }, 0); }); document.addEventListener('input', e => { if (e.target.matches('textarea')) { if (window._salvaBozzaDebounced) window._salvaBozzaDebounced(); } }); });
 
     async function bootstrapAuth() {
         if (MODALITA_PROVA) {
@@ -2209,11 +2219,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 }
             } else {
                 badge.textContent = 'Ciclo da aggiornare';
-                advice.textContent = "La fase non è attribuibile con la data disponibile. Se è iniziato un nuovo ciclo, registra la data effettiva.";
+                advice.textContent = "La data va aggiornata se è iniziato un nuovo ciclo. In Analisi puoi consultare le fasi teoriche ricostruite ogni 29 giorni, senza considerarle confermate.";
             }
         }
 
-        const savedDateStr = localStorage.getItem(STORAGE_KEY);
+        const savedDateStr = localStorage.getItem(STORAGE_KEY+'-'+(currentUser?.id||'local')) || localStorage.getItem(STORAGE_KEY);
         if(savedDateStr && /^\d{4}-\d{2}-\d{2}$/.test(savedDateStr)) cycleStarts=[savedDateStr];
         aggiornaCicloUI=()=>{const last=cycleStarts.at(-1); if(last){dateInput.value=last;lastPeriodStart=parseDateInput(last);}calculateCycle();};
         if (savedDateStr) {
@@ -2222,17 +2232,13 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             calculateCycle();
         }
 
-        saveBtn.addEventListener('click', () => {
-            const val = dateInput.value;
-            if (!val || val>getDataOggi()) { saveMsg.textContent='Seleziona una data valida, non futura.'; return; }
+        saveBtn.addEventListener('click', async () => {
+            const val=dateInput.value;
+            if(!cycleValidDate(val)){saveMsg.textContent='Seleziona una data valida, non futura.';return;}
             if(cycleStarts.length&&val<cycleStarts.at(-1)&&!confirm('Aggiungere questa data precedente allo storico del ciclo?'))return;
-            mergeCycleStarts([val]);
-            aggiornaCicloUI();cycleDirty=true;
-            salvaBozza();
-            renderAnalisi();
-            saveMsg.textContent = "Data salvata con successo!";
-            setTimeout(() => { saveMsg.textContent = ""; }, 3000);
+            await salvaInizioCiclo(val);
         });
+        window.addEventListener('online',()=>{caricaCicloCloud().then(renderAnalisi);});
 
         // ---- PESO: controllo + / − (valore tenuto in memoria) ----
         const salvaBozzaDebounced = debounce(() => salvaBozza(), 400);
@@ -3133,15 +3139,113 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     function mergeCycleStarts(dates){
         const before=cycleStarts.join(',');
         cycleStarts=[...new Set([...cycleStarts,...dates.filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=getDataOggi())])].sort();
-        if(cycleStarts.length&&cycleStarts.join(',')!==before){localStorage.setItem(STORAGE_KEY,cycleStarts.at(-1));aggiornaCicloUI();}
+        if(cycleStarts.length&&cycleStarts.join(',')!==before){try{localStorage.setItem(STORAGE_KEY+'-'+(currentUser?.id||'local'),cycleStarts.at(-1));}catch(e){}aggiornaCicloUI();}
     }
-    function phaseForDate(date,starts=cycleStarts){
-        const start=starts.filter(d=>d<=date).at(-1);if(!start)return 'Non attribuibile';
-        const n=Math.round((parseISODate(date)-parseISODate(start))/86400000)+1;
-        return n<1||n>29?'Non attribuibile':n<=5?'Mestruale':n<=13?'Follicolare':n<=16?'Ovulazione stimata':'Luteale stimata';
+    // Calendario descrittivo: solo le date inserite dall'utente sono ancore reali.
+    // Le altre date di inizio si calcolano a passi della durata configurata, senza mai salvarle.
+    // Salvataggio separato dalle registrazioni giornaliere: solo date esplicitamente inserite.
+    let cycleSyncBusy=false;
+    const pendingCycleMemory=new Map();
+    function cycleValidDate(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&formatLocalISO(parseISODate(d))===d&&d<=getDataOggi();}
+    function cyclePending(uid){
+        try {
+            const saved=JSON.parse(localStorage.getItem('cycle-pending-'+uid)||'[]');
+            return [...new Set([...(Array.isArray(saved)?saved:[]),...(pendingCycleMemory.get(uid)||[])])].filter(cycleValidDate).sort();
+        }catch(e){return (pendingCycleMemory.get(uid)||[]).filter(cycleValidDate);}
     }
+    function cycleSetPending(uid,dates){
+        const valid=[...new Set(dates)].filter(cycleValidDate).sort();
+        pendingCycleMemory.set(uid,valid);
+        try{localStorage.setItem('cycle-pending-'+uid,JSON.stringify(valid));return true;}catch(e){return false;}
+    }
+    function cycleMessage(message){
+        const msg=document.getElementById('cycle-save-msg');if(msg)msg.textContent=message;
+    }
+    async function syncCyclePending(){
+        if(!currentUser||!supabaseClient||cycleSyncBusy)return false;
+        const uid=currentUser.id,dates=cyclePending(uid);
+        if(!dates.length)return true;
+        cycleSyncBusy=true;
+        const btn=document.getElementById('save-period-btn');
+        if(btn)btn.disabled=true;
+        let ok=false;
+        try{
+            const {error}=await supabaseClient.from('cycle_starts').upsert(dates.map(start_date=>({user_id:uid,start_date})),{onConflict:'user_id,start_date',ignoreDuplicates:true});
+            if(error)throw error;
+            cycleSetPending(uid,cyclePending(uid).filter(d=>!dates.includes(d)));
+            if(currentUser?.id===uid){
+                mergeCycleStarts(dates);
+                cycleMessage('Data sincronizzata nel Cloud.');
+                renderAnalisi();
+            }
+            ok=true;
+        }catch(e){
+            console.warn('Sincronizzazione del ciclo non riuscita',e);
+            if(currentUser?.id===uid)cycleMessage('Sincronizzazione in attesa. Riprova con Salva o quando torna la connessione.');
+        }finally{
+            cycleSyncBusy=false;if(btn)btn.disabled=false;
+            if(ok&&currentUser?.id===uid&&cyclePending(uid).length)setTimeout(syncCyclePending,0);
+        }
+        return ok;
+    }
+    async function caricaCicloCloud(){
+        if(!currentUser||!supabaseClient)return;
+        const uid=currentUser.id,pending=cyclePending(uid);
+        mergeCycleStarts(pending);
+        try{
+            const {data,error}=await supabaseClient.from('cycle_starts').select('start_date').eq('user_id',uid).order('start_date',{ascending:true}).limit(1500);
+            if(error)throw error;
+            if(currentUser?.id!==uid)return;
+            const dates=(data||[]).map(r=>r.start_date).filter(cycleValidDate);
+            mergeCycleStarts(dates);
+            if(!pending.length&&!cycleSyncBusy){
+                if(cycleStarts.length&&dates.includes(cycleStarts.at(-1)))cycleMessage('Ultimo inizio sincronizzato nel Cloud.');
+                else if(cycleStarts.length)cycleMessage('Data sul dispositivo: premi Salva per sincronizzarla.');
+            }
+        }catch(e){console.warn('Lettura archivio ciclo non riuscita',e);if(currentUser?.id===uid)cycleMessage('Archivio ciclo non raggiungibile. Le date locali non vengono cancellate.');}
+        if(currentUser?.id===uid&&cyclePending(uid).length)await syncCyclePending();
+    }
+    async function salvaInizioCiclo(date){
+        if(!cycleValidDate(date)||!currentUser)return false;
+        const uid=currentUser.id;
+        const stored=cycleSetPending(uid,[...cyclePending(uid),date]);
+        mergeCycleStarts([date]);aggiornaCicloUI();
+        cycleMessage(stored?'Data salvata sul dispositivo. Sincronizzazione Cloud in corso…':'Sincronizzazione Cloud in corso…');
+        renderAnalisi();
+        return await syncCyclePending();
+    }
+
+    function cyclePhaseInfo(date,starts=cycleStarts){
+        const anchors=[...new Set((starts||[]).filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&formatLocalISO(parseISODate(d))===d))].sort();
+        if(!anchors.length)return null;
+        const previous=anchors.filter(d=>d<=date).at(-1);
+        const anchor=previous||anchors[0];
+        const diff=Math.round((parseISODate(date)-parseISODate(anchor))/86400000);
+        const steps=Math.floor(diff/CYCLE_LENGTH_DEFAULT);
+        const start=formatLocalISO(addDays(parseISODate(anchor),steps*CYCLE_LENGTH_DEFAULT));
+        const day=diff-steps*CYCLE_LENGTH_DEFAULT+1;
+        const phase=day<=5?'Mestruale':day<=13?'Follicolare':day<=16?'Ovulazione stimata':'Luteale stimata';
+        return {start,day,phase,anchored:steps===0&&!!previous};
+    }
+    function phaseForDate(date,starts=cycleStarts,includeEstimates=cycleAnalysisIncludeEstimates){
+        const info=cyclePhaseInfo(date,starts);
+        return info&&(includeEstimates||info.anchored)?info.phase:'Non attribuibile';
+    }
+    function cycleAnalysisSummary(rows,starts){
+        const all=rows.map(r=>cyclePhaseInfo(r.data,starts)).filter(Boolean);
+        const anchored=all.filter(x=>x.anchored);
+        const inferred=all.filter(x=>!x.anchored);
+        const used=cycleAnalysisIncludeEstimates?all:anchored;
+        const counts={anchored:anchored.length,inferred:inferred.length,used:used.length,calendarCycles:new Set(used.map(x=>x.start)).size,observedCycles:new Set(anchored.map(x=>x.start)).size,starts:[...new Set(starts||[])].length};
+        return counts;
+    }
+    function cycleAnalysisOptions(summary){
+        if(!summary.starts)return '<p class="analytics-note">Nessun inizio ciclo salvato. Registra almeno una data effettiva nel Diario per attivare il calcolo.</p>';
+        return '<div class="cycle-analysis-info"><div class="cycle-analysis-counts"><div><strong>'+summary.anchored+'</strong><small>Giornate ancorate a una data registrata</small></div><div><strong>'+summary.inferred+'</strong><small>Giornate ricostruite a calendario</small></div></div><div class="analytics-controls cycle-analysis-scope" aria-label="Dati del ciclo"><button type="button" class="btn-option '+(cycleAnalysisIncludeEstimates?'active':'')+'" data-cycle-analysis-scope="all" aria-pressed="'+cycleAnalysisIncludeEstimates+'">Includi stime</button><button type="button" class="btn-option '+(!cycleAnalysisIncludeEstimates?'active':'')+'" data-cycle-analysis-scope="known" aria-pressed="'+(!cycleAnalysisIncludeEstimates)+'">Solo inizi noti</button></div><p>Durata teorica: '+CYCLE_LENGTH_DEFAULT+' giorni. Le fasi sono indicative anche nei cicli ancorati a un inizio noto; le ricostruzioni non confermano che un ciclo sia avvenuto né l’ovulazione. Ogni nuova data registrata sostituisce le stime dal proprio giorno in avanti.</p></div>';
+    }
+
     let analyticsRows=null, analyticsError=false, analyticsPeriod='all', analyticsMetric='relazioni', analyticsTrendMetric='intestino', analyticsLoading=false;
-    let analyticsCharts=[], analyticsRevision=0;
+    let analyticsCharts=[], analyticsRevision=0, cycleAnalysisIncludeEstimates=true;
     const AC={sage:'#91b4a1',red:'#e5483f',sand:'#e9b38e',gray:'#7c858b',blue:'#7babc8',violet:'#b0a2ce',ink:'#D7DAD8',grid:'#34383a'};
     function setupAnalytics(section){
         section.innerHTML='<div class="card analysis-shell"><div class="card-header"><span class="card-title">Analisi</span></div><div id="analisi-mode" class="analytics-controls analytics-mode" aria-label="Tipo di analisi"><button type="button" class="btn-option active" data-mode="relazioni" aria-pressed="true">Relazioni</button><button type="button" class="btn-option" data-mode="andamenti" aria-pressed="false">Andamenti</button></div><div class="analytics-controls" id="analisi-period" aria-label="Periodo"><button type="button" class="btn-option" data-period="28" aria-pressed="false">4 settimane</button><button type="button" class="btn-option" data-period="90" aria-pressed="false">3 mesi</button><button type="button" class="btn-option active" data-period="all" aria-pressed="true">Tutto</button></div><div class="analytics-controls analytics-metrics" id="analisi-metric" aria-label="Indicatore" hidden><button type="button" class="btn-option active" data-metric="intestino" aria-pressed="true">Intestino</button><button type="button" class="btn-option" data-metric="sonno" aria-pressed="false">Sonno</button><button type="button" class="btn-option" data-metric="gym" aria-pressed="false">Palestra</button><button type="button" class="btn-option" data-metric="peso" aria-pressed="false">Peso</button><button type="button" class="btn-option" data-metric="ciclo" aria-pressed="false">Ciclo</button></div><div id="analisi-body" aria-live="polite"></div></div>';
@@ -3157,6 +3261,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if(!currentUser||!supabaseClient||analyticsLoading)return;
         analyticsLoading=true;
         try{
+            await caricaCicloCloud();
             const {data,error}=await supabaseClient.from('diario').select('data,peso,evacuazione,bristol,gonfiore,sonno,allenamento,diario_meta').eq('user_id',currentUser.id).order('data',{ascending:true}).limit(1000);
             if(error)throw error;
             analyticsRows=data||[];analyticsError=false;
@@ -3254,12 +3359,12 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const e=rEvidence(items);
         return '<section class="rel-card"><div class="rel-title"><h3>Come cambia l’orario di evacuazione?</h3><span class="rel-badge '+e.className+'">'+e.label+'</span></div><p class="rel-subtitle">Orario mediano per contesto effettivamente registrato.</p><div class="rel-times">'+items.map(g=>'<div class="rel-time"><span>'+escapeHtml(g.label)+'</span><strong>'+escapeHtml(g.mid===null?'—':aTime(g.mid))+'</strong><small>'+g.n+' orari registrati</small></div>').join('')+'</div><p class="rel-note">'+escapeHtml(e.note)+' La modifica della colazione non è datata nel Diario: senza tale informazione non attribuiamo eventuali variazioni alla nuova routine.</p></section>';
     }
-    function rWeightCard(specs,groups,cycles){
+    function rWeightCard(specs,groups,summary){
         const items=rMeanItems(groups,r=>aNum(r.peso)), e=rEvidence(items);
         const valid=items.filter(x=>x.n>0);
-        const caption='Medie delle misure disponibili, per fase indicativa. '+cycles+' '+(cycles===1?'inizio ciclo rappresentato':'inizi ciclo rappresentati')+'.';
+        const caption='Medie delle misure disponibili, per fase indicativa. '+summary.calendarCycles+' cicli di calendario rappresentati, '+summary.observedCycles+' con inizio registrato.';
         const chart=valid.length?aChart(specs,'Peso nelle fasi del ciclo',caption,valid.map(x=>x.label),[aDataset('Media (kg)',valid.map(x=>x.value),AC.blue,{showLine:false,pointRadius:6})],{type:'line',decimals:2,tooltipValues:valid.map(g=>[aFmt(g.value,2)+' kg · '+g.n+' misure'])},['Fase','Media kg','Misure'],items.map(x=>[x.label,aFmt(x.value,2),x.n])):aEmpty('Peso nelle fasi del ciclo','Nessuna misura associabile a un inizio ciclo registrato nel periodo.');
-        return '<div class="rel-cycle-chart">'+chart+'<div class="rel-times rel-phase-times">'+items.map(x=>'<div class="rel-time"><span>'+escapeHtml(x.label)+'</span><strong>'+escapeHtml(x.value===null?'—':aFmt(x.value,2)+' kg')+'</strong><small>'+x.n+' misure</small></div>').join('')+'</div><p class="rel-note">'+escapeHtml(e.note)+' '+(cycles<2?'Serve osservare altri cicli prima di valutare un andamento ricorrente.':'La media non misura composizione corporea né distingue liquidi, muscolo e grasso.')+'</p></div>';
+        return '<div class="rel-cycle-chart">'+chart+'<div class="rel-times rel-phase-times">'+items.map(x=>'<div class="rel-time"><span>'+escapeHtml(x.label)+'</span><strong>'+escapeHtml(x.value===null?'—':aFmt(x.value,2)+' kg')+'</strong><small>'+x.n+' misure</small></div>').join('')+'</div><p class="rel-note">'+escapeHtml(e.note)+' '+(summary.observedCycles<2?'Serve osservare altri inizi effettivi prima di valutare un andamento ricorrente.':'La media non misura composizione corporea né distingue liquidi, muscolo e grasso.')+'</p></div>';
     }
     function buildRelazioni(rows,specs,confirmedStarts){
         const oldSleep=rGroups(rows,['Scarso','Sufficiente','Buono'],rSleepOld);
@@ -3269,7 +3374,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const phaseLabels=['Mestruale','Follicolare','Ovulazione stimata','Luteale stimata'];
         const phases=rGroups(rows,phaseLabels,r=>phaseForDate(r.data,confirmedStarts));
         const phaseRows=phases.flatMap(g=>g.rows);
-        const represented=new Set(phaseRows.map(r=>confirmedStarts.filter(d=>d<=r.data).at(-1)).filter(Boolean)).size;
+        const cycleSummary=cycleAnalysisSummary(rows,confirmedStarts);
         const oldN=oldSleep.reduce((a,g)=>a+g.rows.length,0), newN=newSleep.reduce((a,g)=>a+g.rows.length,0);
         const ctxN=ctx.reduce((a,g)=>a+g.rows.length,0);
         let html='<div class="rel-intro"><h2>Le nostre domande</h2><p>Confronti tra le abitudini e i sintomi registrati. I campioni piccoli sono segnalati; ogni percentuale usa solo i giorni con entrambe le risposte.</p></div>';
@@ -3287,14 +3392,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         html+=rBars('Intestino e gonfiore','Gonfiore medio 0–10, per presenza o assenza di evacuazione.',rMeanItems(bowels,aBloat),{max:10,unit:'/10',fmt:v=>aFmt(v),foot:'Le fasce del Diario sono rappresentate dal loro punto medio.'});
         if(oldN)html+=rBars('Sonno e allenamento','Giornate con allenamento per qualità del sonno · scala precedente.',rRateItems(oldSleep,rExercise));
         if(newN)html+=rBars('Sonno e allenamento · nuova scala','Giornate con allenamento per punteggio del sonno 1–5.',rRateItems(newSleep,rExercise));
-        html+='<div class="rel-section-heading"><h2>Ciclo e sintomi</h2><p>'+phaseRows.length+' giornate su '+rows.length+' attribuibili a una fase indicativa. Le fasi sono stime di calendario, non conferme di ovulazione.</p></div>';
+        html+='<div class="rel-section-heading"><h2>Ciclo e sintomi</h2><p>'+phaseRows.length+' giornate su '+rows.length+' incluse nei confronti.</p></div>'+cycleAnalysisOptions(cycleSummary);
         if(phaseRows.length){
-            html+=rWeightCard(specs,phases,represented);
+            html+=rWeightCard(specs,phases,cycleSummary);
             html+=rBars('Ciclo e intestino','Giornate senza evacuazione per fase indicativa.',rRateItems(phases,rBowel));
             html+=rBars('Ciclo e gonfiore','Gonfiore medio (0–10) per fase indicativa.',rMeanItems(phases,aBloat),{max:10,unit:'/10',fmt:v=>aFmt(v)});
             html+=rBars('Ciclo e allenamento','Giornate con allenamento per fase indicativa.',rRateItems(phases,rExercise),{foot:'Le fasi possono avere diversa durata: si confrontano le percentuali, non il totale delle sedute.'});
             if(newN)html+=rBars('Ciclo e sonno','Qualità media del sonno per fase · scala da 1 a 5.',rMeanItems(phases,aSleep),{max:5,unit:'/5',fmt:v=>aFmt(v)});
-        }else html+=aEmpty('Ciclo e peso, intestino, gonfiore, allenamento','Non ci sono ancora giornate attribuibili a una fase. Registra le date effettive di inizio ciclo nel Diario, senza stimare quelle mancanti.');
+        }else html+=aEmpty('Ciclo e peso, intestino, gonfiore, allenamento','Non ci sono ancora giornate incluse in questa modalità. Registra almeno un inizio nel Diario o attiva le stime di calendario.');
         html+='<section class="rel-card rel-composition"><div class="rel-title"><h3>La composizione corporea sta cambiando?</h3><span class="rel-badge rel-pending">Non misurabile qui</span></div><p class="rel-subtitle">Il peso da solo non distingue variazioni di liquidi, massa muscolare e massa grassa. Una valutazione professionale comparabile nel tempo è più informativa; il Diario non può dedurla.</p></section>';
         return html;
     }
@@ -3384,7 +3489,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const lookup=r=>phaseForDate(r.data,confirmedStarts);
             const grouped=aGroupedLabels(rows,lookup,phases);
             const nphase=grouped.reduce((n,g)=>n+g.rows.length,0);
-            html+=aStats([[nphase+'/'+count,'Giornate con fase stimata'],[confirmedStarts.length,'Inizi del ciclo registrati']]);
+            const cycleSummary=cycleAnalysisSummary(rows,confirmedStarts);
+            html+=aStats([[nphase+'/'+count,'Giornate incluse'],[cycleSummary.starts,'Inizi del ciclo registrati']])+cycleAnalysisOptions(cycleSummary);
             if(!nphase)html+=aEmpty('Confronto per fase','Nessuna fase attribuibile in questo periodo. Registra le date effettive di inizio ciclo nel Diario.');
             else{
                 html+=bowelCompare('Evacuazione per fase','Soltanto le giornate attribuibili a una fase stimata.',grouped);
@@ -3393,7 +3499,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 const pw=grouped.map(g=>({label:g.label,values:aValid(g.rows.map(r=>aNum(r.peso)))})).filter(g=>g.values.length);
                 html+=aChart(specs,'Peso medio per fase','Solo misure presenti; campioni piccoli possono oscillare molto.',pw.map(g=>g.label),[aDataset('Peso medio (kg)',pw.map(g=>aMean(g.values)),AC.blue,{showLine:false,pointRadius:6})],{type:'line',decimals:2,tooltipValues:pw.map(g=>[aFmt(aMean(g.values),2)+' kg · '+g.values.length+' misure'])},['Fase','Media kg','Misure'],pw.map(g=>[g.label,aFmt(aMean(g.values),2),g.values.length]));
             }
-            html+='<p class="analytics-note">Fasi stimate dai soli inizi effettivamente registrati. Le giornate non attribuibili restano escluse; i confronti descrivono lo storico senza dimostrare un rapporto causa-effetto.</p>';
+            html+='<p class="analytics-note">Calendario teorico: i confronti descrivono lo storico senza dimostrare un rapporto causa-effetto. Per confermare un andamento ricorrente servono più inizi effettivi.</p>';
         }
         return {html,specs};
     }
@@ -3434,6 +3540,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const rows=analyticsRows.filter(r=>r.data>=start&&r.data<=today).sort((a,b)=>a.data.localeCompare(b.data));
         const result=buildAnalisi(rows,analyticsPeriod,analyticsMetric,today,cycleStarts);
         box.innerHTML=result.html;
+        box.querySelectorAll('[data-cycle-analysis-scope]').forEach(b=>b.addEventListener('click',()=>{
+            cycleAnalysisIncludeEstimates=b.dataset.cycleAnalysisScope==='all';
+            renderAnalisi();
+        }));
         requestAnimationFrame(()=>mountAnalyticsCharts(result.specs,revision));
     }
 
@@ -3469,7 +3579,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             formaggio_usato: stato.formaggio_usato,
             aperitivo_tipo: stato.aperitivo_tipo,
             extras_stepper: JSON.stringify(stato.extras_stepper || []),
-            diario_meta: stato.diario_meta
+            diario_meta: Object.fromEntries(Object.entries(stato.diario_meta).filter(([k])=>k!=='ciclo_inizi'))
         };
         if (colonnaValutazione) datiDaSalvare.valutazione = stato.valutazione;
 
@@ -3483,8 +3593,9 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             }
             const m={...cloudMeta};
             for(const [k,v] of Object.entries(stato.diario_meta)) if(!uguale(v,cloudBaseline.diario_meta?.[k]))m[k]=v;
-            // Keep cloud cycle anchors synchronized without retroactive updates.
-            if(cycleDirty)m.ciclo_inizi=[...cycleStarts];
+            // Preserve legacy cycle metadata; actual cycle dates now have their own Cloud archive.
+            if(Array.isArray(cloudMeta.ciclo_inizi))m.ciclo_inizi=cloudMeta.ciclo_inizi;
+            else delete m.ciclo_inizi;
             if(!uguale(m,cloudMeta))patch.diario_meta=m;
             if(!Object.keys(patch).length)return;
         }
@@ -3495,7 +3606,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 ? await supabaseClient.from('diario').update(patch).eq('user_id',currentUser.id).eq('data',stato.data)
                 : await supabaseClient.from('diario').insert(datiDaSalvare);
             error=result.error;
-            if(!error){cycleDirty=false;cloudHadRow=true;cloudBaseline=stato;cloudMeta=patch.diario_meta||(!Object.keys(patch).length?stato.diario_meta:cloudMeta);}
+            if(!error){cloudHadRow=true;cloudBaseline=stato;cloudMeta=patch.diario_meta||(!Object.keys(patch).length?datiDaSalvare.diario_meta:cloudMeta);}
         }catch(e){error=e;}
         finally {savingCloud=false;if(pendingSave){pendingSave=false;setTimeout(()=>salvaNelCloud(true),0);}}
         if (error) {
