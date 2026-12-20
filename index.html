@@ -3469,6 +3469,17 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         html+=trainingProgramsHtml(programs,start,today);
         return html;
     }
+    function trainingByCycle(rows,archive,specs,starts){
+        const entries=trainingMerge(rows,archive);
+        const phases=['Mestruale','Follicolare','Ovulazione stimata','Luteale stimata'];
+        const result=phases.map(label=>({label,...trainingSummary(entries.filter(e=>phaseForDate(e.data,starts)===label))}));
+        if(!result.some(g=>g.pt||g.auto||g.presumed))return '';
+        return aChart(specs,'Ciclo e tipo di allenamento','Sedute per fase indicativa: i PT presumibili sono separati dalle sedute registrate. Le fasi hanno durate diverse: questi sono conteggi, non frequenze o probabilità.',phases,[
+            aDataset('PT registrati',result.map(g=>g.pt),AC.sage,{stack:'phase-training'}),
+            aDataset('PT presumibili',result.map(g=>g.presumed),AC.sand,{stack:'phase-training'}),
+            aDataset('Autonomi registrati',result.map(g=>g.auto),AC.blue,{stack:'phase-training'})
+        ],{stacked:true,min:0,integer:true,tooltipValues:result.map(g=>[g.pt+' PT registrati',g.presumed+' PT presumibili',g.auto+' autonomi registrati'])},['Fase','PT registrati','PT presumibili','Autonomi registrati'],result.map(g=>[g.label,g.pt,g.presumed,g.auto]));
+    }
     function trainingRelationships(rows,archive,programs,error){
         if(error)return aEmpty('Archivio allenamenti non raggiungibile','I confronti con il Diario restano disponibili.');
         if(!archive.length&&!programs.length)return '';
@@ -3480,6 +3491,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const groups=labels.map(label=>({label,rows:paired.filter(e=>key(e)===label).map(e=>e.row)}));
         let html='<div class="rel-section-heading"><h2>Allenamenti e schede</h2><p>Il calendario aggiunge informazioni sulla frequenza, ma non crea rilevazioni fisiologiche. '+summary.presumed+' PT presumibili nel periodo; '+paired.filter(e=>e.presumed).length+' hanno una giornata presente nel Diario.</p></div>';
         html+=rBars('Tipo di allenamento e intestino','Giornate senza evacuazione per tipo di seduta. Il PT presumibile è un gruppo separato.',rRateItems(groups,rBowel),{foot:'Le giornate del calendario senza risposta intestinale non entrano nel confronto. Gli annullamenti non sono interpretati come riposo.'});
+        const oldSleepItems=rRateItems(groups,r=>rSleepOld(r)==='Scarso'?1:rSleepOld(r)?0:null);
+        const newSleepItems=rMeanItems(groups,aSleep);
+        if(oldSleepItems.some(x=>x.n)||newSleepItems.some(x=>x.n)){
+            html+='<details class="analytics-detail"><summary>Sonno per tipo di allenamento</summary>';
+            if(oldSleepItems.some(x=>x.n))html+=rBars('Tipo di seduta e sonno · scala precedente','Percentuale di giornate con sonno Scarso per tipo di seduta.',oldSleepItems,{foot:'Sono incluse solo le giornate con entrambe le informazioni.'});
+            if(newSleepItems.some(x=>x.n))html+=rBars('Tipo di seduta e sonno · nuova scala','Qualità media del sonno da 1 a 5 per tipo di seduta.',newSleepItems,{max:5,unit:'/5',fmt:v=>aFmt(v)});
+            html+='</details>';
+        }
         const list=[...programs].sort((a,b)=>a.start_date.localeCompare(b.start_date));
         const pg=list.map(p=>({label:p.label,rows:rows.filter(r=>trainingProgramForDate(r.data,list)?.start_date===p.start_date)})).filter(g=>g.rows.length);
         if(pg.length){
@@ -3522,6 +3541,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             html+=rBars('Ciclo e intestino','Giornate senza evacuazione per fase indicativa.',rRateItems(phases,rBowel));
             html+=rBars('Ciclo e gonfiore','Gonfiore medio (0–10) per fase indicativa.',rMeanItems(phases,aBloat),{max:10,unit:'/10',fmt:v=>aFmt(v)});
             html+=rBars('Ciclo e allenamento','Giornate con allenamento per fase indicativa.',rRateItems(phases,rExercise),{foot:'Le fasi possono avere diversa durata: si confrontano le percentuali, non il totale delle sedute.'});
+            if(!trainingError&&trainingArchive.length)html+=trainingByCycle(rows,trainingArchive,specs,confirmedStarts);
             if(newN)html+=rBars('Ciclo e sonno','Qualità media del sonno per fase · scala da 1 a 5.',rMeanItems(phases,aSleep),{max:5,unit:'/5',fmt:v=>aFmt(v)});
         }else html+=aEmpty('Ciclo e peso, intestino, gonfiore, allenamento','Non ci sono ancora giornate incluse in questa modalità. Registra almeno un inizio nel Diario o attiva le stime di calendario.');
         html+='<section class="rel-card rel-composition"><div class="rel-title"><h3>La composizione corporea sta cambiando?</h3><span class="rel-badge rel-pending">Non misurabile qui</span></div><p class="rel-subtitle">Il peso da solo non distingue variazioni di liquidi, massa muscolare e massa grassa. Una valutazione professionale comparabile nel tempo è più informativa; il Diario non può dedurla.</p></section>';
