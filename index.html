@@ -808,6 +808,35 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .qta-sel button { min-height: 34px; min-width: 46px; border-radius: 999px; border: 1px solid #353739; background: transparent; color: #C9C7C2; font: 700 .82rem/1 "Inter", sans-serif; cursor: pointer; }
 .qta-sel button.active { background: #351C1B; border-color: #E5483F; color: #E5483F; }
 .qta-g { font-size: .78rem; color: #AAA9A6; margin-left: 2px; }
+
+/* LUUUZ: navigazione, registrazioni e analisi. */
+.ux-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.ux-nav .ux-tab { min-width:0; font-size:.75rem; }
+#today-points-strip { display:none; }
+#ux-oggi .check-item:has(input:checked) { background:#26332f; border-color:#839b8f !important; }
+#ux-oggi .check-item:has(input:checked):after { background:#a6bcb0; border-color:#a6bcb0; color:#151719; }
+#ux-oggi .button-group .btn-option.active { background:#26332f; border-color:#839b8f; color:#b5cabe; box-shadow:none; }
+.meal-card-collapsible.is-complete { border:1px solid #839b8f; }
+.card-toggle .toggle-status { display:block !important; white-space:normal; overflow-wrap:anywhere; }
+.symptom-slider { margin:10px 0 15px; }
+.symptom-slider input[type=range] { width:100%; accent-color:#e5483f; }
+.symptom-slider .range-label { display:flex; justify-content:space-between; color:var(--text-muted); font-size:.72rem; }
+.symptom-slider output { color:#b5cabe; font-weight:700; display:block; margin-top:5px; }
+.new-diary-field { margin:12px 0; }
+.new-diary-field input[type=time] { color:inherit; background:#151719; border:1px solid #45484a; padding:9px; border-radius:8px; }
+.analytics-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:10px 0; }
+.analytics-controls button { min-width:0; padding:9px 5px; }
+.analytics-table { width:100%; border-collapse:collapse; font-size:.78rem; }
+.analytics-table th,.analytics-table td { text-align:left; padding:9px 5px; border-bottom:1px solid #353739; }
+.analytics-table th { color:var(--text-muted); font-weight:500; }
+.analytics-note { font-size:.76rem; color:var(--text-muted); margin:10px 0; line-height:1.55; }
+.analytics-scroll { overflow-x:auto; }
+#ux-analisi .card-title { font-size:1rem; }
+.analisi-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:8px 0; }
+.analisi-stat { border-radius:10px; background:#202325; padding:10px; }
+.analisi-stat strong { display:block; font-size:1.15rem; color:#d5dfd9; }
+.analisi-stat small { color:#aaa9a6; }
+[hidden] { display:none !important; }
 </style>
 </head>
 <body>
@@ -898,18 +927,18 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
 
         <div class="sub-card">
-            <div class="card-heading"><div><span class="overline">Costanza</span><div class="card-title">Giorni in linea di fila</div></div><strong class="accent-num" id="serie-num">0 giorni</strong></div>
+            <div class="card-heading"><div><span class="overline">Costanza</span><div class="card-title">Giorni registrati di fila</div></div><strong class="accent-num" id="serie-num">0 giorni</strong></div>
             <div class="settimana" id="settimana"></div>
             <div id="settimana-det"></div>
-            <div class="sett-legenda">Verde: in linea, +10 · 5 verdi in una settimana: +30 · Rosso: fuori piano · tocca un giorno per vedere il perché o correggerlo</div>
-            <div class="workout-row"><span>Allenamenti <small>· a 4 bonus +25</small></span><div class="pesi" id="allenamenti-ico"></div><strong class="accent-num" id="allenamenti-num">0/4</strong></div>
+            <div class="sett-legenda">Verde: giorno registrato · 5 giorni registrati: bonus · tocca un giorno per i dettagli. I risultati precedenti restano nello storico.</div>
+            <div class="workout-row"><span>Allenamenti registrati</span><div class="pesi" id="allenamenti-ico"></div><strong class="accent-num" id="allenamenti-num">0/4</strong></div>
         </div>
 
         <div class="section-title-row"><span class="card-title">Punti di oggi</span><strong class="accent-num big" id="punti-oggi-tot">+0</strong></div>
         <div class="chips" id="punti-chips"></div>
 
-        <div class="section-subtitle">Traguardo</div>
-        <div class="riga-box" style="display:block; margin-top:0;">
+        <div class="section-subtitle" hidden>Traguardo</div>
+        <div class="riga-box" hidden style="margin-top:0;">
             <div style="display:flex; justify-content:space-between;"><span>🏁 54 kg · media 7 giorni</span><strong id="traguardo-val">–</strong></div>
             <div class="barra" style="margin-top:8px;"><div id="traguardo-bar" style="width:0%"></div></div>
             <div id="traguardo-nota" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;"></div>
@@ -929,7 +958,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <summary>Sorprese vinte</summary>
             <ul id="estrazioni-lista"></ul>
         </details>
-        <div class="cycle-note">La giornata si salva da sola nel Cloud mentre la compili. La serie conta i giorni verdi di fila: l'app propone il colore, tu puoi correggerlo.</div>
+        <div class="cycle-note">I punti premiano le registrazioni, non il peso, il cibo o la quantità di allenamenti. I premi già ottenuti restano.</div>
     </div>
 
     <div class="card">
@@ -1062,7 +1091,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             </div>
 </div>
 <div class="modo-sez" data-modo="fuori">
-            <div class="section-subtitle">Fuori (sostituisce il pasto · niente punti) — alcol e dolci si segnano a parte</div>
+            <div class="section-subtitle">Fuori — alcol e dolci si segnano a parte</div>
             <div class="checkbox-group">
                 <label class="check-item"><input type="checkbox" data-kcal="450" data-prot="25" data-carb="45" data-fatg="18" name="pranzo-fuori" class="meal-replace-checkbox" data-target-card="sec-pranzo" data-fuori="S"><span>Pranzo fuori · S <span class="badge-max">(un piatto smezzato o un piatto leggero · ~450 kcal)</span></span></label>
                 <label class="check-item"><input type="checkbox" data-kcal="700" data-prot="35" data-carb="70" data-fatg="30" name="pranzo-fuori" class="meal-replace-checkbox" data-target-card="sec-pranzo" data-fuori="M"><span>Pranzo fuori · M <span class="badge-max">(due piatti smezzati o un piatto + pane/contorno · ~700 kcal)</span></span></label>
@@ -1122,7 +1151,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
 </div>
 <div class="modo-sez" data-modo="fuori">
-        <div class="section-subtitle">Fuori (sostituisce il pasto · niente punti) — alcol e dolci si segnano a parte</div>
+        <div class="section-subtitle">Fuori — alcol e dolci si segnano a parte</div>
         <div class="checkbox-group">
             <label class="check-item"><input type="checkbox" data-kcal="450" data-prot="25" data-carb="45" data-fatg="18" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-fuori="S"><span>Cena fuori · S <span class="badge-max">(un piatto smezzato o un piatto leggero · ~450 kcal)</span></span></label>
             <label class="check-item"><input type="checkbox" data-kcal="700" data-prot="35" data-carb="70" data-fatg="30" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-fuori="M"><span>Cena fuori · M <span class="badge-max">(due piatti smezzati o un piatto + pane/contorno · ~700 kcal)</span></span></label>
@@ -1299,6 +1328,12 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <span class="card-title">Diario sintomi</span>
         </div>
 
+        <div class="section-subtitle">Contesto della giornata</div>
+        <div class="button-group" data-group="contesto">
+            <button type="button" class="btn-option" onclick="selectOption(this)">Ufficio</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">Smart</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">Libero</button>
+        </div>
         <div class="section-subtitle">Evacuazione</div>
         <div class="button-group" data-group="evacuazione">
             <button type="button" class="btn-option" onclick="selectEvacuazione('Sì', this)">Sì</button>
@@ -1306,6 +1341,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
 
         <div id="bristol-section">
+            <div class="new-diary-field"><label for="evac-time">Ora di evacuazione (facoltativa)</label><br><input type="time" id="evac-time"></div>
             <div class="section-subtitle">Scala Bristol (Tipo 1-7)</div>
             <div class="button-group" data-group="bristol">
                 <button type="button" class="btn-option" onclick="selectBristol('T1', 'Palline dure e separate, difficili da evacuare.', this)">T1</button>
@@ -1345,9 +1381,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         <div class="section-subtitle">Qualità del Sonno</div>
         <div class="button-group" data-group="sonno">
-            <button type="button" class="btn-option" onclick="selectOption(this)">Scarso</button>
-            <button type="button" class="btn-option" onclick="selectOption(this)">Sufficiente</button>
-            <button type="button" class="btn-option" onclick="selectOption(this)">Buono</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">1</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">2</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">3</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">4</button>
+            <button type="button" class="btn-option" onclick="selectOption(this)">5</button>
         </div>
 
         <div class="section-subtitle">Acqua Bevuta</div>
@@ -1394,6 +1432,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     let weightChartInstance = null;
     const CYCLE_LENGTH_DEFAULT = 29;
     const STORAGE_KEY = 'last-period-start-date';
+    let cycleStarts=[],cycleDirty=false;
+    let aggiornaCicloUI=()=>{};
 
     // ==========================================
     // UTILITY GENERICHE
@@ -1568,6 +1608,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             sun: s('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
             book: s('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
             chart: s('<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>'),
+            plate: s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>'),
             drop: s('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
             sparkles: s('<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4M19 17v4M3 5h4M17 19h4"/>'),
             gift: s('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'),
@@ -1715,6 +1756,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             };
             content.addEventListener('change', e => {
                 if (!e.target.matches('input[type="checkbox"]')) return;
+                if(cfg.id==='sec-pranzo'&&!window._ripristinoInCorso) pranzoManuale=true;
                 card.dataset.mealConfirmed='0';
                 refresh();
                 if (window.updateTotalsAndRules) window.updateTotalsAndRules();
@@ -1738,9 +1780,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         nav.className = 'ux-nav';
         nav.setAttribute('aria-label','Sezioni del diario');
         nav.innerHTML = `
-            <button type="button" class="ux-tab active" data-view="oggi">${ICO.sun}<span>Oggi</span></button>
+            <button type="button" class="ux-tab active" data-view="oggi">${ICO.plate}<span>Piano</span></button>
             <button type="button" class="ux-tab" data-view="diario">${ICO.book}<span>Diario</span></button>
-            <button type="button" class="ux-tab" data-view="progressi">${ICO.chart}<span>Progressi</span><span class="ux-tab-badge" id="progressi-badge" aria-label="Sorpresa pronta"></span></button>`;
+            <button type="button" class="ux-tab" data-view="progressi">${ICO.gift}<span>Progressi</span><span class="ux-tab-badge" id="progressi-badge" aria-label="Sorpresa pronta"></span></button>
+            <button type="button" class="ux-tab" data-view="analisi">${ICO.chart}<span>Analisi</span></button>`;
 
         const anchor = document.querySelector('.summary-sticky');
         anchor.insertAdjacentElement('afterend', nav);
@@ -1748,6 +1791,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const oggi = document.createElement('section'); oggi.className='ux-view active'; oggi.id='ux-oggi';
         const diario = document.createElement('section'); diario.className='ux-view'; diario.id='ux-diario';
         const progressi = document.createElement('section'); progressi.className='ux-view'; progressi.id='ux-progressi';
+        const analisi = document.createElement('section'); analisi.className='ux-view'; analisi.id='ux-analisi';
 
         const pointsStrip = document.createElement('div');
         pointsStrip.className = 'today-points-strip';
@@ -1777,6 +1821,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         oggi.appendChild(limiti);
         oggi.insertAdjacentElement('afterend', diario);
         diario.insertAdjacentElement('afterend', progressi);
+        progressi.insertAdjacentElement('afterend', analisi);
+        setupAnalytics(analisi);
 
         const move = (id, target) => { const el=document.getElementById(id); if(el) target.appendChild(el); };
         move('sec-colazione', oggi);
@@ -1812,7 +1858,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             n += document.querySelectorAll('#sec-budget input[type="checkbox"]:checked').length;
             return n ? `${n} extra` : 'Nessuno oggi';
         }, ICO.sparkles);
-        rendiRichiudibile('riepilogo-giornata', null, ICO.list);
+        rendiRichiudibile('riepilogo-giornata', () => pastiAccordion.filter(p => p.card.dataset.mealConfirmed === '1').length + '/4 pasti confermati', ICO.list);
         aggiornaHomeOggi();
         move('sec-diario', diario);
         move('sec-peso', diario);
@@ -1838,12 +1884,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             }
             quick.appendChild(wrap);
         };
+        moveGroup('contesto','Contesto della giornata');
         moveGroup('gonfiore','Gonfiore');
         moveGroup('evacuazione','Evacuazione');
         moveGroup('allenamento','Movimento');
         moveGroup('pianoforte','Pianoforte');
         moveGroup('sonno','Sonno');
         diario.insertBefore(quick, symptomCard);
+        initSymptomSliders();
 
         const cards = Array.from(app.children);
         cards.forEach(el => {
@@ -1852,7 +1900,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         // Tutto ciò che rimane fuori dalle tre viste viene assegnato alla sezione Progressi
         ['Andamento Peso','Ultimi 7 giorni'].forEach(title => {
             const el = Array.from(app.querySelectorAll('.card')).find(c => c.querySelector('.card-title')?.textContent.trim()===title);
-            if(el) progressi.appendChild(el);
+            if(el) analisi.appendChild(el);
         });
         const cycle = Array.from(app.querySelectorAll('.card.cycle-card'))[0];
         if(cycle) {
@@ -1886,6 +1934,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             btn.classList.add('active');
             const view=document.getElementById('ux-'+btn.dataset.view);
             if(view) view.classList.add('active');
+            if(btn.dataset.view==='analisi') caricaAnalisi();
             window.scrollTo({top:0, behavior:'smooth'});
         }));
     }
@@ -2035,8 +2084,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
     const DESCR_FASI = {
         'phase-m': "<b>Fase Mestruale</b> (G1-5): possibile calo di energia. Privilegiare cibi caldi, digeribili e ricchi di ferro.",
-        'phase-f': "<b>Fase Follicolare</b> (G6-13): energia in aumento e metabolismo efficiente. Ottimo momento per l'allenamento.",
-        'phase-o': "<b>Fase Ovulatoria</b> (G14-16): picco energetico e vitalità al massimo.",
+        'phase-f': "<b>Fase Follicolare</b> (G6-13): in alcune persone l’energia può aumentare. Adatta l’allenamento a come ti senti.",
+        'phase-o': "<b>Fase Ovulatoria</b> (G14-16): l’energia può variare; l’ovulazione è solo stimata.",
         'phase-l': "<b>Fase Luteale</b> (G17-29): possibile ritenzione o voglia di carboidrati. Gestire bene i minerali e l'idratazione."
     };
     let testoFaseCorrente = null;
@@ -2075,26 +2124,23 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                     advice.innerHTML = "<b>Fase Mestruale</b>: possibile calo di energia. Privilegiare cibi caldi, digeribili e ricchi di ferro.";
                 } else if (cycleDay >= 6 && cycleDay <= 13) {
                     document.getElementById('phase-f').classList.add('active');
-                    advice.innerHTML = "<b>Fase Follicolare</b>: energia in aumento e metabolismo efficiente. Ottimo momento per l'allenamento.";
+                    advice.innerHTML = "<b>Fase Follicolare</b>: in alcune persone l’energia può aumentare. Adatta l’allenamento a come ti senti.";
                 } else if (cycleDay >= 14 && cycleDay <= 16) {
                     document.getElementById('phase-o').classList.add('active');
-                    advice.innerHTML = "<b>Fase Ovulatoria</b>: picco energetico e vitalità al massimo.";
+                    advice.innerHTML = "<b>Fase Ovulatoria</b>: l’energia può variare; l’ovulazione è solo stimata.";
                 } else {
                     document.getElementById('phase-l').classList.add('active');
                     advice.innerHTML = "<b>Fase Luteale</b>: possibile ritenzione o voglia di carboidrati. Gestire bene i minerali e l'idratazione.";
                 }
-            } else if (daysSinceStart >= cycleLength && daysSinceStart <= cycleLength + GRACE_PERIOD_DAYS) {
-                const ritardo = daysSinceStart - cycleLength + 1;
-                document.getElementById('phase-l').classList.add('active');
-                badge.textContent = `+${ritardo} gg di ritardo`;
-                advice.innerHTML = "<b>Fase premestruale prolungata</b>: possibile tensione al seno, irritabilità, gonfiore addominale accentuato e stanchezza.";
             } else {
                 badge.textContent = 'Ciclo da aggiornare';
-                advice.textContent = "Sono passati più di " + (cycleLength + GRACE_PERIOD_DAYS) + " giorni dall'ultimo ciclo registrato. Se nel frattempo è arrivato, aggiorna la data di inizio qui sopra.";
+                advice.textContent = "La fase non è attribuibile con la data disponibile. Se è iniziato un nuovo ciclo, registra la data effettiva.";
             }
         }
 
         const savedDateStr = localStorage.getItem(STORAGE_KEY);
+        if(savedDateStr && /^\d{4}-\d{2}-\d{2}$/.test(savedDateStr)) cycleStarts=[savedDateStr];
+        aggiornaCicloUI=()=>{const last=cycleStarts.at(-1); if(last){dateInput.value=last;lastPeriodStart=parseDateInput(last);}calculateCycle();};
         if (savedDateStr) {
             dateInput.value = savedDateStr;
             lastPeriodStart = parseDateInput(savedDateStr);
@@ -2103,10 +2149,12 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         saveBtn.addEventListener('click', () => {
             const val = dateInput.value;
-            if (!val) { saveMsg.textContent = "Seleziona una data valida."; return; }
-            localStorage.setItem(STORAGE_KEY, val);
-            lastPeriodStart = parseDateInput(val);
-            calculateCycle();
+            if (!val || val>getDataOggi()) { saveMsg.textContent='Seleziona una data valida, non futura.'; return; }
+            if(cycleStarts.length&&val<cycleStarts.at(-1)&&!confirm('Aggiungere questa data precedente allo storico del ciclo?'))return;
+            mergeCycleStarts([val]);
+            aggiornaCicloUI();cycleDirty=true;
+            salvaBozza();
+            renderAnalisi();
             saveMsg.textContent = "Data salvata con successo!";
             setTimeout(() => { saveMsg.textContent = ""; }, 3000);
         });
@@ -2166,6 +2214,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         caricaStoricoSettimana();
         caricaPunti();
         caricaSorprese();
+        caricaAnalisi();
     }
 
     // ---- TOGGLE PRANZO ----
@@ -2259,11 +2308,6 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (item.closest('#sec-alcol') && qty > 0) {
             document.querySelectorAll('[data-group="alcol"] .btn-option').forEach(b => b.classList.remove('active'));
         }
-        if (delta > 0) {
-            const label = item.querySelector('.stepper-label').textContent.trim();
-            const pen = PENALITA_EXTRA[label];
-            if (pen) mostraAvviso(`${pen} punti · ${label.split(' (')[0]}`);
-        }
         if (window.updateTotalsAndRules) window.updateTotalsAndRules();
         salvaBozza();
     }
@@ -2338,6 +2382,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
     // ---- SELETTORE UFFICIO / CASA / FUORI (pranzo) e CASA / FUORI (cena) ----
     const BODY_MODO = { pranzo: 'pranzo-body', cena: 'cena-body' };
+    let pranzoManuale = false;
+    const bozzeModo = {pranzo:{}, cena:{}};
     function modoPredefinito(pasto) {
         const g = new Date().getDay();   // 0 domenica, 6 sabato
         return pasto === 'pranzo' && g >= 1 && g <= 5 ? 'ufficio' : 'casa';
@@ -2353,27 +2399,29 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     function setModo(pasto, modo, pulisci) {
         const body = document.getElementById(BODY_MODO[pasto]);
         if (!body) return;
+        const prima=body.dataset.modo;
+        if (pulisci && prima===modo) {salvaBozza();return;}
+        if (pulisci && prima) {
+            bozzeModo[pasto][prima]=[...body.querySelectorAll('input:checked')].map(cb=>({cb,q:cb.dataset.qta||'1'}));
+            body.querySelectorAll('input:checked').forEach(cb=>cb.checked=false);
+            body.querySelectorAll('input').forEach(cb=>{cb.disabled=false;cb.closest('label')?.classList.remove('disabled')});
+        }
         body.dataset.modo = modo;
-        body.querySelectorAll('.modo-switch button').forEach(b => b.classList.toggle('active', b.dataset.modo === modo));
+        body.querySelectorAll('.modo-switch button').forEach(b => {b.classList.toggle('active', b.dataset.modo === modo);b.setAttribute('aria-pressed',String(b.dataset.modo===modo))});
         body.querySelectorAll('.modo-sez').forEach(sez => {
             const vis = sez.dataset.modo.split(' ').includes(modo);
             sez.hidden = !vis;
-            if (!vis && pulisci) sez.querySelectorAll('input:checked').forEach(cb => { cb.checked = false; });
+            if (!vis) sez.querySelectorAll('input:checked').forEach(cb=>cb.checked=false);
         });
-        if (pulisci) {
-            const card = body.closest('.card');
-            if (!body.querySelector('.meal-replace-checkbox:checked')) {
-                const una = body.querySelector('.meal-replace-checkbox');
-                if (una) applicaSostitutivo(una);
-            }
-            if (card) card.dataset.mealConfirmed = '0';
-            if (window.updateTotalsAndRules) window.updateTotalsAndRules();
-            if (typeof pastiAccordion !== 'undefined') pastiAccordion.forEach(p => p.refresh());
-            salvaBozza();
+        if(pulisci) {
+            (bozzeModo[pasto][modo]||[]).forEach(({cb,q})=>{if(!cb.closest('.modo-sez')?.hidden){cb.checked=true;cb.dataset.qta=q;aggiornaSelettoreQta(cb)}});
+            const sost=body.querySelector('.meal-replace-checkbox:checked'); if(sost)applicaSostitutivo(sost);
+            body.closest('.card').dataset.mealConfirmed='0';
+            window.updateTotalsAndRules?.();pastiAccordion.forEach(p=>p.refresh());salvaBozza();
         }
     }
     function allineaModi() {
-        ['pranzo', 'cena'].forEach(p => setModo(p, modoDaSelezioni(p) || modoPredefinito(p), false));
+        ['pranzo','cena'].forEach(p=>{const b=document.getElementById(BODY_MODO[p]);setModo(p,modoDaSelezioni(p)||b?.dataset.modo||modoPredefinito(p),false)});
     }
     function inizializzaModi() {
         document.querySelectorAll('.modo-switch').forEach(sw => {
@@ -2381,6 +2429,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 const b = e.target.closest('button[data-modo]');
                 if (!b) return;
                 e.stopPropagation();
+                if(sw.dataset.pasto==='pranzo') pranzoManuale=true;
                 setModo(sw.dataset.pasto, b.dataset.modo, true);
             });
         });
@@ -2400,32 +2449,15 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (niente) { niente.checked = false; applicaSostitutivo(niente); }
         cb.checked = !cb.checked;
         cb.dispatchEvent(new Event('change', { bubbles: true }));
-        if (cb.checked) mostraAvviso('Volchem segnata nello spuntino: a pranzo restano solo le opzioni senza carboidrati');
+        if (cb.checked) mostraAvviso('Volchem registrata nello spuntino.');
     });
     function aggiornaNoteBarretta() {
-        const barretta = document.getElementById('check-barretta')?.checked;
-        document.getElementById('barretta-toggle')?.classList.toggle('active', !!barretta);
-        // Se il pranzo è già confermato non lo tocco: Volchem segnata nel pomeriggio non cancella il pranzo fatto
-        const pranzoFatto = document.getElementById('sec-pranzo')?.dataset.mealConfirmed === '1';
-        document.querySelectorAll('#pranzo-body .con-carbo').forEach(g => {
-            g.hidden = !!barretta && !pranzoFatto;
-            if (barretta && !pranzoFatto) g.querySelectorAll('input:checked').forEach(cb => {
-                cb.checked = false;
-                cb.dispatchEvent(new Event('change', { bubbles: true }));
-            });
-        });
-        const carbo = pranzoConCarbo();
-        const nP = document.getElementById('nota-barretta-pranzo');
-        const nS = document.getElementById('nota-barretta-spuntino');
-        if (nP) {
-            nP.textContent = !barretta ? '' : carbo
-                ? '⚠️ Giorno Volchem: a pranzo hai preso i carboidrati'
-                : 'Giorno Volchem: a pranzo solo opzioni senza carboidrati';
-            nP.classList.toggle('val-red', !!(barretta && carbo));
-        }
-        if (nS) {
-            nS.textContent = barretta && carbo ? '⚠️ Oggi a pranzo hai già preso i carboidrati' : '';
-        }
+        const barretta=document.getElementById('check-barretta')?.checked;
+        document.getElementById('barretta-toggle')?.classList.toggle('active',!!barretta);
+        document.querySelectorAll('#pranzo-body .con-carbo').forEach(g=>g.hidden=false);
+        const nP=document.getElementById('nota-barretta-pranzo'), nS=document.getElementById('nota-barretta-spuntino');
+        if(nP)nP.textContent=barretta?'Volchem registrata nello spuntino.':'';
+        if(nS)nS.textContent='';
     }
 
     // ==========================================
@@ -2525,6 +2557,15 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             aperitivo_tipo: aperitivoTipo,
             extras_stepper: extrasStepper,
             pasti_confermati: pastiConfermati,
+            diario_meta: {
+                contesto: document.querySelector('[data-group="contesto"] .active')?.textContent.trim() || null,
+                ora_evacuazione: evac?.textContent.trim()==='Sì' ? document.getElementById('evac-time')?.value||null : null,
+                ciclo_inizi: [...cycleStarts],
+                pranzo_modo: document.getElementById('pranzo-body')?.dataset.modo||null,
+                cena_modo: document.getElementById('cena-body')?.dataset.modo||null,
+                pranzo_manuale: pranzoManuale,
+                pasti_confermati: pastiConfermati
+            },
             valutazione: (() => { const v = leggiValutazioni()[getDataOggi()]; return v && v !== 'auto' ? v : null; })()
         };
     }
@@ -2541,6 +2582,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     }
     const DATA_SESSIONE = getDataOggi();
     let statoInizialeCaricato = false;
+    let cloudHadRow=false, cloudBaseline=null, cloudMeta={}, savingCloud=false, pendingSave=false;
     const autoSalvaCloud = debounce(() => salvaNelCloud(true), 3000);
     // Se il giorno cambia con l'app aperta, riparto da una giornata pulita
     document.addEventListener('visibilitychange', () => {
@@ -2580,7 +2622,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const group = document.querySelector(`[data-group="${groupName}"]`);
         if (!group) return;
         const btn = Array.from(group.querySelectorAll('.btn-option')).find(b => b.textContent.trim() === String(valore).trim());
-        if (btn) btn.click();
+        if (btn) {btn.click(); syncSymptomSlider(groupName,btn);}
     }
 
     // Ripristino di un peso già salvato: vale come registrato
@@ -2649,6 +2691,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             });
         }
 
+        const meta = stato.diario_meta || {};
+        for(const p of ['pranzo','cena']) {
+            const modo=meta[p+'_modo']||modoDaSelezioni(p)||modoPredefinito(p);
+            setModo(p, ['casa','ufficio','fuori'].includes(modo)?modo:modoPredefinito(p),false);
+        }
+        pranzoManuale=!!meta.pranzo_manuale||!!document.querySelector('#pranzo-body input:checked');
+        window._confermatiRipristino=Array.isArray(meta.pasti_confermati)?meta.pasti_confermati:window._confermatiRipristino;
+        if(Array.isArray(meta.ciclo_inizi)) mergeCycleStarts(meta.ciclo_inizi);
         // 3) Pasto sostitutivo: ri-applica il blocco delle altre opzioni (solo per quello selezionato)
         document.querySelectorAll('.meal-replace-checkbox').forEach(cb => {
             if (cb.checked) applicaSostitutivo(cb);
@@ -2667,7 +2717,9 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         setTimeout(() => clickMatchingButton('bristol', stato.bristol), 0);
         clickMatchingButton('gonfiore', stato.gonfiore);
         clickMatchingButton('allenamento', stato.allenamento);
-        clickMatchingButton('sonno', stato.sonno);
+        clickMatchingButton('sonno', ({Scarso:'2',Sufficiente:'3',Buono:'4'})[stato.sonno]||stato.sonno);
+        clickMatchingButton('contesto',meta.contesto);
+        document.getElementById('evac-time').value=meta.ora_evacuazione||'';
         clickMatchingButton('pianoforte', stato.pianoforte);
         clickMatchingButton('acqua', stato.acqua);
 
@@ -2680,7 +2732,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         setTimeout(() => {
             window._ripristinoInCorso = false;
             if (window.aggiornaStatoPasti) window.aggiornaStatoPasti();
-            salvaBozza();
+            // Nessun autosalvataggio durante il ripristino.
         }, 600);
     }
 
@@ -2690,22 +2742,32 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const { data, error } = await supabaseClient
                 .from('diario').select('*').eq('data', dataOggi).eq('user_id', currentUser.id)
                 .order('id', { ascending: false }).limit(1);
-            if (error) { console.error('Errore lettura dati odierni dal cloud:', error); return null; }
+            if (error) throw error;
             return (data && data.length) ? data[0] : null;
-        } catch (e) { console.error('Errore lettura dati odierni dal cloud:', e); return null; }
+        } catch (e) { console.error('Errore lettura dati odierni dal cloud:', e); throw e; }
     }
 
     async function caricaStatoIniziale() {
-        const dataOggi = getDataOggi();
-        const fine = () => setTimeout(() => { statoInizialeCaricato = true; }, 700);
-        const bozzaLocale = localStorage.getItem('bozza-' + dataOggi);
-        if (bozzaLocale) {
-            try { applicaStato(JSON.parse(bozzaLocale)); mostraAvviso('Bozza di oggi ripristinata.'); fine(); return; }
-            catch (e) { console.error('Bozza locale corrotta, provo dal cloud:', e); window._ripristinoInCorso = false; }
-        }
-        const datiCloud = await caricaDatiOggiDalCloud(dataOggi);
-        if (datiCloud) { applicaStato(datiCloud); mostraAvviso('Dati di oggi già salvati nel Cloud: ripristinati.'); }
-        fine();
+        const dataOggi=getDataOggi(), app=document.getElementById('main-app');
+        app.inert=true;window._ripristinoInCorso=true;
+        const bozzaLocale=localStorage.getItem('bozza-'+dataOggi);
+        try {
+            const datiCloud=await caricaDatiOggiDalCloud(dataOggi);
+            if(datiCloud) {
+                cloudHadRow=true;cloudMeta=datiCloud.diario_meta||{};
+                if(bozzaLocale&&!localStorage.getItem('bozza-pre-aggiornamento-'+dataOggi)) localStorage.setItem('bozza-pre-aggiornamento-'+dataOggi,bozzaLocale);
+                applicaStato(datiCloud);
+                mostraAvviso('Dati di oggi ripristinati dal Cloud.');
+            } else if(bozzaLocale) applicaStato(JSON.parse(bozzaLocale));
+            else window._ripristinoInCorso=false;
+            await new Promise(resolve=>setTimeout(resolve,750));
+            cloudBaseline=raccogliStatoCorrente();
+            statoInizialeCaricato=true;
+        } catch(e) {
+            window._ripristinoInCorso=false;
+            mostraAvviso('Lettura Cloud non riuscita: ricarica prima di modificare i dati.',10000);
+            return;
+        } finally {app.inert=!statoInizialeCaricato;}
     }
 
     // ==========================================
@@ -2932,6 +2994,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             bristolSec.style.display = 'none';
             document.querySelectorAll('[data-group="bristol"] .btn-option').forEach(b => b.classList.remove('active'));
             document.getElementById('bristol-desc').style.display = 'none';
+            document.getElementById('evac-time').value='';
+            const out=document.querySelector('[data-slider-for=bristol] output');if(out)out.textContent='Non registrato';
         }
         salvaBozza();
     }
@@ -2943,6 +3007,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const descEl = document.getElementById('bristol-desc');
         descEl.textContent = val + ': ' + desc;
         descEl.style.display = 'block';
+        syncSymptomSlider('bristol',btn);
         salvaBozza();
     }
 
@@ -2953,6 +3018,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const descEl = document.getElementById('gonfiore-desc');
         descEl.textContent = 'Gonfiore ' + val + ': ' + desc;
         descEl.style.display = 'block';
+        syncSymptomSlider('gonfiore',btn);
         salvaBozza();
     }
 
@@ -2960,16 +3026,113 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const group = btn.parentElement;
         group.querySelectorAll('.btn-option').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        syncSymptomSlider(group.dataset.group,btn);
+        if(group.dataset.group==='contesto'&&!window._ripristinoInCorso&&!pranzoManuale&&!document.querySelector('#pranzo-body input:checked')&&document.getElementById('sec-pranzo').dataset.mealConfirmed!=='1') setModo('pranzo',btn.textContent.trim()==='Ufficio'?'ufficio':'casa',true);
         if (window.updateTotalsAndRules) window.updateTotalsAndRules();
         salvaBozza();
+    }
+
+    const sleepDescriptions=['Difficoltà ad addormentarsi o sonno molto frammentato','Risvegli frequenti, poco riposante','Sonno discreto, con almeno un risveglio','Sonno quasi continuo e abbastanza riposante','Sonno continuo e riposante'];
+    function initSymptomSliders(){
+        for(const [name,labels] of [['bristol',['T1','T2','T3','T4','T5','T6','T7']],['gonfiore',['0–1','2–3','4–5','6–7','8–10']],['sonno',['1','2','3','4','5']]]){
+            const group=document.querySelector('[data-group="'+name+'"]');if(!group)continue;
+            const btns=[...group.querySelectorAll('button')];group.hidden=true;
+            const wrap=document.createElement('div');wrap.className='symptom-slider';wrap.dataset.sliderFor=name;
+            const input=document.createElement('input');input.type='range';input.min=1;input.max=labels.length;input.step=1;input.value=Math.ceil(labels.length/2);input.setAttribute('aria-label',name==='sonno'?'Qualità del sonno':name==='bristol'?'Scala Bristol':'Gonfiore');
+            const ends=document.createElement('div');ends.className='range-label';ends.textContent='';for(const val of [labels[0],labels.at(-1)]){const span=document.createElement('span');span.textContent=val;ends.append(span);}
+            const out=document.createElement('output');out.textContent='Non registrato';
+            wrap.append(input,ends,out);
+            const choose=()=>btns[Number(input.value)-1]?.click();
+            input.addEventListener('input',choose);input.addEventListener('change',choose);
+            // A tap on an unchanged, unregistered midpoint still records the selection.
+            input.addEventListener('click',()=>{if(!group.querySelector('.active'))choose();});
+            group.after(wrap);
+        }
+    }
+    function syncSymptomSlider(name,btn){
+        const wrap=document.querySelector('[data-slider-for="'+name+'"]');if(!wrap||!btn)return;
+        const i=[...btn.parentElement.querySelectorAll('button')].indexOf(btn);if(i<0)return;
+        wrap.querySelector('input').value=i+1;
+        wrap.querySelector('output').textContent=name==='sonno'? (i+1)+' · '+sleepDescriptions[i] : btn.textContent.trim();
+    }
+    function mergeCycleStarts(dates){
+        const before=cycleStarts.join(',');
+        cycleStarts=[...new Set([...cycleStarts,...dates.filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=getDataOggi())])].sort();
+        if(cycleStarts.length&&cycleStarts.join(',')!==before){localStorage.setItem(STORAGE_KEY,cycleStarts.at(-1));aggiornaCicloUI();}
+    }
+    function phaseForDate(date,starts=cycleStarts){
+        const start=starts.filter(d=>d<=date).at(-1);if(!start)return 'Non attribuibile';
+        const n=Math.round((parseISODate(date)-parseISODate(start))/86400000)+1;
+        return n<1||n>29?'Non attribuibile':n<=5?'Mestruale':n<=13?'Follicolare':n<=16?'Ovulazione stimata':'Luteale stimata';
+    }
+    let analyticsRows=null, analyticsError=false, analyticsPeriod='28', analyticsMetric='intestino', analyticsLoading=false;
+    function setupAnalytics(section){
+        section.innerHTML='<div class="card"><div class="card-header"><span class="card-title">Analisi del diario</span></div><div class="analytics-controls" id="analisi-period"><button class="btn-option active" data-period="28">4 settimane</button><button class="btn-option" data-period="90">3 mesi</button><button class="btn-option" data-period="all">Tutto</button></div><div class="analytics-controls" id="analisi-metric"><button class="btn-option active" data-metric="intestino">Intestino</button><button class="btn-option" data-metric="sonno">Sonno</button><button class="btn-option" data-metric="gym">Palestra</button><button class="btn-option" data-metric="peso">Peso</button><button class="btn-option" data-metric="ciclo">Ciclo</button></div><div id="analisi-body" aria-live="polite"></div></div>';
+        section.querySelectorAll('[data-period],[data-metric]').forEach(b=>b.addEventListener('click',()=>{
+            b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+            if(b.dataset.period)analyticsPeriod=b.dataset.period;else analyticsMetric=b.dataset.metric;renderAnalisi();
+        }));
+    }
+    async function caricaAnalisi(){
+        if(!currentUser||!supabaseClient||analyticsLoading)return;
+        analyticsLoading=true;
+        try{
+            const {data,error}=await supabaseClient.from('diario').select('data,peso,evacuazione,bristol,gonfiore,sonno,allenamento,diario_meta').eq('user_id',currentUser.id).order('data',{ascending:true}).limit(1000);
+            if(error)throw error;
+            analyticsRows=data||[];analyticsError=false;
+            mergeCycleStarts(analyticsRows.flatMap(r=>Array.isArray(r.diario_meta?.ciclo_inizi)?r.diario_meta.ciclo_inizi:[]));
+        }catch(e){analyticsError=true;console.error('Analisi non disponibile',e);}
+        finally{analyticsLoading=false;renderAnalisi();}
+    }
+    const aNum=v=>v==null||v===''?null:Number(v);
+    const average=values=>{const n=values.filter(v=>v!==null&&Number.isFinite(v));return n.length?(n.reduce((a,b)=>a+b,0)/n.length).toLocaleString('it-IT',{maximumFractionDigits:1})+' (n='+n.length+')':'—';};
+    function renderAnalisi(){
+        const box=document.getElementById('analisi-body');if(!box)return;
+        if(analyticsError){box.textContent='Impossibile leggere lo storico. Riprova aprendo Analisi.';return;}
+        if(!analyticsRows){box.textContent='Caricamento dello storico…';return;}
+        const today=getDataOggi(),start=analyticsPeriod==='all'?'0000-00-00':formatLocalISO(addDays(parseISODate(today),1-Number(analyticsPeriod)));
+        const rows=analyticsRows.filter(r=>r.data>=start&&r.data<=today);
+        const context=r=>r.diario_meta?.contesto||'Non registrato';
+        const sleep=r=>/^[1-5]$/.test(String(r.sonno))?Number(r.sonno):null;
+        const bloat=r=>{let m=String(r.gonfiore||'').match(/^(\d+)\s*[-–]\s*(\d+)$/);return m?(Number(m[1])+Number(m[2]))/2:null};
+        const bowel=rr=>{const n=rr.filter(r=>['Sì','No'].includes(r.evacuazione));return n.length?n.filter(r=>r.evacuazione==='Sì').length+'/'+n.length:'—';};
+        const train=rr=>{const n=rr.filter(r=>!!r.allenamento);return n.length?n.filter(r=>/^Sì/.test(r.allenamento)).length+'/'+n.length:'—';};
+        const group=(key)=>Object.entries(rows.reduce((acc,r)=>{const k=key(r);(acc[k]??=[]).push(r);return acc},Object.create(null)));
+        const esc=escapeHtml;
+        const table=(heads,items)=>'<div class="analytics-scroll"><table class="analytics-table"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+        let html='<div class="analisi-summary"><div class="analisi-stat"><strong>'+rows.length+'</strong><small>giorni registrati</small></div><div class="analisi-stat"><strong>'+bowel(rows)+'</strong><small>evacuazione sì / risposte</small></div></div>';
+        if(analyticsMetric==='intestino'){
+            html+=table(['Contesto','Giorni','Evacuazione','Gonfiore medio'],group(context).map(([k,rr])=>[k,rr.length,bowel(rr),average(rr.map(bloat))]));
+            const times=rows.filter(r=>r.evacuazione==='Sì'&&r.diario_meta?.ora_evacuazione);
+            html+='<p class="analytics-note">Orari registrati: '+times.length+'. I giorni senza contesto restano non classificati.</p>';
+            if(times.length)html+=table(['Data','Contesto','Ora'],times.slice(-10).reverse().map(r=>[formatDataBreve(r.data),context(r),r.diario_meta.ora_evacuazione]));
+            const t=rows.filter(r=>/^T[1-7]$/.test(r.bristol||''));
+            html+=table(['Bristol','Registrazioni'],[1,2,3,4,5,6,7].map(n=>['T'+n,t.filter(r=>r.bristol==='T'+n).length]));
+        }else if(analyticsMetric==='sonno'){
+            html+=table(['Contesto','Giorni','Sonno 1–5','Allenamenti'],group(context).map(([k,rr])=>[k,rr.length,average(rr.map(sleep)),train(rr)]));
+            let old=rows.filter(r=>['Scarso','Sufficiente','Buono'].includes(r.sonno));
+            if(old.length)html+=table(['Scala precedente','Giorni'],['Scarso','Sufficiente','Buono'].map(v=>[v,old.filter(r=>r.sonno===v).length]));
+            html+='<p class="analytics-note">Le vecchie categorie non vengono convertite in punteggi per le analisi.</p>';
+        }else if(analyticsMetric==='gym'){
+            html+=table(['Settimana dal','Allenamenti','Con PT','Autonomi'],group(r=>formatLocalISO(mondayOf(parseISODate(r.data)))).map(([k,rr])=>[formatDataBreve(k),train(rr),rr.filter(r=>/PT/.test(r.allenamento||'')).length,rr.filter(r=>/Autonomo/.test(r.allenamento||'')).length]));
+            html+='<p class="analytics-note">Allenamenti registrati / giorni con risposta. Nessun obiettivo di frequenza imposto.</p>';
+        }else if(analyticsMetric==='peso'){
+            html+=table(['Settimana dal','Peso medio kg','Misure'],group(r=>formatLocalISO(mondayOf(parseISODate(r.data)))).map(([k,rr])=>[formatDataBreve(k),average(rr.map(r=>aNum(r.peso))),rr.filter(r=>r.peso!=null).length]));
+            html+='<p class="analytics-note">Il grafico dello storico è qui sotto. Nessun valore mancante viene interpolato.</p>';
+        }else{
+            html+=table(['Fase stimata','Giorni','Allenamenti','Peso medio kg','Gonfiore'],group(r=>phaseForDate(r.data)).map(([k,rr])=>[k,rr.length,train(rr),average(rr.map(r=>aNum(r.peso))),average(rr.map(bloat))]));
+            html+='<p class="analytics-note">Le fasi sono stime basate solo sulle date effettive registrate. Dopo 29 giorni senza un nuovo inizio la fase non è attribuibile. Le medie descrivono i dati, non dimostrano causalità.</p>';
+        }
+        box.innerHTML=html;
     }
 
     // ---- SALVATAGGIO CLOUD ----
     let erroreAutoMostrato = false;
     async function salvaNelCloud(automatico) {
         if (!supabaseClient) { if (!automatico) alert("Errore: Connessione a Supabase non inizializzata."); return; }
-        if (!currentUser) { if (!automatico) alert("Devi effettuare l'accesso per salvare i dati."); return; }
+        if (!currentUser || !statoInizialeCaricato) { if (!automatico) alert('Attendi il caricamento dei dati prima di salvare.'); return; }
 
+        if(savingCloud){pendingSave=true;return;}
         const stato = raccogliStatoCorrente();
         if (stato.data !== DATA_SESSIONE) { if (!automatico) location.reload(); return; }
         const datiDaSalvare = {
@@ -2994,28 +3157,43 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             toast_prosciutto_formaggio: stato.toast_prosciutto_formaggio,
             formaggio_usato: stato.formaggio_usato,
             aperitivo_tipo: stato.aperitivo_tipo,
-            extras_stepper: JSON.stringify(stato.extras_stepper || [])
+            extras_stepper: JSON.stringify(stato.extras_stepper || []),
+            diario_meta: stato.diario_meta
         };
         if (colonnaValutazione) datiDaSalvare.valutazione = stato.valutazione;
 
-        let { data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' });
-        if (error && /valutazione/i.test(error.message || '')) {
-            colonnaValutazione = false;
-            delete datiDaSalvare.valutazione;
-            ({ data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' }));
+        const uguale=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+        const patch={};
+        if(cloudHadRow&&cloudBaseline){
+            for(const [k,v] of Object.entries(datiDaSalvare)){
+                if(k==='data'||k==='user_id'||k==='diario_meta')continue;
+                const current=stato[k], prev=cloudBaseline[k];
+                if(!uguale(current,prev))patch[k]=v;
+            }
+            const m={...cloudMeta};
+            for(const [k,v] of Object.entries(stato.diario_meta)) if(!uguale(v,cloudBaseline.diario_meta?.[k]))m[k]=v;
+            // Keep cloud cycle anchors synchronized without retroactive updates.
+            if(cycleDirty)m.ciclo_inizi=[...cycleStarts];
+            if(!uguale(m,cloudMeta))patch.diario_meta=m;
+            if(!Object.keys(patch).length)return;
         }
-        if (error && /pianoforte/i.test(error.message || '')) {
-            delete datiDaSalvare.pianoforte;
-            ({ data, error } = await supabaseClient.from('diario').upsert([datiDaSalvare], { onConflict: 'user_id,data' }));
-            if (!error) mostraAvviso('Pianoforte non salvato: aggiungi la colonna "pianoforte" su Supabase.', 6000);
-        }
-
+        savingCloud=true;
+        let error=null;
+        try {
+            const result=cloudHadRow
+                ? await supabaseClient.from('diario').update(patch).eq('user_id',currentUser.id).eq('data',stato.data)
+                : await supabaseClient.from('diario').insert(datiDaSalvare);
+            error=result.error;
+            if(!error){cycleDirty=false;cloudHadRow=true;cloudBaseline=stato;cloudMeta=patch.diario_meta||(!Object.keys(patch).length?stato.diario_meta:cloudMeta);}
+        }catch(e){error=e;}
+        finally {savingCloud=false;if(pendingSave){pendingSave=false;setTimeout(()=>salvaNelCloud(true),0);}}
         if (error) {
             console.error("Errore durante il salvataggio:", error);
             if (!automatico) alert("Errore nel salvataggio su Supabase: " + error.message);
             else if (!erroreAutoMostrato) { erroreAutoMostrato = true; mostraAvviso('Salvataggio automatico non riuscito: riprova con "Salva nel Cloud".', 5000); }
         } else if (automatico) {
             erroreAutoMostrato = false;
+            if(document.getElementById('ux-analisi')?.classList.contains('active')) caricaAnalisi();
         } else {
             mostraAvviso("☁️ Dati salvati nel Cloud");
             caricaStoricoPeso();
@@ -3088,6 +3266,15 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
     // Punti base di una giornata (mai sotto zero). "sett" = contatori della settimana, aggiornati qui.
     function punteggioGiorno(r, sett) {
+        if(r.data>='2026-12-20') {
+            const det=[];
+            const sezioni=new Set(toArr(r.pasti_selezionati).map(x=>String(x).split('|||')[0]));
+            for(const [id,nome] of Object.entries(SEZIONI_PASTO)) if(sezioni.has(id))det.push({txt:nome,v:2});
+            for(const [campo,nome] of [['acqua','Acqua'],['evacuazione','Evacuazione'],['gonfiore','Gonfiore'],['allenamento','Movimento'],['sonno','Sonno'],['pianoforte','Pianoforte']]) if(r[campo])det.push({txt:nome+' registrato',v:2});
+            if(r.peso!=null)det.push({txt:'Peso registrato',v:2});
+            if(r.diario_meta?.contesto)det.push({txt:'Contesto registrato',v:2});
+            return {base:det.reduce((n,x)=>n+x.v,0),det};
+        }
         const det = [];
         let p = 0;
         const add = (txt, v) => { if (v !== 0) { det.push({ txt, v }); p += v; } };
@@ -3142,6 +3329,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     // ---- GIORNATA IN LINEA: proposta dell'app, correggibile a mano ----
     const SOGLIA_PROT_LINEA = 75, MAX_KCAL_LINEA = 1600, MAX_DRINK_LINEA = 1;
     function valutaGiorno(r) {
+        if(r.data>='2026-12-20') {
+            const registrato=toArr(r.pasti_selezionati).length>0||!!(r.evacuazione||r.sonno||r.gonfiore||r.allenamento||r.acqua)||r.peso!=null;
+            return {verde:registrato,motivi:registrato?[]:['Nessuna registrazione']};
+        }
         const motivi = [];
         const prot = Math.round(numDa(r.proteine)), kcal = Math.round(numDa(r.kcal));
         if (prot < SOGLIA_PROT_LINEA) motivi.push(`proteine ${prot} g (sotto ${SOGLIA_PROT_LINEA})`);
@@ -3202,11 +3393,12 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const info = ris.giorni[giornoAperto];
             const d = parseISODate(giornoAperto);
             const nome = `${NOMI_GIORNI[(d.getDay() + 6) % 7]} ${d.getDate()}`;
-            const proposta = info.proposta.verde ? 'in linea' : 'fuori piano: ' + info.proposta.motivi.join(', ');
-            const stato = info.stato === 'corso' ? 'giornata in corso' : info.stato === 'verde' ? 'In linea' : info.stato === 'rosso' ? 'Fuori piano' : 'nessun dato';
+            const nuovo=giornoAperto>='2026-12-20';
+            const proposta = nuovo?(info.proposta.verde?'Registrazione presente':'Nessuna registrazione'):(info.proposta.verde?'in linea':'fuori piano: '+info.proposta.motivi.join(', '));
+            const stato = info.stato === 'corso' ? 'giornata in corso' : info.stato === 'verde' ? (nuovo?'Registrato':'In linea') : info.stato === 'rosso' ? 'Fuori piano' : 'nessun dato';
             det = `<div class="giorno-det"><div><strong>${nome}</strong> · ${stato}${info.manuale ? ' (scelto da te)' : ''}</div>
                 <div class="giorno-prop">Proposta dell'app: ${escapeHtml(proposta)}</div>
-                <div class="giorno-azioni">
+                <div class="giorno-azioni" ${nuovo?'hidden':''}>
                     <button type="button" data-val="verde" class="${info.manuale === 'verde' ? 'active' : ''}">In linea</button>
                     <button type="button" data-val="rosso" class="${info.manuale === 'rosso' ? 'active' : ''}">Fuori piano</button>
                     <button type="button" data-val="auto" class="${!info.manuale ? 'active' : ''}">Usa la proposta</button>
@@ -3271,7 +3463,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 punti = g.base; det = g.det;
                 if (String(r.allenamento || '').startsWith('Sì')) {
                     s.allenamenti++;
-                    if (s.allenamenti === 4 && !s.bonusAll) {
+                    if (ds<'2026-12-20' && s.allenamenti === 4 && !s.bonusAll) {
                         s.bonusAll = true; punti += 25; det.push({ txt: '4 allenamenti', v: 25 });
                     }
                 }
@@ -3279,7 +3471,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 proposta = valutaGiorno(r);
                 manuale = valutazioneManuale(ds, r);
                 const cenaFatta = toArr(r.pasti_selezionati).some(x => String(x).startsWith('sec-cena|||'));
-                if (manuale) stato = manuale;
+                if(ds>='2026-12-20') stato=proposta.verde?'verde':(isOggi?'corso':'vuoto');
+                else if (manuale) stato = manuale;
                 else if (isOggi && !cenaFatta) stato = 'corso';
                 else stato = proposta.verde ? 'verde' : 'rosso';
                 valido = stato === 'verde';
@@ -3431,7 +3624,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             tVal.textContent = tp.attuale.toFixed(1).replace('.', ',');
             document.getElementById('traguardo-bar').style.width = tp.pct + '%';
             tNota.textContent = tp.raggiunto ? `Raggiunto il ${formatDataBreve(tp.raggiunto)} 🎉` : '';
-            if (tp.raggiunto) {
+            if (tp.raggiunto && false) {
                 try {
                     if (!localStorage.getItem('traguardo-54-visto')) {
                         localStorage.setItem('traguardo-54-visto', '1');
@@ -3459,6 +3652,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const drink = tutte.reduce((s, r) => s + (parseInt(r.vino_bicchieri || 0, 10) || 0), 0);
         const formaggio = tutte.filter(r => r.formaggio_usato).length;
         const cf = tutte.filter(colFuori).length;
+        const noci=tutte.filter(r=>r.noci_25g).length;
         const set = (id, testo, v, max) => {
             const el = document.getElementById(id); if (!el) return;
             el.textContent = testo; applyQuotaMaxColor(el, v, max);
@@ -3470,7 +3664,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (box) {
             const chip = (nome, v, max) => `<span class="limite ${v > max ? 'oltre' : v === max ? 'pieno' : ''}">${nome} <strong>${v}/${max}</strong></span>`;
             box.innerHTML = `<span class="limiti-tit">Questa settimana</span>` +
-                chip('Formaggio', formaggio, 1) + chip('Colazione fuori', cf, 1) + chip('Drink', drink, 2);
+                chip('Formaggio', formaggio, 1) + chip('Noci', noci, 3) + chip('Drink', drink, 2);
         }
     }
 
@@ -3478,7 +3672,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (!supabaseClient || !currentUser) return;
         try {
             const daLunedi = formatLocalISO(mondayOf(parseISODate(PUNTI_START)));
-            const campi = 'data, kcal, proteine, carboidrati, grassi, acqua, allenamento, pasti_selezionati, extras_stepper, vino_bicchieri, formaggio_usato, noci_25g';
+            const campi = 'data, kcal, proteine, carboidrati, grassi, acqua, allenamento, pasti_selezionati, extras_stepper, vino_bicchieri, formaggio_usato, noci_25g, evacuazione, gonfiore, sonno, peso, diario_meta';
             const leggi = (sel) => supabaseClient.from('diario').select(sel)
                 .eq('user_id', currentUser.id).gte('data', daLunedi).order('data', { ascending: true });
             let { data, error } = await leggi(campi + ', pianoforte, valutazione');
