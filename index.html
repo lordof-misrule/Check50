@@ -917,6 +917,27 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 #ux-analisi .cycle-analysis-scope .btn-option {font-size:.75rem;min-height:40px;padding:8px 4px;line-height:1.25;}
 .cycle-analysis-info p {font-size:.73rem;line-height:1.45;color:#b9bfba;margin:0;}
 
+/* Provenienza distinta degli allenamenti. Nessuna voce cambia il punteggio. */
+.training-summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0;}
+.training-summary>div {display:flex;flex-direction:column;gap:4px;padding:12px 9px;border-radius:10px;background:#242a2b;border:1px solid #394140;}
+.training-summary strong {font-variant-numeric:tabular-nums;font-size:1.55rem;line-height:1.1;color:#c0d8d1;}
+.training-summary>div:nth-child(2) strong,.training-summary>div:nth-child(4) strong {color:#e1ba97;}
+.training-summary span {font-size:.74rem;line-height:1.35;color:#c4c9c6;}
+.training-ledger {margin:12px 0;}
+.training-event {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #373a3c;font-size:.73rem;line-height:1.4;}
+.training-event>div {display:flex;flex-direction:column;gap:3px;min-width:0;}
+.training-event strong {font-size:.8rem;color:#dfe3df;}
+.training-event span {color:#bdc4c1;overflow-wrap:anywhere;}
+.training-event small {font-size:.65rem;color:#c6a785;}
+.training-event .training-disputed {color:#e7ad89;}
+.training-event .training-estimated {color:#e1ba97;}
+.training-programs {margin:18px 0 8px;padding:12px;border:1px solid #373d3e;border-radius:13px;background:#191d1f;}
+.training-programs h3 {margin:0 0 6px;font-size:1rem;color:#e5e8e4;}
+.training-program {display:grid;grid-template-columns:72px minmax(0,1fr);gap:9px;padding:12px 0;border-top:1px solid #333a39;}
+.training-program-date {font-size:.72rem;color:#9ebeb2;line-height:1.45;font-weight:600;}
+.training-program h4 {font-size:.85rem;color:#dee3df;margin:0 0 4px;line-height:1.35;}
+.training-program p {font-size:.73rem;line-height:1.45;color:#bcc1be;margin:0;}
+
 </style>
 </head>
 <body>
@@ -3246,6 +3267,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
     let analyticsRows=null, analyticsError=false, analyticsPeriod='all', analyticsMetric='relazioni', analyticsTrendMetric='intestino', analyticsLoading=false;
     let analyticsCharts=[], analyticsRevision=0, cycleAnalysisIncludeEstimates=true;
+    let analyticsTrainingHistory=[], analyticsTrainingPrograms=[], analyticsTrainingError=false;
     const AC={sage:'#91b4a1',red:'#e5483f',sand:'#e9b38e',gray:'#7c858b',blue:'#7babc8',violet:'#b0a2ce',ink:'#D7DAD8',grid:'#34383a'};
     function setupAnalytics(section){
         section.innerHTML='<div class="card analysis-shell"><div class="card-header"><span class="card-title">Analisi</span></div><div id="analisi-mode" class="analytics-controls analytics-mode" aria-label="Tipo di analisi"><button type="button" class="btn-option active" data-mode="relazioni" aria-pressed="true">Relazioni</button><button type="button" class="btn-option" data-mode="andamenti" aria-pressed="false">Andamenti</button></div><div class="analytics-controls" id="analisi-period" aria-label="Periodo"><button type="button" class="btn-option" data-period="28" aria-pressed="false">4 settimane</button><button type="button" class="btn-option" data-period="90" aria-pressed="false">3 mesi</button><button type="button" class="btn-option active" data-period="all" aria-pressed="true">Tutto</button></div><div class="analytics-controls analytics-metrics" id="analisi-metric" aria-label="Indicatore" hidden><button type="button" class="btn-option active" data-metric="intestino" aria-pressed="true">Intestino</button><button type="button" class="btn-option" data-metric="sonno" aria-pressed="false">Sonno</button><button type="button" class="btn-option" data-metric="gym" aria-pressed="false">Palestra</button><button type="button" class="btn-option" data-metric="peso" aria-pressed="false">Peso</button><button type="button" class="btn-option" data-metric="ciclo" aria-pressed="false">Ciclo</button></div><div id="analisi-body" aria-live="polite"></div></div>';
@@ -3262,7 +3284,17 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         analyticsLoading=true;
         try{
             await caricaCicloCloud();
-            const {data,error}=await supabaseClient.from('diario').select('data,peso,evacuazione,bristol,gonfiore,sonno,allenamento,diario_meta').eq('user_id',currentUser.id).order('data',{ascending:true}).limit(1000);
+            const uid=currentUser.id;
+            const diaryPromise=supabaseClient.from('diario').select('data,peso,evacuazione,bristol,gonfiore,sonno,allenamento,diario_meta').eq('user_id',uid).order('data',{ascending:true}).limit(1000);
+            const trainingPromise=Promise.all([
+                supabaseClient.from('training_history').select('event_date,pt_status,autonomous_status').eq('user_id',uid).order('event_date',{ascending:true}).limit(1000),
+                supabaseClient.from('training_programs').select('start_date,label,description').eq('user_id',uid).order('start_date',{ascending:true}).limit(200)
+            ]).catch(e=>{console.warn('Archivio allenamenti non raggiungibile',e);return null;});
+            const [{data,error},training]=await Promise.all([diaryPromise,trainingPromise]);
+            if(currentUser?.id!==uid)return;
+            analyticsTrainingError=!training||training.some(x=>x.error);
+            if(!analyticsTrainingError){analyticsTrainingHistory=training[0].data||[];analyticsTrainingPrograms=training[1].data||[];}
+            else {analyticsTrainingHistory=[];analyticsTrainingPrograms=[];}
             if(error)throw error;
             analyticsRows=data||[];analyticsError=false;
             mergeCycleStarts(analyticsRows.flatMap(r=>Array.isArray(r.diario_meta?.ciclo_inizi)?r.diario_meta.ciclo_inizi:[]));
@@ -3366,7 +3398,117 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const chart=valid.length?aChart(specs,'Peso nelle fasi del ciclo',caption,valid.map(x=>x.label),[aDataset('Media (kg)',valid.map(x=>x.value),AC.blue,{showLine:false,pointRadius:6})],{type:'line',decimals:2,tooltipValues:valid.map(g=>[aFmt(g.value,2)+' kg · '+g.n+' misure'])},['Fase','Media kg','Misure'],items.map(x=>[x.label,aFmt(x.value,2),x.n])):aEmpty('Peso nelle fasi del ciclo','Nessuna misura associabile a un inizio ciclo registrato nel periodo.');
         return '<div class="rel-cycle-chart">'+chart+'<div class="rel-times rel-phase-times">'+items.map(x=>'<div class="rel-time"><span>'+escapeHtml(x.label)+'</span><strong>'+escapeHtml(x.value===null?'—':aFmt(x.value,2)+' kg')+'</strong><small>'+x.n+' misure</small></div>').join('')+'</div><p class="rel-note">'+escapeHtml(e.note)+' '+(summary.observedCycles<2?'Serve osservare altri inizi effettivi prima di valutare un andamento ricorrente.':'La media non misura composizione corporea né distingue liquidi, muscolo e grasso.')+'</p></div>';
     }
-    function buildRelazioni(rows,specs,confirmedStarts){
+    // Le due fonti restano separate. La risposta esplicita del Diario prevale sempre.
+    function trainingActual(row){
+        if(!row)return 'unknown';
+        const s=String(row.allenamento||'').trim();
+        if(/^Sì/i.test(s))return /\bPT\b/i.test(s)?'pt':/Autonom/i.test(s)?'auto':'other';
+        if(s==='No')return 'rest';
+        return 'unknown';
+    }
+    function trainingMerge(rows,archive){
+        const diary=new Map(rows.map(r=>[r.data,r]));
+        const calendar=new Map(archive.map(r=>[r.event_date,r]));
+        const dates=[...new Set([...diary.keys(),...calendar.keys()])].sort();
+        return dates.map(data=>{
+            const row=diary.get(data),event=calendar.get(data),actual=trainingActual(row),status=event?.pt_status||null;
+            const presumed=status==='presunto_svolto'&&actual==='unknown';
+            const conflict=(status==='presunto_svolto'&&['rest','auto','other'].includes(actual))||(['annullato','spostato'].includes(status)&&actual==='pt');
+            return {data,row,actual,status,autoStatus:event?.autonomous_status||null,hasEvent:!!event,presumed,conflict};
+        });
+    }
+    function trainingSummary(entries){
+        return {pt:entries.filter(e=>e.actual==='pt').length,auto:entries.filter(e=>e.actual==='auto').length,other:entries.filter(e=>e.actual==='other').length,
+            presumed:entries.filter(e=>e.presumed).length,cancelled:entries.filter(e=>e.status==='annullato').length,shifted:entries.filter(e=>e.status==='spostato').length,
+            conflicts:entries.filter(e=>e.conflict).length,calendar:entries.filter(e=>e.hasEvent).length,
+            matched:entries.filter(e=>e.status==='presunto_svolto'&&e.actual==='pt').length,
+            proposedAuto:entries.filter(e=>e.autoStatus==='previsto_non_verificato'&&e.actual==='unknown').length};
+    }
+    function trainingDiaryLabel(e){
+        if(e.actual==='pt')return 'PT registrato';
+        if(e.actual==='auto')return 'Autonomo registrato';
+        if(e.actual==='other')return 'Allenamento registrato';
+        if(e.actual==='rest')return 'No · risposta nel Diario';
+        return e.row?'Campo non compilato':'Giornata assente';
+    }
+    function trainingCalendarLabel(e){
+        const labels={presunto_svolto:'PT previsto, non annullato',annullato:'PT annullato',spostato:'PT spostato',data_originaria_da_verificare:'Data da verificare',non_programmato:'PT non programmato'};
+        return (labels[e.status]||'—')+(e.autoStatus==='previsto_non_verificato'?' · autonomo previsto':'');
+    }
+    function trainingProgramForDate(date,programs){
+        return [...programs].filter(p=>p.start_date<=date).sort((a,b)=>a.start_date.localeCompare(b.start_date)).at(-1)||null;
+    }
+    function trainingProgramsInRange(programs,start,today){
+        const sorted=[...programs].filter(p=>p.start_date<=today).sort((a,b)=>a.start_date.localeCompare(b.start_date));
+        return sorted.filter((p,i)=>!sorted[i+1]||sorted[i+1].start_date>start);
+    }
+    function trainingProgramsHtml(programs,start,today){
+        const scoped=trainingProgramsInRange(programs,start,today);
+        if(!scoped.length)return '';
+        return '<section class="training-programs"><h3>Schede di allenamento</h3><p class="analytics-subtitle">Date di inizio riportate nello storico WhatsApp. La scheda è attribuita al suo periodo di calendario, non a ogni singola seduta.</p>'+scoped.map(p=>'<div class="training-program"><span class="training-program-date">Dal '+escapeHtml(formatDataBreve(p.start_date))+'</span><div><h4>'+escapeHtml(p.label)+'</h4><p>'+escapeHtml(p.description)+'</p></div></div>').join('')+'</section>';
+    }
+    function trainingArchiveHtml(rows,archive,programs,start,today,period,specs,error){
+        if(error)return aEmpty('Archivio allenamenti non raggiungibile','Gli allenamenti del Diario sono comunque disponibili. Riprova aprendo Analisi.');
+        const entries=trainingMerge(rows,archive),summary=trainingSummary(entries);
+        const eventDates=archive.map(e=>e.event_date).sort();
+        const archiveRange=eventDates.length?' Calendario: '+formatDataBreve(eventDates[0])+' – '+formatDataBreve(eventDates.at(-1))+'.':'';
+        let html='<div class="rel-section-heading"><h2>Storico allenamenti</h2><p>Diario + calendario PT da WhatsApp. Le sedute presumibili sono sempre separate dalle presenze registrate.'+escapeHtml(archiveRange)+'</p></div>';
+        html+='<div class="training-summary"><div><strong>'+summary.pt+'</strong><span>PT registrati</span></div><div><strong>'+summary.presumed+'</strong><span>PT presumibili aggiuntivi</span></div><div><strong>'+summary.auto+'</strong><span>Autonomi registrati</span></div><div><strong>'+summary.cancelled+'</strong><span>PT annullati nel calendario</span></div></div>';
+        if(entries.length){
+            const {groups,unit}=aPeriodGroups(entries,period);
+            const gg=groups.map(g=>({label:g.label,...trainingSummary(g.rows)}));
+            const ds=[aDataset('PT registrati',gg.map(g=>g.pt),AC.sage,{stack:'archive'}),aDataset('PT presumibili',gg.map(g=>g.presumed),AC.sand,{stack:'archive'}),aDataset('Autonomi registrati',gg.map(g=>g.auto),AC.blue,{stack:'archive'})];
+            if(gg.some(g=>g.other))ds.push(aDataset('Altri registrati',gg.map(g=>g.other),AC.gray,{stack:'archive'}));
+            html+=aChart(specs,'Allenamenti nel tempo · due fonti','Conteggi per '+unit+'. Il Diario prevale sui dati del calendario; gli appuntamenti in conflitto non sono sommati. Un periodo senza sedute documentate non dimostra riposo.',gg.map(g=>g.label),ds,{stacked:true,min:0,integer:true,tooltipValues:gg.map(g=>[g.pt+' PT registrati',g.presumed+' PT presumibili',g.auto+' autonomi registrati',g.other+' altri'])},[unit,'PT registrati','PT presumibili','Autonomi registrati','Annullati'],gg.map(g=>[g.label,g.pt,g.presumed,g.auto,g.cancelled]));
+        }
+        if(summary.calendar){
+            const calendarEntries=entries.filter(e=>e.hasEvent).reverse();
+            html+='<p class="analytics-note">'+summary.calendar+' voci di calendario · '+summary.matched+' PT coincidenti con il Diario · '+summary.conflicts+' '+(summary.conflicts===1?'discordanza':'discordanze')+' · '+summary.shifted+' spostamenti. Gli autonomi soltanto previsti ('+summary.proposedAuto+') non sono contati come sedute.</p>';
+            html+='<details class="analytics-detail training-ledger"><summary>Confronta WhatsApp e Diario ('+summary.calendar+')</summary>'+calendarEntries.map(e=>'<div class="training-event"><div><strong>'+escapeHtml(formatDataBreve(e.data))+'</strong><span>'+escapeHtml(trainingCalendarLabel(e))+'</span></div><div><span class="'+(e.conflict?'training-disputed':e.presumed?'training-estimated':'')+'">'+escapeHtml(trainingDiaryLabel(e))+'</span>'+(e.conflict?'<small>Discordanza · prevale il Diario</small>':e.presumed?'<small>PT presumibile aggiuntivo</small>':'')+'</div></div>').join('')+'</details>';
+        }else html+='<p class="analytics-note">Nessun appuntamento importato nel periodo selezionato. Sono mostrati soltanto i dati del Diario.</p>';
+        html+=trainingProgramsHtml(programs,start,today);
+        return html;
+    }
+    function trainingByCycle(rows,archive,specs,starts){
+        const entries=trainingMerge(rows,archive);
+        const phases=['Mestruale','Follicolare','Ovulazione stimata','Luteale stimata'];
+        const result=phases.map(label=>({label,...trainingSummary(entries.filter(e=>phaseForDate(e.data,starts)===label))}));
+        if(!result.some(g=>g.pt||g.auto||g.presumed))return '';
+        return aChart(specs,'Ciclo e tipo di allenamento','Sedute per fase indicativa: i PT presumibili sono separati dalle sedute registrate. Le fasi hanno durate diverse: questi sono conteggi, non frequenze o probabilità.',phases,[
+            aDataset('PT registrati',result.map(g=>g.pt),AC.sage,{stack:'phase-training'}),
+            aDataset('PT presumibili',result.map(g=>g.presumed),AC.sand,{stack:'phase-training'}),
+            aDataset('Autonomi registrati',result.map(g=>g.auto),AC.blue,{stack:'phase-training'})
+        ],{stacked:true,min:0,integer:true,tooltipValues:result.map(g=>[g.pt+' PT registrati',g.presumed+' PT presumibili',g.auto+' autonomi registrati'])},['Fase','PT registrati','PT presumibili','Autonomi registrati'],result.map(g=>[g.label,g.pt,g.presumed,g.auto]));
+    }
+    function trainingRelationships(rows,archive,programs,error){
+        if(error)return aEmpty('Archivio allenamenti non raggiungibile','I confronti con il Diario restano disponibili.');
+        if(!archive.length&&!programs.length)return '';
+        const entries=trainingMerge(rows,archive),paired=entries.filter(e=>e.row);
+        const summary=trainingSummary(entries);
+        const key=e=>e.actual==='pt'?'PT registrato':e.actual==='auto'?'Autonomo registrato':e.actual==='rest'?'Riposo registrato':e.actual==='other'?'Altro registrato':e.presumed?'PT presumibile':null;
+        const labels=['PT registrato','Autonomo registrato','PT presumibile','Riposo registrato'];
+        if(paired.some(e=>e.actual==='other'))labels.push('Altro registrato');
+        const groups=labels.map(label=>({label,rows:paired.filter(e=>key(e)===label).map(e=>e.row)}));
+        let html='<div class="rel-section-heading"><h2>Allenamenti e schede</h2><p>Il calendario aggiunge informazioni sulla frequenza, ma non crea rilevazioni fisiologiche. '+summary.presumed+' PT presumibili nel periodo; '+paired.filter(e=>e.presumed).length+' hanno una giornata presente nel Diario.</p></div>';
+        html+=rBars('Tipo di allenamento e intestino','Giornate senza evacuazione per tipo di seduta. Il PT presumibile è un gruppo separato.',rRateItems(groups,rBowel),{foot:'Le giornate del calendario senza risposta intestinale non entrano nel confronto. Gli annullamenti non sono interpretati come riposo.'});
+        const oldSleepItems=rRateItems(groups,r=>rSleepOld(r)==='Scarso'?1:rSleepOld(r)?0:null);
+        const newSleepItems=rMeanItems(groups,aSleep);
+        if(oldSleepItems.some(x=>x.n)||newSleepItems.some(x=>x.n)){
+            html+='<details class="analytics-detail"><summary>Sonno per tipo di allenamento</summary>';
+            if(oldSleepItems.some(x=>x.n))html+=rBars('Tipo di seduta e sonno · scala precedente','Percentuale di giornate con sonno Scarso per tipo di seduta.',oldSleepItems,{foot:'Sono incluse solo le giornate con entrambe le informazioni.'});
+            if(newSleepItems.some(x=>x.n))html+=rBars('Tipo di seduta e sonno · nuova scala','Qualità media del sonno da 1 a 5 per tipo di seduta.',newSleepItems,{max:5,unit:'/5',fmt:v=>aFmt(v)});
+            html+='</details>';
+        }
+        const list=[...programs].sort((a,b)=>a.start_date.localeCompare(b.start_date));
+        const pg=list.map(p=>({label:p.label,rows:rows.filter(r=>trainingProgramForDate(r.data,list)?.start_date===p.start_date)})).filter(g=>g.rows.length);
+        if(pg.length){
+            html+=rBars('Periodo della scheda e intestino','Giornate senza evacuazione nei periodi delle diverse schede.',rRateItems(pg,rBowel),{foot:'Il periodo di calendario non significa che ogni allenamento abbia seguito la scheda.'});
+            html+=rBars('Periodo della scheda e gonfiore','Gonfiore medio 0–10 nei periodi delle diverse schede.',rMeanItems(pg,aBloat),{max:10,unit:'/10',fmt:v=>aFmt(v),foot:'Le fasce del Diario sono rappresentate dal punto medio; i periodi possono differire anche per altre abitudini.'});
+        }
+        return html;
+    }
+
+    function buildRelazioni(rows,specs,confirmedStarts,trainingArchive=[],trainingPrograms=[],trainingError=false){
         const oldSleep=rGroups(rows,['Scarso','Sufficiente','Buono'],rSleepOld);
         const newSleep=rGroups(rows,['1–2','3','4–5'],rSleepNew);
         const ctx=rGroups(rows,['Ufficio','Smart','Libero'],aContext);
@@ -3381,6 +3523,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if(oldN||!newN)html+=rBars('Sonno e intestino','Giornate senza evacuazione per qualità del sonno · scala precedente.',rRateItems(oldSleep,rBowel),{foot:'Una giornata senza evacuazione non equivale necessariamente a stitichezza.'});
         if(newN)html+=rBars('Sonno e intestino · nuova scala','Giornate senza evacuazione per punteggio del sonno 1–5.',rRateItems(newSleep,rBowel),{foot:'La scala a cinque livelli rimane separata da quella precedente.'});
         html+=rBars('Allenamento e intestino','Giornate senza evacuazione, con o senza allenamento registrato.',rRateItems(train,rBowel));
+        html+=trainingRelationships(rows,trainingArchive,trainingPrograms,trainingError);
         html+=rBars('Ufficio, Smart e intestino','Giornate senza evacuazione per contesto registrato · '+ctxN+' giornate classificate su '+rows.length+'.',rRateItems(ctx,rBowel),{foot:'Non deduciamo il luogo di lavoro dal giorno della settimana.'});
         if(ctx.filter(g=>aBowel(g.rows).n>0).length<2){
             const days=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
@@ -3398,23 +3541,25 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             html+=rBars('Ciclo e intestino','Giornate senza evacuazione per fase indicativa.',rRateItems(phases,rBowel));
             html+=rBars('Ciclo e gonfiore','Gonfiore medio (0–10) per fase indicativa.',rMeanItems(phases,aBloat),{max:10,unit:'/10',fmt:v=>aFmt(v)});
             html+=rBars('Ciclo e allenamento','Giornate con allenamento per fase indicativa.',rRateItems(phases,rExercise),{foot:'Le fasi possono avere diversa durata: si confrontano le percentuali, non il totale delle sedute.'});
+            if(!trainingError&&trainingArchive.length)html+=trainingByCycle(rows,trainingArchive,specs,confirmedStarts);
             if(newN)html+=rBars('Ciclo e sonno','Qualità media del sonno per fase · scala da 1 a 5.',rMeanItems(phases,aSleep),{max:5,unit:'/5',fmt:v=>aFmt(v)});
         }else html+=aEmpty('Ciclo e peso, intestino, gonfiore, allenamento','Non ci sono ancora giornate incluse in questa modalità. Registra almeno un inizio nel Diario o attiva le stime di calendario.');
         html+='<section class="rel-card rel-composition"><div class="rel-title"><h3>La composizione corporea sta cambiando?</h3><span class="rel-badge rel-pending">Non misurabile qui</span></div><p class="rel-subtitle">Il peso da solo non distingue variazioni di liquidi, massa muscolare e massa grassa. Una valutazione professionale comparabile nel tempo è più informativa; il Diario non può dedurla.</p></section>';
         return html;
     }
 
-    function buildAnalisi(rows,period,metric,today,confirmedStarts){
+    function buildAnalisi(rows,period,metric,today,confirmedStarts,trainingArchive=[],trainingPrograms=[],trainingError=false){
         const specs=[], count=rows.length;
         const {groups,monthly,unit,plural}=aPeriodGroups(rows,period);
         const freq=aBowel(rows), exercise=aTrain(rows), bloat=aValid(rows.map(aBloat)), sleep=aValid(rows.map(aSleep)), weights=aValid(rows.map(r=>aNum(r.peso)));
         const spanDays=period==='all'?(count?Math.round((parseISODate(today)-parseISODate(rows[0].data))/86400000)+1:0):Number(period);
         const start=period==='all'?(count?rows[0].data:today):formatLocalISO(addDays(parseISODate(today),1-Number(period)));
+        const trainingStart=period==='all'?([start,...trainingArchive.map(r=>r.event_date)].sort()[0]):start;
         const timeLabel=monthly?'medie mensili':'medie settimanali';
         const coverage='<div class="analytics-coverage"><span>'+escapeHtml(formatDataBreve(start)+' – '+formatDataBreve(today))+'</span><strong>'+count+' giornate registrate'+(spanDays?' su '+spanDays:'')+'</strong></div>';
-        if(!count)return {html:coverage+aEmpty('Nessuna registrazione nel periodo','Seleziona un periodo più ampio per consultare lo storico.'),specs};
+        if(!count&&!(metric==='gym'&&trainingArchive.length))return {html:coverage+aEmpty('Nessuna registrazione nel periodo','Seleziona un periodo più ampio per consultare lo storico.'),specs};
         let html=coverage;
-        if(metric==='relazioni')return {html:coverage+buildRelazioni(rows,specs,confirmedStarts),specs};
+        if(metric==='relazioni')return {html:coverage+buildRelazioni(rows,specs,confirmedStarts,trainingArchive,trainingPrograms,trainingError),specs};
         const notePeriods=monthly?'Sono mostrati solo i mesi con almeno una risposta.':'Sono mostrate solo le settimane con almeno una risposta.';
         function trend(title,subtitle,fn,scale,unitLabel,color=AC.sage,decimals=1){
             const points=groups.map(g=>({label:g.label,values:aValid(g.rows.map(fn))})).filter(g=>g.values.length>0);
@@ -3473,13 +3618,13 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const sleepCtx=aGroupedLabels(rows,aContext,['Ufficio','Smart','Libero']);
             if(sleepCtx.filter(g=>aValid(g.rows.map(aSleep)).length).length>=2)html+=aCompare('Sonno per contesto','Media delle risposte su scala 1–5.',sleepCtx.map(g=>({label:g.label,value:aMean(g.rows.map(aSleep)),note:aValid(g.rows.map(aSleep)).length+' risposte',color:AC.blue})),{max:5,unit:'/5'});
         }else if(metric==='gym'){
-            html+=aStats([[exercise.yes,'Allenamenti registrati'],[exercise.pt+'/'+exercise.auto,'Con PT / autonomi']]);
-            const gg=groups.map(g=>({label:g.label,...aTrain(g.rows)})).filter(g=>g.n>0);
-            const ds=[aDataset('Con PT',gg.map(g=>g.pt),AC.red,{stack:'gym'}),aDataset('Autonomo',gg.map(g=>g.auto),AC.sage,{stack:'gym'})];
-            if(gg.some(g=>g.other))ds.push(aDataset('Altro',gg.map(g=>g.other),AC.gray,{stack:'gym'}));
-            html+=aChart(specs,'Allenamenti nel tempo','Sedute registrate per '+unit+'; i periodi senza risposta non sono conteggiati.',gg.map(g=>g.label),ds,{stacked:true,min:0,integer:true,tooltipValues:gg.map(g=>[g.pt+' PT · '+g.n+' giorni con risposta',g.auto+' autonomi · '+g.n+' giorni con risposta',g.other+' altri'])},[unit,'PT','Autonomi','Totale','Giorni con risposta'],gg.map(g=>[g.label,g.pt,g.auto,g.yes,g.n]));
+            html+=trainingArchiveHtml(rows,trainingArchive,trainingPrograms,trainingStart,today,period,specs,trainingError);
+            if(trainingError){
+                const gg=groups.map(g=>({label:g.label,...aTrain(g.rows)})).filter(g=>g.n>0);
+                html+=aChart(specs,'Allenamenti nel Diario','Solo sedute registrate.',gg.map(g=>g.label),[aDataset('Con PT',gg.map(g=>g.pt),AC.sage,{stack:'diario'}),aDataset('Autonomo',gg.map(g=>g.auto),AC.blue,{stack:'diario'})],{stacked:true,min:0,integer:true},[unit,'PT','Autonomi'],gg.map(g=>[g.label,g.pt,g.auto]));
+            }
             const days=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
-            html+=aCompare('Allenamenti per giorno','Percentuale dei giorni con allenamento fra quelli con risposta.',aGroupedLabels(rows,r=>days[(parseISODate(r.data).getDay()+6)%7],days).map(g=>{const a=aTrain(g.rows);return {label:g.label,value:aPct(a.yes,a.n),note:a.n?a.yes+' allenamenti su '+a.n+' risposte':'Nessuna risposta',color:AC.sage}}),{unit:'%',fmt:v=>aFmt(v,0)});
+            html+=aCompare('Allenamenti per giorno · Diario','Percentuale dei giorni con allenamento fra quelli con risposta nel Diario.',aGroupedLabels(rows,r=>days[(parseISODate(r.data).getDay()+6)%7],days).map(g=>{const a=aTrain(g.rows);return {label:g.label,value:aPct(a.yes,a.n),note:a.n?a.yes+' allenamenti su '+a.n+' risposte':'Nessuna risposta',color:AC.sage}}),{unit:'%',fmt:v=>aFmt(v,0)});
         }else if(metric==='peso'){
             html+=aStats([[weights.length,'Misure nel periodo'],[weights.length?aFmt(aMean(weights),2)+' kg':'—','Media delle misure']]);
             html+=trend('Peso nel tempo','Andamento delle '+timeLabel+'. Ogni punto è una media di misure registrate, non una stima dei giorni mancanti.',r=>aNum(r.peso),{},'kg',AC.red,2);
@@ -3538,7 +3683,9 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if(!analyticsRows){box.textContent='Caricamento dello storico…';return;}
         const today=getDataOggi(),start=analyticsPeriod==='all'?'0000-00-00':formatLocalISO(addDays(parseISODate(today),1-Number(analyticsPeriod)));
         const rows=analyticsRows.filter(r=>r.data>=start&&r.data<=today).sort((a,b)=>a.data.localeCompare(b.data));
-        const result=buildAnalisi(rows,analyticsPeriod,analyticsMetric,today,cycleStarts);
+        const trainingArchive=analyticsTrainingHistory.filter(r=>r.event_date>=start&&r.event_date<=today);
+        const trainingPrograms=analyticsTrainingPrograms.filter(p=>p.start_date<=today);
+        const result=buildAnalisi(rows,analyticsPeriod,analyticsMetric,today,cycleStarts,trainingArchive,trainingPrograms,analyticsTrainingError);
         box.innerHTML=result.html;
         box.querySelectorAll('[data-cycle-analysis-scope]').forEach(b=>b.addEventListener('click',()=>{
             cycleAnalysisIncludeEstimates=b.dataset.cycleAnalysisScope==='all';
