@@ -837,6 +837,44 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .analisi-stat strong { display:block; font-size:1.15rem; color:#d5dfd9; }
 .analisi-stat small { color:#aaa9a6; }
 [hidden] { display:none !important; }
+/* Analisi: grafici mobile-first, dati secondari espandibili. */
+#ux-analisi .analysis-shell { padding:14px 12px 16px; }
+#ux-analisi .analytics-controls { gap:5px; }
+#ux-analisi #analisi-period .btn-option { font-size:.78rem; min-height:38px; }
+#ux-analisi .analytics-metrics { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+#ux-analisi .analytics-metrics .btn-option { font-size:clamp(.65rem,2.4vw,.82rem); padding:10px 2px; min-height:41px; white-space:nowrap; }
+.analytics-coverage { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; align-items:center; font-size:.72rem; color:#aaa9a6; margin:14px 0 8px; }
+.analytics-coverage strong { color:#b5cabe; font-weight:600; }
+#ux-analisi .analisi-summary { margin:8px 0 12px; gap:9px; }
+#ux-analisi .analisi-stat { background:#202526; padding:13px 10px; min-height:70px; border:1px solid #34393a; border-radius:12px; }
+#ux-analisi .analisi-stat strong { font-size:1.55rem; line-height:1.22; color:#d5dfd9; margin-bottom:5px; }
+#ux-analisi .analisi-stat small { display:block; font-size:.73rem; line-height:1.35; color:#b5b6b3; }
+.analytics-chart-card { border-top:1px solid #353739; margin-top:17px; padding-top:16px; }
+.analytics-chart-card h3,.analytics-empty h3 { font-size:1rem; line-height:1.35; margin:0 0 4px; color:#e4e6e2; font-weight:700; }
+.analytics-subtitle,.analytics-empty p { font-size:.75rem; line-height:1.45; color:#b1b2af; margin:0 0 10px; }
+.analytics-chart-wrap { position:relative; height:245px; width:100%; min-width:0; }
+.analytics-chart-wrap.a-line { height:225px; }
+.analytics-chart-wrap canvas { display:block; max-width:100%; }
+.analytics-detail { margin-top:9px; padding:8px 0; border-top:1px dashed #353739; font-size:.75rem; color:#b5b6b3; }
+.analytics-detail summary { cursor:pointer; padding:4px 0; color:#e9b38e; font-weight:600; }
+.analytics-empty { background:#202325; border-radius:11px; padding:12px; margin:14px 0; }
+.analytics-empty p { margin:0; }
+.a-compare { display:grid; gap:13px; padding:4px 0 2px; }
+.a-compare-row { min-width:0; }
+.a-compare-label { display:flex; justify-content:space-between; gap:10px; align-items:center; font-size:.85rem; margin-bottom:5px; }
+.a-compare-label strong { color:#e0e5df; font-size:.87rem; white-space:nowrap; }
+.a-compare-track { height:12px; background:#282d2e; border-radius:6px; overflow:hidden; }
+.a-compare-fill { display:block; height:100%; width:var(--pct); background:var(--bar-color); border-radius:6px; }
+.a-no-data { font-size:.58rem; line-height:12px; color:#aaa9a6; display:block; text-align:center; }
+.a-compare-row small { display:block; color:#a5a9a7; margin-top:4px; font-size:.68rem; }
+.analytics-extra-details { margin:12px 0; color:#b5b6b3; }
+.analytics-extra-details > summary { cursor:pointer; padding:15px 12px; background:#171a1c; border-radius:11px; border:1px solid #353739; color:#e9b38e; }
+@media (max-width:360px) {
+    #ux-analisi .analytics-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    #ux-analisi .analytics-metrics .btn-option { font-size:.72rem; }
+    .analytics-chart-wrap { height:220px; }
+}
+
 </style>
 </head>
 <body>
@@ -1900,7 +1938,12 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         // Tutto ciò che rimane fuori dalle tre viste viene assegnato alla sezione Progressi
         ['Andamento Peso','Ultimi 7 giorni'].forEach(title => {
             const el = Array.from(app.querySelectorAll('.card')).find(c => c.querySelector('.card-title')?.textContent.trim()===title);
-            if(el) analisi.appendChild(el);
+            if(el && title==='Andamento Peso') {el.dataset.analyticsExtra='weight';el.hidden=true;analisi.appendChild(el);}
+            else if(el) {
+                const details=document.createElement('details');details.className='analytics-extra-details';
+                const summary=document.createElement('summary');summary.textContent='Dettaglio alimentare · ultimi 7 giorni';
+                details.appendChild(summary);details.appendChild(el);analisi.appendChild(details);
+            }
         });
         const cycle = Array.from(app.querySelectorAll('.card.cycle-card'))[0];
         if(cycle) {
@@ -1934,7 +1977,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             btn.classList.add('active');
             const view=document.getElementById('ux-'+btn.dataset.view);
             if(view) view.classList.add('active');
-            if(btn.dataset.view==='analisi') caricaAnalisi();
+            if(btn.dataset.view==='analisi'){renderAnalisi();caricaAnalisi();}
             window.scrollTo({top:0, behavior:'smooth'});
         }));
     }
@@ -3066,11 +3109,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         return n<1||n>29?'Non attribuibile':n<=5?'Mestruale':n<=13?'Follicolare':n<=16?'Ovulazione stimata':'Luteale stimata';
     }
     let analyticsRows=null, analyticsError=false, analyticsPeriod='28', analyticsMetric='intestino', analyticsLoading=false;
+    let analyticsCharts=[], analyticsRevision=0;
+    const AC={sage:'#91b4a1',red:'#e5483f',sand:'#e9b38e',gray:'#7c858b',blue:'#7babc8',violet:'#b0a2ce',ink:'#D7DAD8',grid:'#34383a'};
     function setupAnalytics(section){
-        section.innerHTML='<div class="card"><div class="card-header"><span class="card-title">Analisi del diario</span></div><div class="analytics-controls" id="analisi-period"><button class="btn-option active" data-period="28">4 settimane</button><button class="btn-option" data-period="90">3 mesi</button><button class="btn-option" data-period="all">Tutto</button></div><div class="analytics-controls" id="analisi-metric"><button class="btn-option active" data-metric="intestino">Intestino</button><button class="btn-option" data-metric="sonno">Sonno</button><button class="btn-option" data-metric="gym">Palestra</button><button class="btn-option" data-metric="peso">Peso</button><button class="btn-option" data-metric="ciclo">Ciclo</button></div><div id="analisi-body" aria-live="polite"></div></div>';
+        section.innerHTML='<div class="card analysis-shell"><div class="card-header"><span class="card-title">Analisi</span></div><div class="analytics-controls" id="analisi-period" aria-label="Periodo"><button type="button" class="btn-option active" data-period="28" aria-pressed="true">4 settimane</button><button type="button" class="btn-option" data-period="90" aria-pressed="false">3 mesi</button><button type="button" class="btn-option" data-period="all" aria-pressed="false">Tutto</button></div><div class="analytics-controls analytics-metrics" id="analisi-metric" aria-label="Indicatore"><button type="button" class="btn-option active" data-metric="intestino" aria-pressed="true">Intestino</button><button type="button" class="btn-option" data-metric="sonno" aria-pressed="false">Sonno</button><button type="button" class="btn-option" data-metric="gym" aria-pressed="false">Palestra</button><button type="button" class="btn-option" data-metric="peso" aria-pressed="false">Peso</button><button type="button" class="btn-option" data-metric="ciclo" aria-pressed="false">Ciclo</button></div><div id="analisi-body" aria-live="polite"></div></div>';
         section.querySelectorAll('[data-period],[data-metric]').forEach(b=>b.addEventListener('click',()=>{
-            b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
-            if(b.dataset.period)analyticsPeriod=b.dataset.period;else analyticsMetric=b.dataset.metric;renderAnalisi();
+            b.parentElement.querySelectorAll('button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});
+            if(b.dataset.period)analyticsPeriod=b.dataset.period;else analyticsMetric=b.dataset.metric;
+            renderAnalisi();
         }));
     }
     async function caricaAnalisi(){
@@ -3084,46 +3130,190 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         }catch(e){analyticsError=true;console.error('Analisi non disponibile',e);}
         finally{analyticsLoading=false;renderAnalisi();}
     }
-    const aNum=v=>v==null||v===''?null:Number(v);
-    const average=values=>{const n=values.filter(v=>v!==null&&Number.isFinite(v));return n.length?(n.reduce((a,b)=>a+b,0)/n.length).toLocaleString('it-IT',{maximumFractionDigits:1})+' (n='+n.length+')':'—';};
+    // Numeri e aggregazioni: null significa "non registrato", mai zero.
+    const aNum=v=>v==null||v===''?null:(Number.isFinite(Number(v))?Number(v):null);
+    const aValid=values=>values.filter(v=>v!==null&&Number.isFinite(v));
+    const aMean=values=>{const n=aValid(values);return n.length?n.reduce((a,b)=>a+b,0)/n.length:null;};
+    const aFmt=(v,d=1)=>v==null?'—':Number(v).toLocaleString('it-IT',{maximumFractionDigits:d});
+    const aPct=(n,d)=>d?Math.round(n/d*100):null;
+    const aBloat=r=>{let m=String(r.gonfiore||'').trim().match(/^(\d+)\s*[-–]\s*(\d+)$/);return m?(Number(m[1])+Number(m[2]))/2:null};
+    const aSleep=r=>/^[1-5]$/.test(String(r.sonno))?Number(r.sonno):null;
+    const aContext=r=>['Ufficio','Smart','Libero'].includes(r.diario_meta?.contesto)?r.diario_meta.contesto:null;
+    const aBowel=rr=>{const n=rr.filter(r=>['Sì','No'].includes(r.evacuazione));return {n:n.length,yes:n.filter(r=>r.evacuazione==='Sì').length};};
+    const aTrain=rr=>{const n=rr.filter(r=>typeof r.allenamento==='string'&&r.allenamento.trim());const yes=n.filter(r=>/^Sì/i.test(r.allenamento));const pt=yes.filter(r=>/\bPT\b/i.test(r.allenamento)).length;const auto=yes.filter(r=>/Autonom/i.test(r.allenamento)&&!/\bPT\b/i.test(r.allenamento)).length;return {n:n.length,yes:yes.length,pt,auto,other:yes.length-pt-auto};};
+    const aClock=v=>{const m=String(v||'').match(/^(\d{2}):(\d{2})(?::\d{2})?$/);return m&&+m[1]<24&&+m[2]<60?+m[1]*60 + +m[2]:null;};
+    const aTime=v=>v==null?'—':String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.round(v%60)).padStart(2,'0');
+    function aPeriodGroups(rows,period){
+        // Monthly only for the full historical view, to keep mobile charts legible.
+        const monthly=period==='all'&&rows.length&&Math.round((parseISODate(rows.at(-1).data)-parseISODate(rows[0].data))/86400000)>84;
+        const map=new Map();
+        for(const r of rows){
+            const key=monthly?r.data.slice(0,7)+'-01':formatLocalISO(mondayOf(parseISODate(r.data)));
+            if(!map.has(key))map.set(key,[]);
+            map.get(key).push(r);
+        }
+        const groups=[...map].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,rr])=>({key:k,label:monthly?parseISODate(k).toLocaleDateString('it-IT',{month:'short',year:'2-digit'}):formatDataBreve(k),rows:rr}));
+        return {groups,monthly,unit:monthly?'mese':'settimana',plural:monthly?'mesi':'settimane'};
+    }
+    function aGroupedLabels(rows,key,labels){return labels.map(label=>({label,rows:rows.filter(r=>key(r)===label)}));}
+    const aTable=(heads,items)=>'<div class="analytics-scroll"><table class="analytics-table"><thead><tr>'+heads.map(h=>'<th scope="col">'+escapeHtml(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map(r=>'<tr>'+r.map(v=>'<td>'+escapeHtml(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+    const aDetails=(heads,items)=>items.length?'<details class="analytics-detail"><summary>Vedi i dati del grafico</summary>'+aTable(heads,items)+'</details>':'';
+    const aEmpty=(title,body)=>'<div class="analytics-empty"><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(body)+'</p></div>';
+    function aStats(items){return '<div class="analisi-summary">'+items.map(([v,label])=>'<div class="analisi-stat"><strong>'+escapeHtml(v)+'</strong><small>'+escapeHtml(label)+'</small></div>').join('')+'</div>';}
+    function aDataset(label,data,color,extra={}){
+        return {label,data,backgroundColor:color,borderColor:color,borderWidth:1,borderRadius:5,maxBarThickness:34,...extra};
+    }
+    // Directly labelled comparison bars: no hover required on a phone.
+    function aCompare(title,subtitle,items,{max=100,unit='',fmt=v=>aFmt(v),detailHeads=['Gruppo','Valore','Dati'],detailRows=[]}={}){
+        if(!items.some(x=>x.value!==null))return aEmpty(title,'Non ci sono ancora dati in questo periodo.');
+        const inner=items.map(x=>{
+            const v=x.value, width=v===null?0:Math.min(100,Math.max(0,v/max*100));
+            return '<div class="a-compare-row"><div class="a-compare-label"><span>'+escapeHtml(x.label)+'</span><strong>'+escapeHtml(v===null?'—':fmt(v)+unit)+'</strong></div><div class="a-compare-track" role="img" aria-label="'+escapeHtml(x.label+': '+(v===null?'nessun dato':fmt(v)+unit))+'">'+(v===null?'<span class="a-no-data">Non registrato</span>':'<span class="a-compare-fill" style="--pct:'+width+'%;--bar-color:'+(x.color||AC.sage)+'"></span>')+'</div><small>'+escapeHtml(x.note||'')+'</small></div>';
+        }).join('');
+        return '<section class="analytics-chart-card"><h3>'+escapeHtml(title)+'</h3><p class="analytics-subtitle">'+escapeHtml(subtitle)+'</p><div class="a-compare">'+inner+'</div>'+aDetails(detailHeads,detailRows)+'</section>';
+    }
+    function aChart(specs,title,subtitle,labels,datasets,options={},detailHeads=[],detailRows=[]){
+        if(!labels.length||!datasets.some(ds=>ds.data.some(v=>v!==null&&v!==undefined)))return aEmpty(title,'Non ci sono ancora dati in questo periodo.');
+        const id='analytics-chart-'+specs.length;
+        specs.push({id,title,labels,datasets,options,detailHeads,detailRows});
+        const isLine=options.type==='line';
+        return '<section class="analytics-chart-card"><h3>'+escapeHtml(title)+'</h3><p class="analytics-subtitle">'+escapeHtml(subtitle)+'</p><div class="analytics-chart-wrap'+(isLine?' a-line':'')+'"><canvas id="'+id+'" role="img" aria-label="'+escapeHtml(title)+'"></canvas></div><div id="'+id+'-fallback" class="analytics-chart-fallback" hidden>'+aTable(detailHeads,detailRows)+'</div>'+aDetails(detailHeads,detailRows)+'</section>';
+    }
+    function buildAnalisi(rows,period,metric,today,confirmedStarts){
+        const specs=[], count=rows.length;
+        const {groups,monthly,unit,plural}=aPeriodGroups(rows,period);
+        const freq=aBowel(rows), exercise=aTrain(rows), bloat=aValid(rows.map(aBloat)), sleep=aValid(rows.map(aSleep)), weights=aValid(rows.map(r=>aNum(r.peso)));
+        const spanDays=period==='all'?(count?Math.round((parseISODate(today)-parseISODate(rows[0].data))/86400000)+1:0):Number(period);
+        const start=period==='all'?(count?rows[0].data:today):formatLocalISO(addDays(parseISODate(today),1-Number(period)));
+        const timeLabel=monthly?'medie mensili':'medie settimanali';
+        const coverage='<div class="analytics-coverage"><span>'+escapeHtml(formatDataBreve(start)+' – '+formatDataBreve(today))+'</span><strong>'+count+' giornate registrate'+(spanDays?' su '+spanDays:'')+'</strong></div>';
+        if(!count)return {html:coverage+aEmpty('Nessuna registrazione nel periodo','Seleziona un periodo più ampio per consultare lo storico.'),specs};
+        let html=coverage;
+        const notePeriods=monthly?'Sono mostrati solo i mesi con almeno una risposta.':'Sono mostrate solo le settimane con almeno una risposta.';
+        function trend(title,subtitle,fn,scale,unitLabel,color=AC.sage,decimals=1){
+            const points=groups.map(g=>({label:g.label,values:aValid(g.rows.map(fn))})).filter(g=>g.values.length>0);
+            const data=points.map(g=>aMean(g.values));
+            const ds=aDataset(title,data,color,{fill:false,borderWidth:2.5,tension:0,pointRadius:4,pointHoverRadius:6,pointBackgroundColor:color});
+            return aChart(specs,title,subtitle+' '+notePeriods,points.map(g=>g.label),[ds],
+                {type:'line',min:scale.min,max:scale.max,tickSuffix:scale.suffix||'',decimals,tooltipValues:points.map((g,i)=>[aFmt(data[i],decimals)+' '+unitLabel+' · '+g.values.length+' rilevazioni'])},
+                [unit,'Media '+unitLabel,'Rilevazioni'],points.map((g,i)=>[g.label,aFmt(data[i],decimals),g.values.length]));
+        }
+        function bowelCompare(title,sub,grouped){
+            const items=grouped.map(g=>{const f=aBowel(g.rows);return {label:g.label,value:aPct(f.yes,f.n),note:f.n?f.yes+' sì su '+f.n+' risposte':'Nessuna risposta',color:AC.sage};});
+            return aCompare(title,sub,items,{unit:'%',fmt:v=>aFmt(v,0),detailHeads:['Gruppo','Sì','Risposte','%'],detailRows:grouped.map(g=>{const f=aBowel(g.rows);return [g.label,f.yes,f.n,f.n?aPct(f.yes,f.n)+'%':'—'];})});
+        }
+        if(metric==='intestino'){
+            html+=aStats([[freq.n?aPct(freq.yes,freq.n)+'%':'—',freq.yes+' sì su '+freq.n+' risposte'],[bloat.length?aFmt(aMean(bloat))+'/10':'—','Gonfiore medio · '+bloat.length+' rilevazioni']]);
+            const weekly=groups.map(g=>({label:g.label,...aBowel(g.rows)})).filter(g=>g.n>0);
+            const yes=weekly.map(g=>aPct(g.yes,g.n));
+            const no=weekly.map(g=>100-aPct(g.yes,g.n));
+            html+=aChart(specs,'Regolarità intestinale','Percentuale delle risposte Sì / No per '+unit+'. '+notePeriods,weekly.map(g=>g.label),[
+                aDataset('Sì',yes,AC.sage,{stack:'evac',borderRadius:3}),aDataset('No',no,AC.gray,{stack:'evac',borderRadius:3})
+            ],{stacked:true,min:0,max:100,tickSuffix:'%',tooltipValues:weekly.map(g=>[g.yes+' sì su '+g.n+' risposte',(g.n-g.yes)+' no su '+g.n+' risposte'])},
+                [unit,'Sì','No','Risposte'],weekly.map(g=>[g.label,g.yes,g.n-g.yes,g.n]));
+            html+=trend('Gonfiore nel tempo','Intensità media (0–10), '+timeLabel+'. Le fasce sono rappresentate dal loro punto medio.',aBloat,{min:0,max:10},'/10',AC.sand);
+            const days=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+            const weekdays=aGroupedLabels(rows,r=>days[(parseISODate(r.data).getDay()+6)%7],days);
+            html+=bowelCompare('Evacuazione per giorno della settimana','Confronto basato sul giorno di calendario, non sul luogo di lavoro.',weekdays);
+            const ctx=aGroupedLabels(rows,aContext,['Ufficio','Smart','Libero']);
+            const nctx=ctx.reduce((s,g)=>s+g.rows.length,0);
+            const answeredCtx=ctx.filter(g=>aBowel(g.rows).n>0);
+            if(answeredCtx.length>=2)html+=bowelCompare('Ufficio, Smart e tempo libero','Solo giornate con contesto registrato. '+nctx+' su '+count+' giornate classificate.',ctx);
+            else html+=aEmpty('Ufficio e Smart',nctx+' giornate con contesto registrato su '+count+'. Il confronto comparirà quando saranno disponibili risposte in almeno due contesti.');
+            const bs=rows.filter(r=>/^T[1-7]$/.test(r.bristol||''));
+            if(bs.length){
+                const types=Array.from({length:7},(_,i)=>'T'+(i+1)),counts=types.map(t=>bs.filter(r=>r.bristol===t).length);
+                html+=aCompare('Distribuzione Bristol',bs.length+' risposte sulla scala Bristol.',types.map((t,i)=>({label:'Tipo '+(i+1),value:counts[i],note:aPct(counts[i],bs.length)+'% delle risposte',color:AC.blue})),{max:Math.max(...counts,1),fmt:v=>aFmt(v,0),unit:'',detailHeads:['Tipo','Risposte','%'],detailRows:types.map((t,i)=>[t,counts[i],aPct(counts[i],bs.length)+'%'])});
+            }else html+=aEmpty('Distribuzione Bristol','Nessuna scala Bristol registrata nel periodo.');
+            const times=rows.map(r=>({date:r.data,time:r.evacuazione==='Sì'?aClock(r.diario_meta?.ora_evacuazione):null,context:aContext(r)})).filter(r=>r.time!==null);
+            if(times.length>=2){
+                html+=aChart(specs,'Orario di evacuazione','Solo giornate con ora registrata.',times.map(r=>formatDataBreve(r.date)),[
+                    aDataset('Ora',times.map(r=>r.time),AC.violet,{fill:false,showLine:false,pointRadius:5})
+                ],{type:'line',min:0,max:1440,timeAxis:true,tooltipValues:times.map(r=>[aTime(r.time)+(r.context?' · '+r.context:'')])},['Data','Ora','Contesto'],times.map(r=>[formatDataBreve(r.date),aTime(r.time),r.context||'—']));
+            }else html+=aEmpty('Orario di evacuazione',times.length?'Prima registrazione: '+formatDataBreve(times[0].date)+' alle '+aTime(times[0].time)+'. Il grafico comparirà dalla seconda.':'Non ci sono ancora orari nel periodo.');
+        }else if(metric==='sonno'){
+            const legacy=rows.filter(r=>['Scarso','Sufficiente','Buono'].includes(r.sonno));
+            html+=aStats([[legacy.length+sleep.length,'Risposte sul sonno'],[sleep.length?aFmt(aMean(sleep))+'/5':'—','Scala nuova · '+sleep.length+' risposte']]);
+            if(legacy.length){
+                const cats=['Scarso','Sufficiente','Buono'];
+                const gg=groups.map(g=>({label:g.label,rows:g.rows.filter(r=>cats.includes(r.sonno))})).filter(g=>g.rows.length);
+                const counts=gg.map(g=>cats.map(c=>g.rows.filter(r=>r.sonno===c).length));
+                html+=aChart(specs,'Sonno · scala precedente','Distribuzione delle risposte per '+unit+' (Scarso, Sufficiente, Buono).',gg.map(g=>g.label),cats.map((c,i)=>aDataset(c,counts.map(a=>a[i]),[AC.sand,AC.gray,AC.sage][i],{stack:'sleep',borderRadius:3})),
+                    {stacked:true,min:0,integer:true,tooltipValues:counts.map((a,i)=>a.map(n=>n+' su '+gg[i].rows.length+' risposte'))},
+                    [unit,...cats],gg.map((g,i)=>[g.label,...counts[i]]));
+            }
+            if(sleep.length)html+=trend('Sonno · scala da 1 a 5','Qualità media del sonno registrata con il nuovo selettore.',aSleep,{min:1,max:5},'/5',AC.blue);
+            else html+=aEmpty('Nuova scala del sonno','Le risposte a 5 livelli compariranno qui quando saranno registrate. La scala precedente resta separata.');
+            const sleepCtx=aGroupedLabels(rows,aContext,['Ufficio','Smart','Libero']);
+            if(sleepCtx.filter(g=>aValid(g.rows.map(aSleep)).length).length>=2)html+=aCompare('Sonno per contesto','Media delle risposte su scala 1–5.',sleepCtx.map(g=>({label:g.label,value:aMean(g.rows.map(aSleep)),note:aValid(g.rows.map(aSleep)).length+' risposte',color:AC.blue})),{max:5,unit:'/5'});
+        }else if(metric==='gym'){
+            html+=aStats([[exercise.yes,'Allenamenti registrati'],[exercise.pt+'/'+exercise.auto,'Con PT / autonomi']]);
+            const gg=groups.map(g=>({label:g.label,...aTrain(g.rows)})).filter(g=>g.n>0);
+            const ds=[aDataset('Con PT',gg.map(g=>g.pt),AC.red,{stack:'gym'}),aDataset('Autonomo',gg.map(g=>g.auto),AC.sage,{stack:'gym'})];
+            if(gg.some(g=>g.other))ds.push(aDataset('Altro',gg.map(g=>g.other),AC.gray,{stack:'gym'}));
+            html+=aChart(specs,'Allenamenti nel tempo','Sedute registrate per '+unit+'; i periodi senza risposta non sono conteggiati.',gg.map(g=>g.label),ds,{stacked:true,min:0,integer:true,tooltipValues:gg.map(g=>[g.pt+' PT · '+g.n+' giorni con risposta',g.auto+' autonomi · '+g.n+' giorni con risposta',g.other+' altri'])},[unit,'PT','Autonomi','Totale','Giorni con risposta'],gg.map(g=>[g.label,g.pt,g.auto,g.yes,g.n]));
+            const days=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+            html+=aCompare('Allenamenti per giorno','Percentuale dei giorni con allenamento fra quelli con risposta.',aGroupedLabels(rows,r=>days[(parseISODate(r.data).getDay()+6)%7],days).map(g=>{const a=aTrain(g.rows);return {label:g.label,value:aPct(a.yes,a.n),note:a.n?a.yes+' allenamenti su '+a.n+' risposte':'Nessuna risposta',color:AC.sage}}),{unit:'%',fmt:v=>aFmt(v,0)});
+        }else if(metric==='peso'){
+            html+=aStats([[weights.length,'Misure nel periodo'],[weights.length?aFmt(aMean(weights),2)+' kg':'—','Media delle misure']]);
+            html+=trend('Peso nel tempo','Andamento delle '+timeLabel+'. Ogni punto è una media di misure registrate, non una stima dei giorni mancanti.',r=>aNum(r.peso),{},'kg',AC.red,2);
+            html+='<p class="analytics-note">Per le singole misure, consulta anche il grafico storico qui sotto.</p>';
+        }else{
+            const phases=['Mestruale','Follicolare','Ovulazione stimata','Luteale stimata'];
+            const lookup=r=>phaseForDate(r.data,confirmedStarts);
+            const grouped=aGroupedLabels(rows,lookup,phases);
+            const nphase=grouped.reduce((n,g)=>n+g.rows.length,0);
+            html+=aStats([[nphase+'/'+count,'Giornate con fase stimata'],[confirmedStarts.length,'Inizi del ciclo registrati']]);
+            if(!nphase)html+=aEmpty('Confronto per fase','Nessuna fase attribuibile in questo periodo. Registra le date effettive di inizio ciclo nel Diario.');
+            else{
+                html+=bowelCompare('Evacuazione per fase','Soltanto le giornate attribuibili a una fase stimata.',grouped);
+                html+=aCompare('Gonfiore per fase','Media delle fasce di gonfiore (0–10).',grouped.map(g=>({label:g.label,value:aMean(g.rows.map(aBloat)),note:aValid(g.rows.map(aBloat)).length+' rilevazioni',color:AC.sand})),{max:10,unit:'/10'});
+                html+=aCompare('Allenamenti per fase','Percentuale sui giorni con una risposta sull’allenamento.',grouped.map(g=>{const a=aTrain(g.rows);return {label:g.label,value:aPct(a.yes,a.n),note:a.n?a.yes+' su '+a.n+' risposte':'Nessuna risposta',color:AC.sage};}),{unit:'%',fmt:v=>aFmt(v,0)});
+                const pw=grouped.map(g=>({label:g.label,values:aValid(g.rows.map(r=>aNum(r.peso)))})).filter(g=>g.values.length);
+                html+=aChart(specs,'Peso medio per fase','Solo misure presenti; campioni piccoli possono oscillare molto.',pw.map(g=>g.label),[aDataset('Peso medio (kg)',pw.map(g=>aMean(g.values)),AC.blue,{showLine:false,pointRadius:6})],{type:'line',decimals:2,tooltipValues:pw.map(g=>[aFmt(aMean(g.values),2)+' kg · '+g.values.length+' misure'])},['Fase','Media kg','Misure'],pw.map(g=>[g.label,aFmt(aMean(g.values),2),g.values.length]));
+            }
+            html+='<p class="analytics-note">Fasi stimate dai soli inizi effettivamente registrati. Le giornate non attribuibili restano escluse; i confronti descrivono lo storico senza dimostrare un rapporto causa-effetto.</p>';
+        }
+        return {html,specs};
+    }
+    function syncAnalyticsExtras(){
+        const weight=document.querySelector('[data-analytics-extra="weight"]');
+        if(weight)weight.hidden=analyticsMetric!=='peso';
+    }
+    function destroyAnalyticsCharts(){analyticsCharts.forEach(c=>{try{c.destroy();}catch(e){}});analyticsCharts=[];}
+    function mountAnalyticsCharts(specs,revision){
+        if(revision!==analyticsRevision||!document.getElementById('ux-analisi')?.classList.contains('active'))return;
+        specs.forEach(spec=>{
+            const cv=document.getElementById(spec.id),fallback=document.getElementById(spec.id+'-fallback');
+            if(!cv)return;
+            try{
+                if(typeof Chart!=='function')throw new Error('Chart non disponibile');
+                const o=spec.options;
+                const y={grid:{color:AC.grid},ticks:{color:AC.ink,font:{size:11},...(o.integer?{precision:0}:{}),callback:o.timeAxis?v=>v===1440?'24:00':aTime(v):v=>aFmt(v)+(o.tickSuffix||'')},stacked:!!o.stacked};
+                if(o.min!==undefined)y.min=o.min;
+                if(o.max!==undefined)y.max=o.max;
+                if(o.timeAxis)y.ticks.stepSize=240;
+                const c=new Chart(cv.getContext('2d'),{type:o.type||'bar',data:{labels:spec.labels,datasets:spec.datasets},options:{
+                    responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+                    plugins:{legend:{display:spec.datasets.length>1,position:'bottom',labels:{color:AC.ink,boxWidth:10,boxHeight:10,font:{size:11},padding:10}},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+(o.tooltipValues?.[ctx.dataIndex]?.[ctx.datasetIndex]??aFmt(ctx.parsed.y,o.decimals??1))}}},
+                    scales:{x:{grid:{display:false},ticks:{color:AC.ink,maxRotation:0,autoSkip:true,maxTicksLimit:spec.labels.length>8?7:spec.labels.length,font:{size:10}},stacked:!!o.stacked},y}
+                }});
+                analyticsCharts.push(c);
+            }catch(e){console.warn('Grafico non disponibile',e);cv.parentElement.hidden=true;if(fallback)fallback.hidden=false;}
+        });
+    }
     function renderAnalisi(){
         const box=document.getElementById('analisi-body');if(!box)return;
+        destroyAnalyticsCharts();
+        const revision=++analyticsRevision;
+        syncAnalyticsExtras();
         if(analyticsError){box.textContent='Impossibile leggere lo storico. Riprova aprendo Analisi.';return;}
         if(!analyticsRows){box.textContent='Caricamento dello storico…';return;}
         const today=getDataOggi(),start=analyticsPeriod==='all'?'0000-00-00':formatLocalISO(addDays(parseISODate(today),1-Number(analyticsPeriod)));
-        const rows=analyticsRows.filter(r=>r.data>=start&&r.data<=today);
-        const context=r=>r.diario_meta?.contesto||'Non registrato';
-        const sleep=r=>/^[1-5]$/.test(String(r.sonno))?Number(r.sonno):null;
-        const bloat=r=>{let m=String(r.gonfiore||'').match(/^(\d+)\s*[-–]\s*(\d+)$/);return m?(Number(m[1])+Number(m[2]))/2:null};
-        const bowel=rr=>{const n=rr.filter(r=>['Sì','No'].includes(r.evacuazione));return n.length?n.filter(r=>r.evacuazione==='Sì').length+'/'+n.length:'—';};
-        const train=rr=>{const n=rr.filter(r=>!!r.allenamento);return n.length?n.filter(r=>/^Sì/.test(r.allenamento)).length+'/'+n.length:'—';};
-        const group=(key)=>Object.entries(rows.reduce((acc,r)=>{const k=key(r);(acc[k]??=[]).push(r);return acc},Object.create(null)));
-        const esc=escapeHtml;
-        const table=(heads,items)=>'<div class="analytics-scroll"><table class="analytics-table"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-        let html='<div class="analisi-summary"><div class="analisi-stat"><strong>'+rows.length+'</strong><small>giorni registrati</small></div><div class="analisi-stat"><strong>'+bowel(rows)+'</strong><small>evacuazione sì / risposte</small></div></div>';
-        if(analyticsMetric==='intestino'){
-            html+=table(['Contesto','Giorni','Evacuazione','Gonfiore medio'],group(context).map(([k,rr])=>[k,rr.length,bowel(rr),average(rr.map(bloat))]));
-            const times=rows.filter(r=>r.evacuazione==='Sì'&&r.diario_meta?.ora_evacuazione);
-            html+='<p class="analytics-note">Orari registrati: '+times.length+'. I giorni senza contesto restano non classificati.</p>';
-            if(times.length)html+=table(['Data','Contesto','Ora'],times.slice(-10).reverse().map(r=>[formatDataBreve(r.data),context(r),r.diario_meta.ora_evacuazione]));
-            const t=rows.filter(r=>/^T[1-7]$/.test(r.bristol||''));
-            html+=table(['Bristol','Registrazioni'],[1,2,3,4,5,6,7].map(n=>['T'+n,t.filter(r=>r.bristol==='T'+n).length]));
-        }else if(analyticsMetric==='sonno'){
-            html+=table(['Contesto','Giorni','Sonno 1–5','Allenamenti'],group(context).map(([k,rr])=>[k,rr.length,average(rr.map(sleep)),train(rr)]));
-            let old=rows.filter(r=>['Scarso','Sufficiente','Buono'].includes(r.sonno));
-            if(old.length)html+=table(['Scala precedente','Giorni'],['Scarso','Sufficiente','Buono'].map(v=>[v,old.filter(r=>r.sonno===v).length]));
-            html+='<p class="analytics-note">Le vecchie categorie non vengono convertite in punteggi per le analisi.</p>';
-        }else if(analyticsMetric==='gym'){
-            html+=table(['Settimana dal','Allenamenti','Con PT','Autonomi'],group(r=>formatLocalISO(mondayOf(parseISODate(r.data)))).map(([k,rr])=>[formatDataBreve(k),train(rr),rr.filter(r=>/PT/.test(r.allenamento||'')).length,rr.filter(r=>/Autonomo/.test(r.allenamento||'')).length]));
-            html+='<p class="analytics-note">Allenamenti registrati / giorni con risposta. Nessun obiettivo di frequenza imposto.</p>';
-        }else if(analyticsMetric==='peso'){
-            html+=table(['Settimana dal','Peso medio kg','Misure'],group(r=>formatLocalISO(mondayOf(parseISODate(r.data)))).map(([k,rr])=>[formatDataBreve(k),average(rr.map(r=>aNum(r.peso))),rr.filter(r=>r.peso!=null).length]));
-            html+='<p class="analytics-note">Il grafico dello storico è qui sotto. Nessun valore mancante viene interpolato.</p>';
-        }else{
-            html+=table(['Fase stimata','Giorni','Allenamenti','Peso medio kg','Gonfiore'],group(r=>phaseForDate(r.data)).map(([k,rr])=>[k,rr.length,train(rr),average(rr.map(r=>aNum(r.peso))),average(rr.map(bloat))]));
-            html+='<p class="analytics-note">Le fasi sono stime basate solo sulle date effettive registrate. Dopo 29 giorni senza un nuovo inizio la fase non è attribuibile. Le medie descrivono i dati, non dimostrano causalità.</p>';
-        }
-        box.innerHTML=html;
+        const rows=analyticsRows.filter(r=>r.data>=start&&r.data<=today).sort((a,b)=>a.data.localeCompare(b.data));
+        const result=buildAnalisi(rows,analyticsPeriod,analyticsMetric,today,cycleStarts);
+        box.innerHTML=result.html;
+        requestAnimationFrame(()=>mountAnalyticsCharts(result.specs,revision));
     }
 
     // ---- SALVATAGGIO CLOUD ----
