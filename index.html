@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>LUUUZ</title>
+    <title>Diario personale</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -466,13 +466,13 @@
   --bl-bg: #090A0B; --bl-card: #151719; --bl-card-2: #151719; --bl-sunk: #101213;
   --bl-line: #353739; --bl-line-2: #45484A;
   --bl-text: #F5F4F1; --bl-title: #FFFFFF; --bl-muted: #AAA9A6; --bl-soft: #C9C7C2;
-  --bl-red: #E5483F; --bl-red-2: #E5483F; --bl-red-bg: #351C1B; --bl-red-active: #351C1B;
-  --bl-rose: #E8B08B; --bl-rose-l: #E8B08B; --bl-ok: #83958F; --bl-warn: #E9C46A; --bl-over: #FF7A8A;
+  --bl-red: var(--palette-action); --bl-red-2: var(--palette-action); --bl-red-bg: var(--palette-action-bg); --bl-red-active: var(--palette-action-bg);
+  --bl-rose: var(--palette-secondary); --bl-rose-l: var(--palette-secondary); --bl-ok: #83958F; --bl-warn: #E9C46A; --bl-over: #FF7A8A;
   --primary: var(--bl-title); --accent: var(--bl-red); --pink: var(--bl-red);
   --bg: var(--bl-bg); --card-bg: var(--bl-card); --border: var(--bl-line);
   --text: var(--bl-text); --text-muted: var(--bl-muted);
   --navy: #1B1D1F; --navy-2: #45484A; --navy-soft: #C9C7C2;
-  --senape: #E5483F; --senape-l: #E8B08B; --senape-p: #3A2026; --senape-d: #FFFFFF; --senape-m: #E8B08B;
+  --senape: var(--palette-action); --senape-l: var(--palette-secondary); --senape-p: var(--palette-action-bg); --senape-d: #FFFFFF; --senape-m: var(--palette-secondary);
 }
 html { background: var(--bl-bg); }
 body { color: var(--bl-text); -webkit-font-smoothing: antialiased; }
@@ -523,15 +523,15 @@ label.check-item input[type="checkbox"] { accent-color: var(--bl-red); }
 .btn-option, #ux-oggi .button-group .btn-option { background: var(--bl-card-2); color: #C9C7C2; border: 1px solid var(--bl-line-2); }
 .btn-option:hover { border-color: var(--bl-red); color: #FFFFFF; }
 
-.stepper-btn { background: #1B1D1F; border-color: #B83A33; color: #FFFFFF; }
+.stepper-btn { background: #1B1D1F; border-color: var(--palette-action-line); color: #FFFFFF; }
 .stepper-value, .stepper-label { color: var(--bl-text); }
-.counter-note, .counter-note.val-green, .counter-note.val-yellow, .counter-note.val-red { background: #2B1110; color: #E8B08B; border: 1px solid #5A2622; }
+.counter-note, .counter-note.val-green, .counter-note.val-yellow, .counter-note.val-red { background: #2B1110; color: var(--palette-secondary); border: 1px solid #5A2622; }
 .counter-note:empty { display: none; }
 .quick-checkin-label { color: var(--bl-soft); }
 .quick-checkin-row { border-bottom-color: var(--bl-line); }
 .description-text { background: #1F1A19; border-left-color: var(--bl-red); color: #DDDDDD; }
 textarea, input, select, .cycle-input-row input[type="date"] { color-scheme: dark; background: var(--bl-sunk); color: #FFFFFF; border: 1px solid var(--bl-line-2); }
-textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px #E5483F26; outline: none; }
+textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--palette-action) 15%, transparent); outline: none; }
 .weight-stepper { background: var(--bl-sunk); border: 1px solid var(--bl-line); }
 .weight-stepper button { background: var(--bl-card-2); color: var(--bl-title); box-shadow: none; border: 1px solid var(--bl-line-2); }
 .weight-stepper-value { color: var(--bl-title); }
@@ -587,7 +587,7 @@ textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px
 #auth-error { color: #F08B99; }
 .action-bar { background: #101213E8; border-top-color: var(--bl-line); }
 .btn-action { background: #1F2224; color: #FFFFFF; }
-.btn-cloud { background: #E5483F; }
+.btn-cloud { background: var(--palette-action); }
 
 /* Card richiudibili compatte */
 .meal-card-collapsible.is-collapsed, .card-toggle.is-collapsed { padding-top: 14px !important; padding-bottom: 14px !important; }
@@ -596,18 +596,18 @@ textarea:focus, input:focus { border-color: var(--bl-red); box-shadow: 0 0 0 3px
 .card-toggle.is-collapsed .toggle-body { display: none; }
 .card-toggle .toggle-status { font-weight: 600; }
 .card-toggle .card-meta { display: none; }
-#ux-oggi .check-item .badge-max { color: #E8A37A; }
+#ux-oggi .check-item .badge-max { color: var(--palette-secondary); }
 
 #riepilogo-list { color: var(--bl-text); }
 .range-btn { white-space: nowrap; }
 
 .meal-card-collapsible .meal-chevron { font-size: .9rem; }
 .meal-card-collapsible .meal-status { margin-left: auto; }
-.cycle-details summary { display: none; }
+.cycle-details summary { display: list-item; color: #e5e0d8; }
 .cycle-details { margin-top: 12px; }
 
 /* Titolo CAMBIA TUTTO */
-.ct-title { background: #E5483F; border-radius: 16px; padding: 16px 18px 14px; margin: 0 0 4px;
+.ct-title { background: var(--palette-action); border-radius: 16px; padding: 16px 18px 14px; margin: 0 0 4px;
   font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 700;
   font-size: 2.35rem; line-height: .95; letter-spacing: .01em; }
 .ct-title > span { display: block; }
@@ -646,37 +646,37 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 .liv-box { background: #2B1110 !important; border: 1px solid #5A2622 !important; }
 .liv-bar { background: rgba(255,255,255,.22); }
 .liv-bar > div { background: #FFFFFF; }
-.barra > div, .prot-track .today-macro-fill { background: #E5483F; }
+.barra > div, .prot-track .today-macro-fill { background: var(--palette-action); }
 .prot-track .today-macro-fill.ok { background: #83958F; }
 /* selezioni e bottoni */
 #ux-oggi .check-item { background: transparent; border-color: #353739 !important; }
-#ux-oggi .check-item:has(input:checked) { background: #351C1B; border-color: #E5483F !important; }
-#ux-oggi .check-item:has(input:checked):after { background: #E5483F; border-color: #E5483F; color: #090A0B; }
-.btn-option.active { background: #351C1B; border-color: #E5483F; color: #E5483F; box-shadow: none; }
-.meal-card-collapsible .meal-confirm, .btn-sorpresa, .add-row button, .btn-save-period { background: #E5483F; color: #090A0B; font-weight: 800; }
+#ux-oggi .check-item:has(input:checked) { background: var(--palette-action-bg); border-color: var(--palette-action) !important; }
+#ux-oggi .check-item:has(input:checked):after { background: var(--palette-action); border-color: var(--palette-action); color: #090A0B; }
+.btn-option.active { background: var(--palette-action-bg); border-color: var(--palette-action); color: var(--palette-action); box-shadow: none; }
+.meal-card-collapsible .meal-confirm, .btn-sorpresa, .add-row button, .btn-save-period { background: var(--palette-action); color: #090A0B; font-weight: 800; }
 .meal-card-collapsible.is-complete .meal-status, .peso-stato.ok { color: #83958F; }
-.chip { background: #351C1B; color: #E5483F; }
+.chip { background: var(--palette-action-bg); color: var(--palette-action); }
 .chip.meno { background: rgba(53,55,57,.55); color: #AAA9A6; }
 .pallino.on { background: #83958F; color: #151719; }
-.pallino.oggi { border: 1.5px dashed #E5483F; color: #E5483F; }
-.peso-ico.on { background: #E5483F; color: #151719; }
+.pallino.oggi { border: 1.5px dashed var(--palette-action); color: var(--palette-action); }
+.peso-ico.on { background: var(--palette-action); color: #151719; }
 .ux-nav { background: rgba(21,23,25,.95); border-top-color: #353739; }
-.ux-tab.active { background: #351C1B; color: #E5483F; }
-.ux-tab-badge { background: #E5483F; }
-.cycle-days-badge { background: #351C1B; color: #E8B08B; }
-.phase-box.active { background: #E5483F; border-color: #E5483F; color: #090A0B; }
+.ux-tab.active { background: var(--palette-action-bg); color: var(--palette-action); }
+.ux-tab-badge { background: var(--palette-action); }
+.cycle-days-badge { background: var(--palette-action-bg); color: var(--palette-secondary); }
+.phase-box.active { background: var(--palette-action); border-color: var(--palette-action); color: #090A0B; }
 
-#toast { background: #E5483F; color: #090A0B; border: 0; font-weight: 600; }
+#toast { background: var(--palette-action); color: #090A0B; border: 0; font-weight: 600; }
 
 /* ===== Template e icone dalla proposta Figma ===== */
 .ico { width: 20px; height: 20px; display: block; }
 .overline { display: inline-block; color: #AAA9A6; font-size: .64rem; line-height: 1.2; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; text-decoration: overline; text-underline-offset: 2px; margin-bottom: 2px; }
-.overline-light { color: #E8B08B; margin-bottom: 8px; }
+.overline-light { color: var(--palette-secondary); margin-bottom: 8px; }
 .card-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-.metric-number { color: #E5483F; font: 700 1.6rem/1 "Inter Tight", "Inter", sans-serif; white-space: nowrap; }
+.metric-number { color: var(--palette-action); font: 700 1.6rem/1 "Inter Tight", "Inter", sans-serif; white-space: nowrap; }
 .metric-number small { color: #AAA9A6; font: 600 .72rem "Inter", sans-serif; }
 .today-macro-card .prot-track { margin-top: 13px; height: 7px; }
-.accent-num { color: #E5483F; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+.accent-num { color: var(--palette-action); font-size: .82rem; font-weight: 700; white-space: nowrap; }
 .accent-num.big { font: 700 1.45rem "Inter Tight", "Inter", sans-serif; }
 /* barra in basso */
 .ux-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; font-size: .68rem; }
@@ -689,11 +689,11 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 .today-weightline strong { font: 700 1.3rem "Inter Tight", "Inter", sans-serif; }
 /* striscia livello */
 .today-points-level { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .7rem; }
-.today-points-streak { display: grid; grid-template-columns: auto auto; column-gap: 3px; align-items: center; color: #E8B08B; }
+.today-points-streak { display: grid; grid-template-columns: auto auto; column-gap: 3px; align-items: center; color: var(--palette-secondary); }
 .today-points-streak .ico { width: 16px; height: 16px; grid-row: span 2; }
-.today-points-streak strong { font-size: .9rem; line-height: 1; color: #E8B08B; }
+.today-points-streak strong { font-size: .9rem; line-height: 1; color: var(--palette-secondary); }
 .today-points-streak span { grid-column: 2; font-size: .6rem; color: #AAA9A6; line-height: 1; }
-.today-points-gift .ico { width: 18px; height: 18px; color: #E5483F; }
+.today-points-gift .ico { width: 18px; height: 18px; color: var(--palette-action); }
 /* card pasto */
 .meal-text { display: flex; flex-direction: column; min-width: 0; }
 .meal-card-collapsible .meal-status { display: flex; align-items: center; gap: 7px; font-size: .68rem; font-weight: 700; color: #83958F; }
@@ -712,7 +712,7 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 .toggle-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .toggle-text .card-title { font-size: .92rem !important; }
 .card-toggle .toggle-status { margin: 1px 0 0; padding: 0; font-size: .68rem; color: #AAA9A6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.toggle-icon { color: #E5483F; flex: 0 0 auto; }
+.toggle-icon { color: var(--palette-action); flex: 0 0 auto; }
 .card-toggle .meal-chevron { color: #AAA9A6; margin-left: 0; }
 .card-toggle .meal-chevron .ico { width: 16px; height: 16px; }
 .card-toggle.is-collapsed .meal-chevron { transform: rotate(-90deg); }
@@ -726,19 +726,19 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 .livello .medaglia svg { width: 14px; height: 14px; }
 .medaglia svg { width: 18px; height: 18px; }
 .sorpresa-box, .sub-card { background: #151719; border: 1px solid #353739; border-radius: 16px; padding: 15px; margin-top: 10px; }
-.ico-tondo { width: 40px; height: 40px; border-radius: 12px; background: #351C1B; color: #E5483F; }
+.ico-tondo { width: 40px; height: 40px; border-radius: 12px; background: var(--palette-action-bg); color: var(--palette-action); }
 .ico-tondo .ico { width: 20px; height: 20px; }
 .sorpresa-tit { color: #F5F4F1; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
 .sub-card .settimana { margin-top: 14px; }
 .pallino { width: 30px; height: 30px; border: 1px solid #353739; background: transparent; color: #AAA9A6; font-size: .62rem; }
 .pallino .ico { width: 14px; height: 14px; stroke-width: 3; }
 .pallino.on { background: #83958F; border-color: #83958F; color: #151719; }
-.pallino.oggi { border: 1.5px dashed #E5483F; color: #E5483F; font-weight: 800; }
+.pallino.oggi { border: 1.5px dashed var(--palette-action); color: var(--palette-action); font-weight: 800; }
 .workout-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; margin-top: 13px; padding-top: 11px; border-top: 1px solid #353739; font-size: .74rem; color: #AAA9A6; }
 .workout-row small { font-size: .66rem; }
 .peso-ico { width: 26px; height: 26px; border-radius: 8px; background: #090A0B; color: #6E6F70; }
 .peso-ico .ico { width: 16px; height: 16px; }
-.peso-ico.on { background: #E5483F; color: #151719; }
+.peso-ico.on { background: var(--palette-action); color: #151719; }
 .section-title-row { display: flex; align-items: center; justify-content: space-between; margin: 18px 2px 8px; }
 .section-title-row .card-title { font-size: 1.1rem; }
 #sec-punti .section-subtitle { margin-left: 2px; }
@@ -756,7 +756,7 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; back
 body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important; }
 /* Fasi del ciclo: toccabili */
 .phase-box { cursor: pointer; }
-.phase-box.viewing:not(.active) { border-color: #E5483F; color: #F5F4F1; }
+.phase-box.viewing:not(.active) { border-color: var(--palette-action); color: #F5F4F1; }
 .cycle-hint { font-size: .72rem; color: #AAA9A6; margin: 8px 2px 2px; }
 #cycle-advice b { color: #F5F4F1; font-style: normal; }
 
@@ -765,11 +765,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .limiti-sett .limiti-tit { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: #AAA9A6; margin-right: 2px; }
 .limiti-sett .limite { font-size: .74rem; padding: 4px 9px; border-radius: 999px; background: #151719; border: 1px solid #353739; color: #C9C7C2; }
 .limiti-sett .limite strong { color: #F5F4F1; }
-.limiti-sett .limite.pieno { border-color: #E8B08B; }
-.limiti-sett .limite.oltre { border-color: #E5483F; background: #351C1B; }
-.limiti-sett .limite.oltre strong { color: #E5483F; }
-#sec-alcol.da-compilare { border-color: #E5483F !important; }
-#sec-alcol.da-compilare .toggle-status { color: #E5483F; font-weight: 700; }
+.limiti-sett .limite.pieno { border-color: var(--palette-secondary); }
+.limiti-sett .limite.oltre { border-color: var(--palette-action); background: var(--palette-action-bg); }
+.limiti-sett .limite.oltre strong { color: var(--palette-action); }
+#sec-alcol.da-compilare { border-color: var(--palette-action) !important; }
+#sec-alcol.da-compilare .toggle-status { color: var(--palette-action); font-weight: 700; }
 #sec-alcol .stepper-label { font-size: .85rem; }
 .smoke-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; }
 #sec-sigarette .stepper-label { font-size: .85rem; }
@@ -777,7 +777,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .misure-stato { font-size: .85rem; margin: 6px 0 8px; }
 .misure-stato.calo { color: #7BD389; font-weight: 600; }
 .misure-lista { font-size: .78rem; color: #AAA9A6; display: grid; gap: 3px; margin-bottom: 8px; }
-.misure-form summary { cursor: pointer; font-size: .85rem; color: #E5483F; margin: 4px 0; }
+.misure-form summary { cursor: pointer; font-size: .85rem; color: var(--palette-action); margin: 4px 0; }
 .misure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
 .misure-grid label { display: grid; gap: 4px; font-size: .75rem; color: #AAA9A6; }
 .misure-grid input { background: #151719; border: 1px solid #353739; border-radius: 9px; color: #F5F4F1; padding: 8px; font: inherit; font-size: .9rem; }
@@ -785,15 +785,15 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 /* Selettore Ufficio / Casa / Fuori */
 .modo-switch { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin: 4px 0 12px; background: #090A0B; border: 1px solid #353739; border-radius: 12px; }
 .modo-switch button { min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: #AAA9A6; font: 600 .88rem/1 "Inter", sans-serif; cursor: pointer; }
-.modo-switch button.active { background: #351C1B; color: #E5483F; }
+.modo-switch button.active { background: var(--palette-action-bg); color: var(--palette-action); }
 .modo-sez[hidden] { display: none !important; }
 /* Pallini proposti dall'app */
 .settimana .giorno { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
 .settimana .giorno:disabled { cursor: default; opacity: .55; }
 .pallino.verde { background: #83958F; border-color: #83958F; color: #151719; }
-.pallino.rosso { background: #E5483F; border-color: #E5483F; color: #151719; }
-.pallino.corso { border: 1.5px dashed #E5483F; color: #E5483F; background: transparent; font-weight: 800; }
-.pallino.manuale { box-shadow: 0 0 0 2px #090A0B, 0 0 0 3.5px #E8B08B; }
+.pallino.rosso { background: var(--palette-action); border-color: var(--palette-action); color: #151719; }
+.pallino.corso { border: 1.5px dashed var(--palette-action); color: var(--palette-action); background: transparent; font-weight: 800; }
+.pallino.manuale { box-shadow: 0 0 0 2px #090A0B, 0 0 0 3.5px var(--palette-secondary); }
 .pallino.aperto { transform: scale(1.12); }
 .sett-card .settimana { margin-top: 10px; }
 .today-weightline { cursor: pointer; }
@@ -802,24 +802,24 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .giorno-prop { margin-top: 4px; color: #AAA9A6; font-size: .8rem; }
 .giorno-azioni { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .giorno-azioni button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #353739; background: transparent; color: #C9C7C2; font: 600 .8rem/1 "Inter", sans-serif; cursor: pointer; }
-.giorno-azioni button.active { background: #351C1B; border-color: #E5483F; color: #E5483F; }
+.giorno-azioni button.active { background: var(--palette-action-bg); border-color: var(--palette-action); color: var(--palette-action); }
 .sett-legenda { margin-top: 8px; font-size: .72rem; color: #AAA9A6; }
 .summary-sticky[hidden] { display: none !important; }
-#ux-oggi .button-group .btn-option.active { background: #351C1B; border-color: #E5483F; color: #E5483F; box-shadow: inset 0 0 0 1px #E5483F; }
-.btn-peso { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 12px; background: #E5483F; color: #090A0B; font: 800 .92rem/1 "Inter", sans-serif; cursor: pointer; }
+#ux-oggi .button-group .btn-option.active { background: var(--palette-action-bg); border-color: var(--palette-action); color: var(--palette-action); box-shadow: inset 0 0 0 1px var(--palette-action); }
+.btn-peso { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 12px; background: var(--palette-action); color: #090A0B; font: 800 .92rem/1 "Inter", sans-serif; cursor: pointer; }
 .btn-peso[hidden] { display: none; }
 
 .barretta-toggle { display: block; width: 100%; min-height: 42px; margin: 0 0 10px; border-radius: 11px; border: 1px dashed #353739; background: transparent; color: #C9C7C2; font: 600 .85rem/1.2 "Inter", sans-serif; cursor: pointer; }
-.barretta-toggle.active { border: 1px solid #E5483F; background: #351C1B; color: #E5483F; }
+.barretta-toggle.active { border: 1px solid var(--palette-action); background: var(--palette-action-bg); color: var(--palette-action); }
 .barretta-toggle.active::before { content: "✓ "; }
 .con-carbo[hidden] { display: none !important; }
 .qta-sel { display: flex; align-items: center; gap: 6px; margin: -2px 0 8px 34px; }
 .qta-sel[hidden] { display: none; }
 .qta-sel button { min-height: 34px; min-width: 46px; border-radius: 999px; border: 1px solid #353739; background: transparent; color: #C9C7C2; font: 700 .82rem/1 "Inter", sans-serif; cursor: pointer; }
-.qta-sel button.active { background: #351C1B; border-color: #E5483F; color: #E5483F; }
+.qta-sel button.active { background: var(--palette-action-bg); border-color: var(--palette-action); color: var(--palette-action); }
 .qta-g { font-size: .78rem; color: #AAA9A6; margin-left: 2px; }
 
-/* LUUUZ: navigazione, registrazioni e analisi. */
+/* Diario personale: navigazione, registrazioni e analisi. */
 .ux-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .ux-nav .ux-tab { min-width:0; font-size:.75rem; }
 #today-points-strip { display:none; }
@@ -829,7 +829,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .meal-card-collapsible.is-complete { border:1px solid #839b8f; }
 .card-toggle .toggle-status { display:block !important; white-space:normal; overflow-wrap:anywhere; }
 .symptom-slider { margin:10px 0 15px; }
-.symptom-slider input[type=range] { width:100%; accent-color:#e5483f; }
+.symptom-slider input[type=range] { width:100%; accent-color:var(--palette-action); }
 .symptom-slider .range-label { display:flex; justify-content:space-between; color:var(--text-muted); font-size:.72rem; }
 .symptom-slider output { color:#b5cabe; font-weight:700; display:block; margin-top:5px; }
 .new-diary-field { margin:12px 0; }
@@ -943,6 +943,138 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 .training-program p {font-size:.73rem;line-height:1.45;color:#bcc1be;margin:0;}
 
 </style>
+
+<style id="local-v4-css">
+[hidden]{display:none!important}
+.actual-grams{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 7px 34px;padding:8px 12px;color:#bbb;font-size:.81rem;background:#1a1c1e;border-radius:10px}
+.carb-picker{margin:8px 0 12px;display:grid;gap:6px}
+.carb-picker .picker-title{color:#b1b8b8;font-size:.81rem;font-weight:600}
+.carb-picker select{width:100%;min-height:48px;color:#eee;background:#202224;border:1px solid #494d4e;border-radius:12px;padding:10px;font-size:1rem;font-family:inherit;color-scheme:dark}
+.quantity-editor,.meal-additions{border:0;margin:12px 0 3px;padding:0}
+.quantity-editor summary,.meal-additions summary{cursor:pointer;color:#aab1b0;font-size:.8rem;padding:10px 0}
+.quantity-fields{display:grid;gap:5px}
+.quantity-fields .actual-grams{margin:0}
+.actual-grams input{width:88px;padding:8px 10px;color:#f5f2ec;background:#111;border:1px solid #444;border-radius:8px;font-size:1rem}
+.meal-card-collapsible .meal-content{overflow:visible}
+.meal-confirm-wrap{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;padding:8px 0;background:#151719}
+.meal-card-collapsible .meal-confirm{margin:0;min-height:48px;box-shadow:0 4px 16px #0007}
+.behavior-box{margin:14px 0 7px}
+.behavior-btn,.quick-done{width:100%;border:1px solid #484a4b;border-radius:11px;background:#202224;color:#f2efe9;font:600 .85rem/1.2 inherit;font-family:inherit;font-weight:650;font-size:.85rem;padding:13px 10px;cursor:pointer}
+.behavior-btn.active{background:#253f32;border-color:#76a787;color:#bce4c7}
+.behavior-btn.active:before{content:"✓ "}
+.quick-done{margin-top:12px}
+.path-card{margin:0 0 15px}
+.path-stat{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #343638;padding:11px 0;font-size:.85rem;color:#c9c7c2}
+.path-stat strong{color:#d3ead9;font-size:1rem}
+.path-note{color:#9e9c97;font-size:.75rem;line-height:1.4;margin:3px 0 0}
+.meal-card-collapsible .meal-status{color:#b4d7ba}
+.legacy-zone{border:1px dashed #5d5950;border-radius:10px;padding:6px;margin-top:8px}
+#toast.success{background:#294838;color:#e3f6e8;border:1px solid #6b9b7a}
+.summary-sticky .target-note{background:#222628;border-color:#404647;color:#c5cac8}
+.counter-note,.counter-note.val-green,.counter-note.val-yellow,.counter-note.val-red{background:#232629;color:#c8ccca;border-color:#44494b}
+#colfuori-counter,#formaggio-counter,#noci-counter,#vino-counter,#nota-barretta-spuntino{display:none!important}
+
+</style>
+
+<style id="local-ux-status">
+:root{--entry-amber:#f2c78e;--entry-green:#a4e7cc;--entry-gray:#c9c5c0}
+.entry-legend{display:flex;flex-wrap:wrap;gap:7px 14px;padding:8px 2px 13px;color:#d0ccc7;font-size:.73rem;font-weight:600}
+.entry-legend span{display:inline-flex;gap:5px;align-items:center}
+.entry-legend i{width:12px;height:12px;border:1px solid currentColor;border-radius:4px;display:inline-grid;place-items:center;font-style:normal;font-size:10px;font-weight:900}
+.legend-todo{color:var(--entry-amber)}.legend-recorded{color:var(--entry-green)}.legend-optional{color:var(--entry-gray)}
+[data-entry-state]{--state-ink:var(--entry-gray);--state-fill:#292827;--state-line:#676461}
+[data-entry-state=todo],[data-entry-state=draft]{--state-ink:var(--entry-amber);--state-fill:#382b1c;--state-line:#b68d50}
+[data-entry-state=recorded]{--state-ink:var(--entry-green);--state-fill:#143b33;--state-line:#55b293}
+[data-entry-state=locked]{--state-fill:#272625;--state-line:#55514e}
+#ux-oggi .card[data-entry-state],#ux-diario .card[data-entry-state]{border:1px solid var(--state-line)!important;border-left:4px solid var(--state-line)!important;background:#1c1b1a!important}
+#ux-oggi .card[data-entry-state=recorded],#ux-diario .card[data-entry-state=recorded]{background:#14231f!important}
+#ux-oggi .card[data-entry-state=todo],#ux-oggi .card[data-entry-state=draft]{background:#292218!important}
+.meal-card-collapsible .meal-status,.entry-pill{color:var(--state-ink)!important;background:var(--state-fill);border:1px solid var(--state-line);border-radius:8px;padding:5px 8px;line-height:1.2;font-size:.75rem!important;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.meal-card-collapsible .overline:empty{display:none}
+.meal-card-collapsible .meal-chevron{display:block!important;color:#c3c0bb}
+.meal-card-collapsible .meal-text .card-title{font-size:1.05rem!important}
+.card-toggle .toggle-status{color:var(--state-ink)!important;font-size:.73rem;font-weight:700;white-space:normal;overflow:visible}
+.card-toggle .toggle-icon{color:var(--state-ink)}
+#ux-oggi .card-toggle .toggle-text .card-title{font-size:.92rem!important}
+#ux-diario .quick-checkin-row{padding:10px 10px 9px;border:1px solid var(--state-line);border-left:3px solid var(--state-line);border-radius:12px;background:#29231c;margin:0 0 9px}
+#ux-diario .quick-checkin-row[data-entry-state=recorded]{background:#172823}
+#ux-diario .quick-checkin-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:#f5f2ee;font-weight:650;font-size:.9rem}
+#ux-diario .quick-checkin-row .entry-pill{font-size:.69rem!important}
+#ux-diario .symptom-slider output{color:var(--state-ink);font-size:.8rem}
+#ux-diario .symptom-slider input[type=range]{accent-color:#eec18a}
+#ux-diario .symptom-slider{margin:8px 0 2px}
+#ux-diario .card[data-entry-state] .card-header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#ux-diario #sec-peso .card-meta{display:none}
+#ux-diario #peso-stato{color:var(--state-ink)!important}
+#ux-oggi .btn-option.active,#ux-diario .btn-option.active,.btn-option.active{color:#fff0dc!important;background:#483321!important;border-color:#eec18a!important;box-shadow:inset 0 0 0 1px #eec18a!important}
+#ux-oggi .btn-option.active::before,#ux-diario .btn-option.active::before{content:'✓ ';font-weight:800}
+.carb-picker select[data-has-selection="1"]{border:2px solid #eec18a;background:#3b2b1d;color:#fff5e8}
+.meal-card-collapsible .meal-confirm,.btn-peso,.quick-done,.action-bar button{background:#f0c38b!important;color:#24190c!important;font-weight:750!important}
+.meal-card-collapsible[data-entry-state=recorded] .meal-confirm{background:#25453d!important;color:#d0f9e7!important;border:1px solid #62af97}
+.meal-confirm-wrap{background:inherit}
+#ux-nav .ux-tab{color:#c5c1bb}
+#ux-nav .ux-tab.active{background:#402e20;color:#f4cb98;box-shadow:inset 0 0 0 1px #b78d59}
+#ux-nav .ux-tab.active:after{content:'';position:absolute;bottom:2px;width:18px;height:2px;background:#f4cb98;border-radius:2px}
+#ux-nav .ux-tab:focus-visible,.card-header:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f4cb98;outline-offset:3px}
+#sec-diario textarea{border:1px solid #716b64}
+#ux-diario .quick-checkin-row[data-entry-state=todo] .symptom-slider input[type=range]{accent-color:#8c8780}
+#ux-diario .quick-checkin-row .btn-option{min-width:0;overflow-wrap:anywhere;padding-left:4px;padding-right:4px}
+#ux-progressi .pallino.on{background:#a4e7cc;border-color:#a4e7cc;color:#10271e}
+#ux-progressi .pallino.oggi{border:2px dashed #f2c78e;color:#f2c78e}
+#ux-progressi .pallino.on.oggi{background:#a4e7cc;color:#10271e;border:2px solid #f2c78e;outline:1px dashed #f2c78e;outline-offset:2px}
+#ux-progressi #serie-num,#ux-progressi #allenamenti-num{color:#dfdcd7}
+#ux-analisi .btn-option.active{border-radius:8px}
+@media(max-width:360px){.meal-card-collapsible .meal-status{font-size:.68rem!important;padding:5px}.meal-card-collapsible .meal-chevron{margin-left:5px}.entry-legend{gap:6px 9px;font-size:.68rem}}
+</style>
+
+<style id="palette-lime">
+:root {
+ --palette-confirmed:#c5e478; --palette-confirmed-ink:#1c2313; --palette-confirmed-dark:#242b1c;
+ --palette-action:#e5e0d8; --palette-action-text:#e5e0d8; --palette-action-ink:#171717; --palette-action-bg:#292826; --palette-action-line:#aaa49c;
+ --palette-secondary:#d7d4ce; 
+ --palette-todo:#e7e5df; --palette-optional:#a4a4a1; --palette-bg:#101010; --palette-card:#191919;
+}
+body{background:var(--palette-bg)!important}
+.legend-todo{color:var(--palette-todo)!important}.legend-recorded{color:var(--palette-confirmed)!important}.legend-optional{color:var(--palette-optional)!important}
+.legend-recorded i{background:var(--palette-confirmed);color:var(--palette-confirmed-ink);border-color:var(--palette-confirmed)}
+[data-entry-state]{--state-ink:var(--palette-optional);--state-fill:#212121;--state-line:#555}
+[data-entry-state=todo],[data-entry-state=draft]{--state-ink:var(--palette-todo);--state-fill:#2b2b2b;--state-line:#bdbdb8}
+[data-entry-state=recorded]{--state-ink:var(--palette-confirmed);--state-fill:var(--palette-confirmed-dark);--state-line:var(--palette-confirmed)}
+[data-entry-state=locked]{--state-ink:var(--palette-optional);--state-fill:#202020;--state-line:#4e4e4e}
+#ux-oggi .card[data-entry-state],#ux-diario .card[data-entry-state]{background:var(--palette-card)!important;border-color:var(--state-line)!important}
+#ux-oggi .card[data-entry-state=todo],#ux-oggi .card[data-entry-state=draft]{background:#202020!important}
+#ux-oggi .card[data-entry-state=optional],#ux-diario .card[data-entry-state=optional]{background:#191919!important}
+#ux-oggi .card[data-entry-state=recorded],#ux-diario .card[data-entry-state=recorded]{background:var(--palette-confirmed-dark)!important}
+#ux-oggi .card[data-entry-state=recorded].is-collapsed{background:var(--palette-confirmed)!important;border-color:var(--palette-confirmed)!important}
+#ux-oggi .card[data-entry-state=recorded].is-collapsed .card-title,
+#ux-oggi .card[data-entry-state=recorded].is-collapsed .meal-chevron,
+#ux-oggi .card[data-entry-state=recorded].is-collapsed .toggle-icon,
+#ux-oggi .card[data-entry-state=recorded].is-collapsed .toggle-status{color:var(--palette-confirmed-ink)!important}
+#ux-oggi .card[data-entry-state=recorded].is-collapsed .meal-status {color:var(--palette-confirmed-ink)!important;background:transparent!important;border-color:var(--palette-confirmed-ink)!important}
+#ux-oggi .card[data-entry-state=recorded]:not(.is-collapsed) .meal-status,
+#ux-diario [data-entry-state=recorded] .entry-pill {color:var(--palette-confirmed-ink)!important;background:var(--palette-confirmed)!important;border-color:var(--palette-confirmed)!important}
+#ux-diario .quick-checkin-row{background:#202020!important;border-color:var(--state-line)!important}
+#ux-diario .quick-checkin-row[data-entry-state=recorded]{background:var(--palette-confirmed-dark)!important}
+#ux-oggi .btn-option.active,#ux-diario .btn-option.active,.btn-option.active{color:var(--palette-action-text)!important;background:var(--palette-action-bg)!important;border-color:var(--palette-action-line)!important;box-shadow:inset 0 0 0 1px var(--palette-action-line)!important}
+#ux-oggi .check-item:has(input:checked){background:var(--palette-action-bg)!important;border-color:var(--palette-action-line)!important}
+#ux-oggi .check-item:has(input:checked):after{background:var(--palette-action)!important;border-color:var(--palette-action)!important;color:var(--palette-action-ink)!important}
+.carb-picker select[data-has-selection="1"]{border:2px solid var(--palette-action-line);background:var(--palette-action-bg);color:#f5f5f4}
+.meal-card-collapsible .meal-confirm,.btn-peso,.quick-done,.action-bar button,.btn-save-period,.btn-sorpresa,.add-row button{background:var(--palette-action)!important;color:var(--palette-action-ink)!important}
+.meal-card-collapsible[data-entry-state=recorded] .meal-confirm{background:var(--palette-confirmed)!important;color:var(--palette-confirmed-ink)!important;border-color:var(--palette-confirmed)!important}
+#ux-nav{background:#191919f5!important;border-top-color:#373737!important}
+#ux-nav .ux-tab{color:#bbbbbb}
+#ux-nav .ux-tab.active{background:var(--palette-action-bg)!important;color:var(--palette-action-text)!important;box-shadow:inset 0 0 0 1px var(--palette-action-line)!important}
+#ux-nav .ux-tab.active:after{background:var(--palette-action)!important}
+#ux-nav .ux-tab:focus-visible,.card-header:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--palette-action)!important;outline-offset:3px}
+#ux-diario .symptom-slider input[type=range]{accent-color:var(--palette-action)!important}
+#ux-diario .quick-checkin-row[data-entry-state=todo] .symptom-slider input[type=range]{accent-color:#868686!important}
+#ux-progressi .pallino.on{background:var(--palette-confirmed)!important;color:var(--palette-confirmed-ink)!important;border-color:var(--palette-confirmed)!important}
+#ux-progressi .pallino.oggi{border-color:var(--palette-action)!important;color:var(--palette-action)!important}
+#ux-progressi .pallino.on.oggi{background:var(--palette-confirmed)!important;color:var(--palette-confirmed-ink)!important;outline-color:var(--palette-action)!important}
+#toast.success{background:var(--palette-confirmed)!important;color:var(--palette-confirmed-ink)!important;border-color:var(--palette-confirmed)!important}
+.summary-bar,.summary-sticky .target-note{background:#191919!important;border-color:#404040!important}
+</style>
+
 </head>
 <body>
 
@@ -970,7 +1102,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 <div class="container" id="main-app" style="display:none;">
 
     <header>
-        <span class="brand-kicker">Diario personale</span><h1 class="brand-title">LUUUZ</h1>
+        <h1 class="brand-title">Diario personale</h1>
         <div id="user-bar">
             <span>Accesso come <strong id="user-email-label"></strong></span>
             <button type="button" onclick="effettuaLogout()">Esci</button>
@@ -996,7 +1128,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 <div class="summary-label">Grassi</div>
             </div>
         </div>
-        <div class="target-note" id="target-note">Target giorno: proteine 80-85g · carboidrati 160-165g · grassi ~45g</div>
+        <div class="target-note" id="target-note">Stime alimentari · dati indicativi</div>
     </div>
 
     <div class="card" id="sec-punti">
@@ -1032,10 +1164,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
 
         <div class="sub-card">
-            <div class="card-heading"><div><span class="overline">Costanza</span><div class="card-title">Giorni registrati di fila</div></div><strong class="accent-num" id="serie-num">0 giorni</strong></div>
+            <div class="card-heading"><div><span class="overline">Diario</span><div class="card-title">Registrazioni recenti</div></div><strong class="accent-num" id="serie-num">0 giorni</strong></div>
             <div class="settimana" id="settimana"></div>
             <div id="settimana-det"></div>
-            <div class="sett-legenda">Verde: giorno registrato · 5 giorni registrati: bonus · tocca un giorno per i dettagli. I risultati precedenti restano nello storico.</div>
+            <div class="sett-legenda">Verde: dati presenti · tocca un giorno per i dettagli. Non è un voto sull’alimentazione.</div>
             <div class="workout-row"><span>Allenamenti registrati</span><div class="pesi" id="allenamenti-ico"></div><strong class="accent-num" id="allenamenti-num">0/4</strong></div>
         </div>
 
@@ -1050,7 +1182,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
 
         <div class="riga-box misure-box" id="misure-pt">
-            <div class="card-heading"><div><span class="overline">Traguardo</span><div class="card-title">Circonferenze del PT</div></div></div>
+            <div class="card-heading"><div><span class="overline">Controlli PT</span><div class="card-title">Circonferenze</div></div></div>
             <div class="misure-stato" id="misure-stato">Nessuna misura registrata.</div>
             <div class="misure-lista" id="misure-lista"></div>
             <details class="misure-form">
@@ -1080,7 +1212,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <summary>Sorprese vinte</summary>
             <ul id="estrazioni-lista"></ul>
         </details>
-        <div class="cycle-note">Dal 21 dicembre i punti premiano il piano: registrazioni, proteine (≥85 g +10, 75–84 +5), calorie nel range del giorno (allenamento 1.350–1.650, riposo 1.150–1.450: +6; sotto 1.100: −5), allenamento (da sola +12, PT +5), acqua. Bonus settimanali: 4 allenamenti +20, proteine ok 5 giorni +15. Circonferenze in calo: +50. Il peso non dà punti. I premi già ottenuti restano.</div>
+        <div class="cycle-note">I punti precedenti e i premi restano nello storico. Nel nuovo percorso premiamo pranzi portati, movimento, idratazione, proteine distribuite e regolarità dei pasti. Nessuna penalità per gli extra o le giornate di riposo.</div>
     </div>
 
     <div class="card">
@@ -1131,38 +1263,47 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         <div class="card-header">
             <span class="card-title">Colazione</span>
         </div>
-        <div class="section-subtitle">A casa — scegli 1 opzione</div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="340" data-prot="20" data-carb="35" data-fatg="12" name="colazione"><span>Pane 50-60g + 2 Uova + Kiwi / Mirtilli / Banana</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="330" data-prot="22" data-carb="30" data-fatg="10" name="colazione"><span>French Toast: Pane 60g + 1 Uovo + Albume 120-150g + Marmellata 20g</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="350" data-prot="18" data-carb="45" data-fatg="10" data-formaggio="true" name="colazione"><span>Pane 60-80g + Ricotta di capra 100g + Marmellata 15-20g <span class="badge-max">(max 1×/settimana)</span></span></label>
-        </div>
-        <div class="section-subtitle">Condimento per la preparazione</div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="37.9" data-prot="0.04" data-carb="0.055" data-fatg="4.17" data-source="CREA-190010"><span>5g Burro</span></label>
-        </div>
-        <div class="section-subtitle">Fuori (sostituisce quella di casa)</div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="300" data-prot="4" data-carb="38" data-fatg="12" name="colazione"><span>Colazione fuori (caffè/cappuccino + brioche o dolce) <span class="badge-max">(max 1×/settimana)</span></span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" class="meal-replace-checkbox" data-target-card="sec-colazione" name="colazione-nessuna"><span>Niente colazione oggi <span class="badge-max">(quello che hai mangiato va in Extra)</span></span></label>
-        </div>
-        <div id="colfuori-counter" class="counter-note"></div>
+<div class="section-subtitle">Pronte o preparate in anticipo</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="colazione" data-ricetta="[[&quot;pane&quot;,60],[&quot;uova&quot;,100]]" data-breakfast-kind="ricetta"><span>Pane 60g + 2 uova</span></label>
+</div><div class="section-subtitle">Oppure componi la colazione</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="colazione-base" data-ricetta="[[&quot;ricotta&quot;,100]]" data-baseg="100" data-breakfast-kind="componi" data-formaggio="true"><span>Ricotta di capra 100g</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-base" data-ricetta="[[&quot;uova&quot;,100]]" data-baseg="100" data-breakfast-kind="componi"><span>Uova strapazzate / frittata (2 uova)</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-base" data-ricetta="[[&quot;tofu&quot;,190]]" data-baseg="190" data-breakfast-kind="componi"><span>190g Tofu al naturale (stima)</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-carb" data-ricetta="[[&quot;riso&quot;,65]]" data-baseg="65" data-breakfast-kind="componi" data-old-label="Riso crudo (inserisci i grammi)" data-old-baseg="100"><span>Riso crudo 65g</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-carb" data-ricetta="[[&quot;patate_pelate&quot;,315]]" data-baseg="315" data-breakfast-kind="componi" data-old-label="Patate pelate 315g"><span>Patate senza buccia 315g</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-carb" data-ricetta="[[&quot;pane&quot;,60]]" data-baseg="60" data-breakfast-kind="componi"><span>Pane 60g</span></label>
+</div><div class="section-subtitle">Frutta e condimento</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="colazione-frutta" data-ricetta="[[&quot;banana&quot;,130]]" data-baseg="130" data-old-label="Banana"><span>Banana 130g</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-frutta" data-ricetta="[[&quot;mirtilli&quot;,150]]" data-baseg="150" data-old-label="Mirtilli"><span>Mirtilli 150g</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-frutta" data-ricetta="[[&quot;kiwi&quot;,75]]" data-baseg="75"><span>Kiwi (1)</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-cond" data-ricetta="[[&quot;burro&quot;,5]]" data-baseg="5"><span>5g Burro</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-cond" data-ricetta="[[&quot;olio&quot;,5]]" data-baseg="5"><span>5g Olio EVO</span></label>
+</div><div class="section-subtitle">Fuori</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="colazione" data-breakfast-kind="ricetta" data-kcal="300" data-prot="4" data-carb="38" data-fatg="12" data-qualita="stima"><span>Colazione fuori (caffè/cappuccino + brioche o dolce) (max 1×/settimana)</span></label>
+<label class="check-item"><input type="checkbox" name="colazione-nessuna" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" data-qualita="stato" class="meal-replace-checkbox" data-target-card="sec-colazione"><span>Niente colazione oggi (quello che hai mangiato va in Extra)</span></label>
+</div><div id="colfuori-counter" class="counter-note"></div><div class="legacy-zone" hidden><div class="section-subtitle">Voci della registrazione precedente</div><div class="checkbox-group"><label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="340" data-prot="20" data-carb="35" data-fatg="12" name="colazione" data-legacy="true" data-qualita="storico"><span>Pane 50-60g + 2 Uova + Kiwi / Mirtilli / Banana</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="330" data-prot="22" data-carb="30" data-fatg="10" name="colazione" data-legacy="true" data-qualita="storico"><span>French Toast: Pane 60g + 1 Uovo + Albume 120-150g + Marmellata 20g</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="350" data-prot="18" data-carb="45" data-fatg="10" data-formaggio="true" name="colazione" data-legacy="true" data-qualita="storico"><span>Pane 60-80g + Ricotta di capra 100g + Marmellata 15-20g <span class="badge-max">(max 1×/settimana)</span></span></label>
+        <label class="check-item" hidden data-legacy-option="true"><input type="checkbox" name="colazione-carb" data-ricetta="[[&quot;patate&quot;,275]]" data-baseg="275" data-legacy="true" data-old-label="Patate cotte (inserisci i grammi)" data-old-baseg="100"><span>Patate cotte 275g</span></label><label class="check-item" hidden data-legacy-option="true"><input type="checkbox" data-ricetta="[[&quot;marmellata&quot;,25]]" data-baseg="25" data-legacy="true" ><span>Marmellata 25g</span></label></div></div>
     </div>
 
     <div class="card" id="sec-minipasto-pt">
         <div class="card-header">
             <span class="card-title">Spuntino</span>
         </div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="100" data-prot="1" data-carb="25" data-fatg="0" name="minipasto-carb"><span>Banana</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="85" data-prot="2" data-carb="20" data-fatg="1" name="minipasto-carb"><span>Kiwi (2)</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="116" data-prot="3" data-carb="20" data-fatg="3" name="minipasto-carb"><span>Crackers, un pacchetto</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" class="meal-replace-checkbox" data-target-card="sec-minipasto-pt" name="spuntino-nessuno"><span>Niente spuntino oggi</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="194" data-prot="14.5" data-carb="19" data-fatg="6.5" id="check-barretta"><span>Volchem 50 g <span class="badge-max">(max 1 al giorno)</span></span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="4" data-carb="15" data-fatg="12" id="check-noci"><span>Noci 25g + frutta (banana o kiwi) <span class="badge-max">(2-3×/settimana)</span></span></label>
-        </div>
-        <div id="noci-counter" class="counter-note"></div>
-        <div id="nota-barretta-spuntino" class="counter-note"></div>
+<div class="section-subtitle">Frutta e spuntini</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" data-ricetta="[[&quot;banana&quot;,130]]" data-baseg="130" data-old-label="Banana"><span>Banana 130g</span></label>
+<label class="check-item"><input type="checkbox" data-ricetta="[[&quot;kiwi&quot;,75]]" data-baseg="75"><span>Kiwi (1)</span></label>
+<label class="check-item"><input type="checkbox" data-ricetta="[[&quot;mirtilli&quot;,150]]" data-baseg="150" data-old-label="Mirtilli"><span>Mirtilli 150g</span></label>
+<label class="check-item"><input type="checkbox" data-ricetta="[[&quot;crackers&quot;,30]]" data-baseg="30" data-old-label="Crackers, un pacchetto"><span>Crackers 30g</span></label>
+<label class="check-item"><input type="checkbox" id="noci-nuove" data-ricetta="[[&quot;noci&quot;,10]]" data-baseg="10" data-old-label="Noci (indica i grammi)"><span>Noci 10g</span></label>
+<label class="check-item"><input type="checkbox" name="spuntino-nessuno" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" data-qualita="stato" class="meal-replace-checkbox" data-target-card="sec-minipasto-pt"><span>Niente spuntino oggi</span></label>
+</div><div class="legacy-zone" hidden><div class="section-subtitle">Voci della registrazione precedente</div><div class="checkbox-group"><label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="100" data-prot="1" data-carb="25" data-fatg="0" name="minipasto-carb" data-legacy="true" data-qualita="storico"><span>Banana</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="85" data-prot="2" data-carb="20" data-fatg="1" name="minipasto-carb" data-legacy="true" data-qualita="storico"><span>Kiwi (2)</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="116" data-prot="3" data-carb="20" data-fatg="3" name="minipasto-carb" data-legacy="true" data-qualita="storico"><span>Crackers, un pacchetto</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="194" data-prot="14.5" data-carb="19" data-fatg="6.5" id="check-barretta" data-legacy="true" data-qualita="storico"><span>Volchem 50 g <span class="badge-max">(max 1 al giorno)</span></span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="180" data-prot="4" data-carb="15" data-fatg="12" id="check-noci" data-legacy="true" data-qualita="storico"><span>Noci 25g + frutta (banana o kiwi) <span class="badge-max">(2-3×/settimana)</span></span></label>
+        </div></div><div id="noci-counter" class="counter-note"></div><div id="nota-barretta-spuntino" class="counter-note"></div>
     </div>
 
     <div class="card" id="sec-pranzo">
@@ -1171,52 +1312,53 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         </div>
         <div class="meal-lock-note" id="pranzo-lock-note">🔒 Il pranzo si apre alle 12:30</div>
         <div id="pranzo-body" style="display:none;">
-            <button type="button" class="barretta-toggle" id="barretta-toggle">Oggi Volchem prima dell'allenamento</button>
-            <div id="nota-barretta-pranzo" class="counter-note"></div>
             <div class="modo-switch" data-pasto="pranzo">
                 <button type="button" data-modo="ufficio">Ufficio</button>
                 <button type="button" data-modo="casa">Casa</button>
                 <button type="button" data-modo="fuori">Fuori</button>
             </div>
-<div class="modo-sez" data-modo="ufficio">
-            <div class="section-subtitle">Opzione 1</div>
-            <div class="checkbox-group">
-                <label class="check-item"><input type="checkbox" data-kcal="250" data-prot="30" data-carb="6" data-fatg="12" name="pranzo-main"><span>Tonno al naturale 100-120g + 200g Verdura + 10g Olio EVO</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="310" data-prot="30" data-carb="6" data-fatg="17" name="pranzo-main"><span>130g Macinato magro + 200g Verdura + 10g Olio EVO</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="260" data-prot="30" data-carb="6" data-fatg="13" name="pranzo-main"><span>120g Pollo / Tacchino + 200g Verdura + 10g Olio EVO</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="340" data-prot="31" data-carb="8" data-fatg="20" name="pranzo-main"><span>Frittata di 2 Uova + 150g Albume + 200g Verdura + 10g Olio EVO</span></label>
-            </div>
-<div class="con-carbo">
-            <div class="section-subtitle">Opzione 2</div>
-            <div class="checkbox-group">
-                <label class="check-item"><input type="checkbox" data-kcal="330" data-prot="28" data-carb="45" data-fatg="6" name="pranzo-main"><span>Panino 70-80g con Tonno al naturale 90-100g</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="330" data-prot="26" data-carb="45" data-fatg="8" name="pranzo-main"><span>Panino 70-80g con Fesa/Bresaola/Arrosto 70-80g <span class="badge-max">(max 1-2×/settimana)</span></span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="400" data-prot="30" data-carb="42" data-fatg="14" name="pranzo-main"><span>Panino 70-80g con Frittata di 2 Uova</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="110" data-prot="2" data-carb="22" data-fatg="1" name="pranzo-main"><span>Emergenza: Banana o Crackers</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="400" data-prot="25" data-carb="35" data-fatg="18" data-formaggio="true" name="pranzo-main" data-toast="true"><span>Toast prosciutto e formaggio <span class="badge-max">(max 1×/settimana)</span></span></label>
-            </div>
-</div>
-</div>
-<div class="modo-sez" data-modo="casa">
-<div class="con-carbo">
-            <div class="section-subtitle">A casa — Carboidrato (facoltativo, al massimo 1)</div>
-            <div class="checkbox-group">
-                <label class="check-item"><input type="checkbox" data-kcal="270" data-prot="8" data-carb="55" data-fatg="1" name="pranzo-carb"><span>Pasta/Riso/Grano Saraceno 60-70g</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="210" data-prot="6" data-carb="42" data-fatg="1" name="pranzo-carb"><span>Pane 70-80g</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="220" data-prot="5" data-carb="45" data-fatg="0" name="pranzo-carb"><span>Patate 250-300g</span></label>
-            </div>
-</div>
-            <div class="section-subtitle">A casa — Proteina (scegli 1)</div>
-            <div class="checkbox-group">
-                <label class="check-item"><input type="checkbox" data-kcal="210" data-prot="29" data-carb="2" data-fatg="10" name="pranzo-prot"><span>2 Uova + 150g Albume</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="130" data-prot="28" data-carb="0" data-fatg="3" name="pranzo-prot"><span>120g Pollo / Tacchino</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="150" data-prot="29" data-carb="0" data-fatg="4" name="pranzo-prot"><span>150g Pesce bianco (branzino, orata, nasello)</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="120" data-prot="28" data-carb="0" data-fatg="2" name="pranzo-prot"><span>100-120g Tonno al naturale sgocciolato</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="28" data-carb="0" data-fatg="7" name="pranzo-prot"><span>130g Macinato magro</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="160" data-prot="25" data-carb="4" data-fatg="8" name="pranzo-prot"><span>180-200g Tofu al naturale</span></label>
-            </div>
-</div>
-<div class="modo-sez" data-modo="fuori">
+            <div id="pranzo-scegli-contesto" class="counter-note">Scegli dove mangi oggi.</div>
+<div class="modo-sez" data-modo="casa ufficio"><div class="section-subtitle">Carboidrati — quantità del pasto</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;pasta&quot;,65]]" data-baseg="65"><span>Pasta 60-70g (cruda)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;riso&quot;,65]]" data-baseg="65"><span>Riso 60-70g (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;saraceno&quot;,65]]" data-baseg="65"><span>Grano saraceno 60-70g (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;pane&quot;,75]]" data-baseg="75"><span>Pane 70-80g</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;patate_pelate&quot;,315]]" data-baseg="315" data-old-label="Patate pelate 315g"><span>Patate senza buccia 315g</span></label>
+</div><div class="section-subtitle">Proteine</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="pranzo-prot" data-ricetta="[[&quot;pollo&quot;,120]]" data-baseg="120" data-fat="magra"><span>120g Pollo (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-prot" data-ricetta="[[&quot;tacchino&quot;,120]]" data-baseg="120" data-fat="magra"><span>120g Tacchino (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-prot" data-ricetta="[[&quot;orata&quot;,150]]" data-baseg="150" data-fat="media"><span>150g Orata / Branzino (stima orata)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-prot" data-ricetta="[[&quot;tonno&quot;,110]]" data-baseg="110" data-fat="magra" data-old-label="Tonno al naturale 100-120g sgocciolato"><span>Tonno al naturale 110g sgocciolato</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-prot" data-ricetta="[[&quot;macinato&quot;,130]]" data-baseg="130" data-fat="media"><span>130g Macinato magro</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-prot" data-ricetta="[[&quot;tofu&quot;,190]]" data-baseg="190" data-fat="media" data-old-label="180-200g Tofu al naturale (stima)"><span>190g Tofu al naturale (stima)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-prot" data-ricetta="[[&quot;uova&quot;,100],[&quot;albume&quot;,150]]" data-fat="media"><span>2 Uova + 150g Albume</span></label>
+</div><div class="section-subtitle">Contorno e condimento registrati</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" data-ricetta="[[&quot;verdura&quot;,200]]" data-baseg="200"><span>200g Verdura cotta (stima)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-cond" data-ricetta="[[&quot;olio&quot;,5]]" data-baseg="5"><span>5g Olio EVO</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-cond" data-ricetta="[[&quot;olio&quot;,10]]" data-baseg="10"><span>10g Olio EVO</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-cond" data-ricetta="[[&quot;burro&quot;,5]]" data-baseg="5"><span>5g Burro</span></label>
+</div><div class="counter-note condimento-plan" id="condimento-info-pranzo" role="status" aria-live="polite"></div><div class="section-subtitle">Alternative rapide</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="pranzo-rapido" data-ricetta="[[&quot;pane&quot;,75],[&quot;tonno&quot;,95]]" data-quick="true"><span>Panino 70-80g con Tonno al naturale 90-100g</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-rapido" data-ricetta="[[&quot;pane&quot;,75],[&quot;affettato&quot;,75]]" data-quick="true"><span>Panino 70-80g con Fesa/Bresaola/Arrosto 70-80g (max 1-2×/settimana)</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-rapido" data-ricetta="[[&quot;pane&quot;,75],[&quot;uova&quot;,100]]" data-quick="true"><span>Panino 70-80g con Frittata di 2 Uova</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-rapido" data-kcal="400" data-prot="25" data-carb="35" data-fatg="18" data-qualita="stima" data-quick="true" data-formaggio="true" data-toast="true"><span>Toast prosciutto e formaggio (max 1×/settimana)</span></label>
+</div><details class="meal-additions"><summary>Aggiunte facoltative</summary><div class="section-subtitle">Frutta</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="pranzo-frutta" data-ricetta="[[&quot;banana&quot;,130]]" data-baseg="130"><span>Banana 130g</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-frutta" data-ricetta="[[&quot;mirtilli&quot;,150]]" data-baseg="150"><span>Mirtilli 150g</span></label>
+<label class="check-item"><input type="checkbox" name="pranzo-frutta" data-ricetta="[[&quot;kiwi&quot;,75]]" data-baseg="75"><span>Kiwi (1)</span></label>
+</div></details><div class="legacy-zone" hidden><div class="section-subtitle">Voci della registrazione precedente</div><div class="checkbox-group"><label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="250" data-prot="30" data-carb="6" data-fatg="12" name="pranzo-main" data-legacy="true" data-qualita="storico"><span>Tonno al naturale 100-120g + 200g Verdura + 10g Olio EVO</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="310" data-prot="30" data-carb="6" data-fatg="17" name="pranzo-main" data-legacy="true" data-qualita="storico"><span>130g Macinato magro + 200g Verdura + 10g Olio EVO</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="260" data-prot="30" data-carb="6" data-fatg="13" name="pranzo-main" data-legacy="true" data-qualita="storico"><span>120g Pollo / Tacchino + 200g Verdura + 10g Olio EVO</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="340" data-prot="31" data-carb="8" data-fatg="20" name="pranzo-main" data-legacy="true" data-qualita="storico"><span>Frittata di 2 Uova + 150g Albume + 200g Verdura + 10g Olio EVO</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="110" data-prot="2" data-carb="22" data-fatg="1" name="pranzo-main" data-legacy="true" data-qualita="storico"><span>Emergenza: Banana o Crackers</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="270" data-prot="8" data-carb="55" data-fatg="1" name="pranzo-carb" data-legacy="true" data-qualita="storico"><span>Pasta/Riso/Grano Saraceno 60-70g</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="220" data-prot="5" data-carb="45" data-fatg="0" name="pranzo-carb" data-legacy="true" data-qualita="storico"><span>Patate 250-300g</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="130" data-prot="28" data-carb="0" data-fatg="3" name="pranzo-prot" data-legacy="true" data-qualita="storico"><span>120g Pollo / Tacchino</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="150" data-prot="29" data-carb="0" data-fatg="4" name="pranzo-prot" data-legacy="true" data-qualita="storico"><span>150g Pesce bianco (branzino, orata, nasello)</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="120" data-prot="28" data-carb="0" data-fatg="2" name="pranzo-prot" data-legacy="true" data-qualita="storico"><span>100-120g Tonno al naturale sgocciolato</span></label>
+                <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="160" data-prot="25" data-carb="4" data-fatg="8" name="pranzo-prot" data-legacy="true" data-qualita="storico"><span>180-200g Tofu al naturale</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="40" data-prot="2" data-carb="6" data-fatg="0" data-legacy="true" data-qualita="storico"><span>200g Verdura cotta</span></label>
+                <label class="check-item" hidden data-legacy-option="true"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;patate&quot;,275]]" data-baseg="275" data-legacy="true"><span>Patate cotte 250-300g</span></label><label class="check-item" hidden data-legacy-option="true"><input type="checkbox" data-ricetta="[[&quot;parmigiano&quot;,25]]" data-baseg="25" data-legacy="true" data-formaggio="true"><span>Grana / Parmigiano 25g</span></label></div></div></div><div class="modo-sez" data-modo="fuori">
             <div class="section-subtitle">Fuori — alcol e dolci si segnano a parte</div>
             <div class="checkbox-group">
                 <label class="check-item"><input type="checkbox" data-kcal="450" data-prot="25" data-carb="45" data-fatg="18" name="pranzo-fuori" class="meal-replace-checkbox" data-target-card="sec-pranzo" data-fuori="S"><span>Pranzo fuori · S <span class="badge-max">(un piatto smezzato o un piatto leggero · ~450 kcal)</span></span></label>
@@ -1224,15 +1366,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 <label class="check-item"><input type="checkbox" data-kcal="1000" data-prot="45" data-carb="100" data-fatg="45" name="pranzo-fuori" class="meal-replace-checkbox" data-target-card="sec-pranzo" data-fuori="L"><span>Pranzo fuori · L <span class="badge-max">(primo + secondo, pizza intera o con dolce · ~1000 kcal)</span></span></label>
             </div>
 </div>
-<div class="modo-sez" data-modo="casa">
-            <div class="section-subtitle">Contorno e Condimento</div>
-            <div class="checkbox-group">
-                <label class="check-item"><input type="checkbox" data-kcal="40" data-prot="2" data-carb="6" data-fatg="0"><span>200g Verdura cotta</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="45" data-prot="0" data-carb="0" data-fatg="5"><span>5g Olio EVO</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="90" data-prot="0" data-carb="0" data-fatg="10"><span>10g Olio EVO</span></label>
-                <label class="check-item"><input type="checkbox" data-kcal="37.9" data-prot="0.04" data-carb="0.055" data-fatg="4.17" data-source="CREA-190010"><span>5g Burro</span></label>
-            </div>
-</div>
+
         </div>
     </div>
 
@@ -1246,39 +1380,44 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <button type="button" data-modo="casa">Casa</button>
             <button type="button" data-modo="fuori">Fuori</button>
         </div>
-<div class="modo-sez" data-modo="casa">
-        <div class="section-subtitle">Proteine — scegli 1 opzione</div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="130" data-prot="28" data-carb="0" data-fatg="3" data-fat="magra" name="cena-prot"><span>120g Pollo / Tacchino</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="120" data-prot="28" data-carb="0" data-fatg="2" data-fat="magra" name="cena-prot"><span>120g Tonno al naturale sgocciolato</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="150" data-prot="29" data-carb="0" data-fatg="4" data-fat="magra" name="cena-prot"><span>150g Pesce bianco (branzino, orata, nasello)</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="180" data-prot="28" data-carb="0" data-fatg="7" data-fat="media" name="cena-prot"><span>130g Macinato magro</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="160" data-prot="25" data-carb="4" data-fatg="8" data-fat="media" name="cena-prot"><span>180-200g Tofu al naturale</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="210" data-prot="29" data-carb="2" data-fatg="10" data-fat="media" name="cena-prot"><span>2 Uova + 150g Albume</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="300" data-prot="29" data-carb="3" data-fatg="18" data-fat="grassa" data-formaggio="true" name="cena-prot" id="cena-mozzarella"><span>100g Mozzarella + 100g Albume <span class="badge-max">(max 1×/settimana)</span></span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="200" data-prot="29" data-carb="1" data-fatg="10" data-fat="grassa" data-formaggio="true" name="cena-prot" id="cena-grana"><span>40g Grana / Parmigiano + 150g Albume <span class="badge-max">(max 1×/settimana)</span></span></label>
-        </div>
-        <div class="section-subtitle">Carboidrati — scegli 1 opzione</div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="270" data-prot="8" data-carb="55" data-fatg="1" name="cena-carb"><span>70-80g Pasta / Riso / Grano Saraceno</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="210" data-prot="6" data-carb="42" data-fatg="1" name="cena-carb"><span>80g Pane</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="220" data-prot="5" data-carb="45" data-fatg="0" name="cena-carb"><span>250-300g Patate</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="105" data-prot="3" data-carb="21" data-fatg="0" name="cena-carb"><span>30-40g Pane <span class="badge-max">(porzione ridotta, dopo aperitivo)</span></span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="140" data-prot="3" data-carb="28" data-fatg="0" name="cena-carb"><span>150-200g Patate <span class="badge-max">(porzione ridotta, dopo aperitivo)</span></span></label>
-        </div>
-        <div class="section-subtitle">Contorno e Condimento Cena</div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="40" data-prot="2" data-carb="6" data-fatg="0"><span>200g Verdura cotta</span></label>
-            <label class="check-item" id="item-olio-5"><input type="checkbox" data-kcal="45" data-prot="0" data-carb="0" data-fatg="5" id="check-olio-5" name="cena-olio"><span>5g Olio EVO</span></label>
-            <label class="check-item" id="item-olio-10"><input type="checkbox" data-kcal="90" data-prot="0" data-carb="0" data-fatg="10" id="check-olio-10" name="cena-olio"><span>10g Olio EVO</span></label>
-            <label class="check-item"><input type="checkbox" data-kcal="37.9" data-prot="0.04" data-carb="0.055" data-fatg="4.17" data-source="CREA-190010"><span>5g Burro</span></label>
-        </div>
-        <div class="section-subtitle">Oppure: sostituisce l'intero pasto</div>
-        <div class="checkbox-group">
-            <label class="check-item"><input type="checkbox" data-kcal="400" data-prot="25" data-carb="35" data-fatg="18" data-formaggio="true" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-toast="true"><span>Toast prosciutto e formaggio <span class="badge-max">(max 1×/settimana)</span></span></label>
-        </div>
-</div>
-<div class="modo-sez" data-modo="fuori">
+<div class="modo-sez" data-modo="casa"><div class="section-subtitle">Proteine</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;pollo&quot;,120]]" data-baseg="120" data-fat="magra"><span>120g Pollo (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;tacchino&quot;,120]]" data-baseg="120" data-fat="magra"><span>120g Tacchino (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;orata&quot;,150]]" data-baseg="150" data-fat="media"><span>150g Orata / Branzino (stima orata)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;tonno&quot;,110]]" data-baseg="110" data-fat="magra" data-old-label="Tonno al naturale 100-120g sgocciolato"><span>Tonno al naturale 110g sgocciolato</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;macinato&quot;,130]]" data-baseg="130" data-fat="media"><span>130g Macinato magro</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;tofu&quot;,190]]" data-baseg="190" data-fat="media" data-old-label="180-200g Tofu al naturale (stima)"><span>190g Tofu al naturale (stima)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;uova&quot;,100],[&quot;albume&quot;,150]]" data-fat="media"><span>2 Uova + 150g Albume</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;mozzarella&quot;,100],[&quot;albume&quot;,100]]" data-fat="grassa" data-formaggio="true"><span>100g Mozzarella + 100g Albume (max 1×/settimana)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;parmigiano&quot;,40],[&quot;albume&quot;,150]]" data-fat="grassa" data-formaggio="true"><span>40g Grana / Parmigiano + 150g Albume (max 1×/settimana)</span></label>
+</div><div class="section-subtitle">Carboidrati — quantità del pasto</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="cena-carb" data-ricetta="[[&quot;pasta&quot;,65]]" data-baseg="65"><span>Pasta 60-70g (cruda)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-carb" data-ricetta="[[&quot;riso&quot;,65]]" data-baseg="65"><span>Riso 60-70g (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-carb" data-ricetta="[[&quot;saraceno&quot;,65]]" data-baseg="65"><span>Grano saraceno 60-70g (crudo)</span></label>
+<label class="check-item"><input type="checkbox" name="cena-carb" data-ricetta="[[&quot;pane&quot;,75]]" data-baseg="75"><span>Pane 70-80g</span></label>
+<label class="check-item"><input type="checkbox" name="cena-carb" data-ricetta="[[&quot;patate_pelate&quot;,315]]" data-baseg="315" data-old-label="Patate pelate 315g"><span>Patate senza buccia 315g</span></label>
+</div><div class="section-subtitle">Contorno e condimento registrati</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" data-ricetta="[[&quot;verdura&quot;,200]]" data-baseg="200"><span>200g Verdura cotta (stima)</span></label>
+<label class="check-item"><input type="checkbox" id="check-olio-5" name="cena-cond" data-ricetta="[[&quot;olio&quot;,5]]" data-baseg="5"><span>5g Olio EVO</span></label>
+<label class="check-item"><input type="checkbox" id="check-olio-10" name="cena-cond" data-ricetta="[[&quot;olio&quot;,10]]" data-baseg="10"><span>10g Olio EVO</span></label>
+<label class="check-item"><input type="checkbox" name="cena-cond" data-ricetta="[[&quot;burro&quot;,5]]" data-baseg="5"><span>5g Burro</span></label>
+</div><div class="counter-note condimento-plan" id="condimento-info-cena" role="status" aria-live="polite"></div><details class="meal-additions"><summary>Aggiunte facoltative</summary><div class="section-subtitle">Frutta</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="cena-frutta" data-ricetta="[[&quot;banana&quot;,130]]" data-baseg="130"><span>Banana 130g</span></label>
+<label class="check-item"><input type="checkbox" name="cena-frutta" data-ricetta="[[&quot;mirtilli&quot;,150]]" data-baseg="150"><span>Mirtilli 150g</span></label>
+<label class="check-item"><input type="checkbox" name="cena-frutta" data-ricetta="[[&quot;kiwi&quot;,75]]" data-baseg="75"><span>Kiwi (1)</span></label>
+</div></details><div class="section-subtitle">Alternativa pronta</div><div class="checkbox-group">
+<label class="check-item"><input type="checkbox" name="cena-fuori" data-kcal="400" data-prot="25" data-carb="35" data-fatg="18" data-qualita="stima" class="meal-replace-checkbox" data-target-card="sec-cena" data-formaggio="true" data-toast="true"><span>Toast prosciutto e formaggio (max 1×/settimana)</span></label>
+</div><div class="legacy-zone" hidden><div class="section-subtitle">Voci della registrazione precedente</div><div class="checkbox-group"><label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="130" data-prot="28" data-carb="0" data-fatg="3" data-fat="magra" name="cena-prot" data-legacy="true" data-qualita="storico"><span>120g Pollo / Tacchino</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="120" data-prot="28" data-carb="0" data-fatg="2" data-fat="magra" name="cena-prot" data-legacy="true" data-qualita="storico"><span>120g Tonno al naturale sgocciolato</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="150" data-prot="29" data-carb="0" data-fatg="4" data-fat="magra" name="cena-prot" data-legacy="true" data-qualita="storico"><span>150g Pesce bianco (branzino, orata, nasello)</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="160" data-prot="25" data-carb="4" data-fatg="8" data-fat="media" name="cena-prot" data-legacy="true" data-qualita="storico"><span>180-200g Tofu al naturale</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="270" data-prot="8" data-carb="55" data-fatg="1" name="cena-carb" data-legacy="true" data-qualita="storico"><span>70-80g Pasta / Riso / Grano Saraceno</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="210" data-prot="6" data-carb="42" data-fatg="1" name="cena-carb" data-legacy="true" data-qualita="storico"><span>80g Pane</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="220" data-prot="5" data-carb="45" data-fatg="0" name="cena-carb" data-legacy="true" data-qualita="storico"><span>250-300g Patate</span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="105" data-prot="3" data-carb="21" data-fatg="0" name="cena-carb" data-legacy="true" data-qualita="storico"><span>30-40g Pane <span class="badge-max">(porzione ridotta, dopo aperitivo)</span></span></label>
+            <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="140" data-prot="3" data-carb="28" data-fatg="0" name="cena-carb" data-legacy="true" data-qualita="storico"><span>150-200g Patate <span class="badge-max">(porzione ridotta, dopo aperitivo)</span></span></label>
+        <label class="check-item" data-legacy-option="true" hidden=""><input type="checkbox" data-kcal="40" data-prot="2" data-carb="6" data-fatg="0" data-legacy="true" data-qualita="storico"><span>200g Verdura cotta</span></label>
+            <label class="check-item" hidden data-legacy-option="true"><input type="checkbox" name="cena-carb" data-ricetta="[[&quot;patate&quot;,275]]" data-baseg="275" data-legacy="true"><span>Patate cotte 250-300g</span></label></div></div></div><div class="modo-sez" data-modo="fuori">
         <div class="section-subtitle">Fuori — alcol e dolci si segnano a parte</div>
         <div class="checkbox-group">
             <label class="check-item"><input type="checkbox" data-kcal="450" data-prot="25" data-carb="45" data-fatg="18" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-fuori="S"><span>Cena fuori · S <span class="badge-max">(un piatto smezzato o un piatto leggero · ~450 kcal)</span></span></label>
@@ -1286,6 +1425,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <label class="check-item"><input type="checkbox" data-kcal="1000" data-prot="45" data-carb="100" data-fatg="45" name="cena-fuori" class="meal-replace-checkbox" data-target-card="sec-cena" data-fuori="L"><span>Cena fuori · L <span class="badge-max">(primo + secondo, pizza intera o con dolce · ~1000 kcal)</span></span></label>
         </div>
 </div>
+        
         </div><!-- /cena-body -->
     </div>
 
@@ -1348,7 +1488,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
                 </div>
             </div>
-            <div class="stepper-item" data-kcal="150" data-prot="8" data-carb="15" data-fatg="6" data-qty="0">
+            <div class="stepper-item" data-kcal="200" data-prot="12.5" data-carb="17.5" data-fatg="9" data-qty="0">
                 <span class="stepper-label">Mezzo toast</span>
                 <div class="stepper-controls">
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
@@ -1365,14 +1505,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 </div>
             </div>
             <div class="stepper-item" data-kcal="194" data-prot="14.5" data-carb="19" data-fatg="6.5" data-qty="0">
-                <span class="stepper-label">Volchem in più (oltre la prima)</span>
+                <span class="stepper-label">Barretta Volchem (50 g)</span>
                 <div class="stepper-controls">
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
                     <span class="stepper-value">0</span>
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
                 </div>
             </div>
-            <div class="stepper-item" data-kcal="130" data-prot="4" data-carb="25" data-fatg="1" data-qty="0">
+            <div class="stepper-item" data-kcal="134" data-prot="4.05" data-carb="29.75" data-fatg="0.25" data-qty="0">
                 <span class="stepper-label">Pane extra</span>
                 <div class="stepper-controls">
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
@@ -1380,7 +1520,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,1)">+</button>
                 </div>
             </div>
-            <div class="stepper-item" data-kcal="50" data-prot="0" data-carb="12" data-fatg="0" data-qty="0">
+            <div class="stepper-item" data-kcal="45.4" data-prot="0.1" data-carb="11.74" data-fatg="0" data-qty="0">
                 <span class="stepper-label">Marmellata extra</span>
                 <div class="stepper-controls">
                     <button type="button" class="stepper-btn" onclick="changeStepper(this,-1)">–</button>
@@ -1574,6 +1714,186 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         console.error("Errore inizializzazione Supabase:", err);
     }
 
+    const CATALOGO_VERSIONE = 'catalogo-v4';
+    const INGREDIENTI = {"pane":{"nome":"Pane bianco","val":[268,8.1,59.5,0.5],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/000530","tipo":"CREA"},"pasta":{"nome":"Pasta di semola cruda","val":[341,13.5,72.7,1.2],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/000800","tipo":"CREA"},"riso":{"nome":"Riso brillato crudo","val":[334,6.7,80.4,0.4],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/000100","tipo":"CREA"},"patate":{"nome":"Patate bollite senza buccia","val":[74,1.8,16.9,0.1],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/006515","tipo":"CREA"},"patate_pelate":{"nome":"Patate senza buccia, peso prima della cottura","val":[72,2,16,0.1],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/006500","tipo":"CREA"},"uova":{"nome":"Uova intere, parte edibile","val":[128,12.4,0,8.7],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/181100","tipo":"CREA"},"albume":{"nome":"Albume","val":[43,10.7,0,0],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/182010","tipo":"CREA"},"banana":{"nome":"Banana, parte edibile","val":[76,1.2,17.4,0.3],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/007510","tipo":"CREA"},"kiwi":{"nome":"Kiwi, parte edibile","val":[48,1.2,9,0.6],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/007570","tipo":"CREA"},"mirtilli":{"nome":"Mirtilli","val":[49,0.9,10.1,0.2],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/007760","tipo":"CREA"},"noci":{"nome":"Noci secche, gherigli","val":[702,14.3,5.1,68.1],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/008570","tipo":"CREA"},"pollo":{"nome":"Petto di pollo crudo","val":[100,23.3,0,0.8],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/106500","tipo":"CREA"},"tonno":{"nome":"Tonno in salamoia sgocciolato","val":[103,25.1,0,0.3],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/123550","tipo":"CREA"},"orata":{"nome":"Orata filetti crudi","val":[121,20.7,0,3.8],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/121720","tipo":"CREA"},"parmigiano":{"nome":"Parmigiano Reggiano","val":[397,32.4,0,29.7],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/166000","tipo":"CREA"},"marmellata":{"nome":"Marmellata generica","val":[227,0.5,58.7,0],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/204500","tipo":"CREA"},"burro":{"nome":"Burro","val":[758,0.8,1.1,83.4],"fonte":"https://www.alimentinutrizione.it/tabelle-nutrizionali/190010","tipo":"CREA"},"ricotta":{"nome":"Ricotta caprina (etichetta del prodotto)","val":[204,10,2.8,17],"tipo":"etichetta fornita","fonte":"Etichetta del prodotto fornita in chat"},"olio":{"nome":"Olio EVO","val":[900,0,0,100],"tipo":"valore convenzionale","fonte":"Fattore energetico grassi, Regolamento UE 1169/2011"},"tofu":{"nome":"Tofu naturale, esempio prodotto Coop","val":[149,16,0.7,9],"fonte":"https://www.coop.it/il-prodotto-coop/vivi-verde/gastronomia-e-piatti-pronti/alimenti-freschi/gastronomia-vegana/tofu-al","tipo":"stima"},"tacchino":{"nome":"Fesa di tacchino cruda, stima","val":[108,23,0,1.5],"fonte":"Stima generica, verificare etichetta/taglio","tipo":"stima"},"macinato":{"nome":"Macinato magro, stima","val":[138,21.5,0,5.4],"fonte":"Stima preesistente, dipende dalla percentuale di grasso","tipo":"stima"},"verdura":{"nome":"Verdura cotta mista, senza condimento","val":[20,1,3,0],"fonte":"Stima precedente: variare secondo ortaggio e cottura","tipo":"stima"},"mozzarella":{"nome":"Mozzarella vaccina media","val":[253,18.7,0.7,19],"fonte":"CREA 164820; grassi/carboidrati indicativi fino a verifica etichetta","tipo":"stima"},"affettato":{"nome":"Affettato magro, stima","val":[120,22,1,3],"fonte":"Stima: verificare prodotto","tipo":"stima"},"crackers":{"nome":"Cracker, stima da confezione 30 g","val":[386.67,10,66.67,10],"fonte":"Dato preesistente, etichetta da verificare","tipo":"stima"},"saraceno":{"nome":"Grano saraceno crudo, stima","val":[343,13,71,3.4],"fonte":"Stima da sostituire con etichetta","tipo":"stima"}};
+    function calcolaRicetta(comp){
+        let t=[0,0,0,0]; let stimato=false;
+        for(const [key,g] of comp){const item=INGREDIENTI[key]; if(!item) throw Error('Ingrediente mancante: '+key); 
+            item.val.forEach((v,i)=>t[i]+=v*g/100);
+            if(item.tipo==='stima')stimato=true;
+        }
+        return {val:t,stimato};
+    }
+    function etichettaVisibile(x){
+        return String(x).replace(/\s*\((?:crudo|cruda|crudi|crude)\)/gi,'').replace(/\b(?:crudo|cruda|crudi|crude)\b/gi,'').replace(/\s{2,}/g,' ').trim();
+    }
+    function applicaCatalogo(){
+        document.querySelectorAll('input[data-ricetta]').forEach(cb=>{
+            const {val,stimato}=calcolaRicetta(JSON.parse(cb.dataset.ricetta));
+            const span=cb.closest('label').querySelector('span');
+            cb.dataset.recordLabel=span.textContent.trim();
+            span.textContent=etichettaVisibile(cb.dataset.recordLabel);
+            ['kcal','prot','carb','fatg'].forEach((k,i)=>cb.dataset[k]=String(+val[i].toFixed(4)));
+            cb.dataset.qualita=stimato?'stima':'fonte';
+            cb.closest('label').title=JSON.parse(cb.dataset.ricetta).map(([k])=>etichettaVisibile(INGREDIENTI[k].nome)+' · '+INGREDIENTI[k].fonte).join(' | ');
+        });
+        document.querySelectorAll('input[data-qualita="stima"],.stepper-item').forEach(x=>{x.title=x.title||'Valori indicativi; etichetta o ricetta effettiva da verificare.';});
+        document.querySelectorAll('.meal-card-collapsible').forEach(card=>{
+            const before=card.querySelector('.meal-confirm-wrap');
+            if(!before||!card.querySelector('input[data-baseg]'))return;
+            const edit=document.createElement('details');edit.className='quantity-editor';edit.hidden=true;
+            edit.innerHTML='<summary>Quantità diverse da quelle indicate?</summary><div class="quantity-fields"></div>';
+            before.before(edit);
+        });
+        document.querySelectorAll('input[data-baseg]').forEach(cb=>{
+            const base=Number(cb.dataset.baseg);
+            const qty=document.createElement('label');
+            qty.className='actual-grams'; qty.hidden=true;
+            qty.innerHTML='<span></span><input type="number" step="1" min="1" max="2000" inputmode="decimal">';
+            const etichetta=cb.closest('label').querySelector('span').textContent.trim();
+            qty.querySelector('span').textContent=etichetta;
+            const num=qty.querySelector('input'); num.value=String(base);num.setAttribute('aria-label','Grammi effettivi: '+etichetta);
+            cb._gramBox=qty; cb._gramInput=num;
+            const editor=cb.closest('.card').querySelector('.quantity-fields');
+            if(editor)editor.appendChild(qty);else cb.closest('label').after(qty);
+            cb.dataset.qta='1';
+            cb.addEventListener('change',()=>{qty.hidden=!cb.checked;});
+            num.addEventListener('input',()=>{
+                const g=Number(num.value);
+                cb.dataset.qta=g>0?String(+(g/base).toFixed(6)):'0';
+                const card=cb.closest('.card');card.dataset.mealConfirmed='0';
+                pastiAccordion.forEach(p=>p.refresh());window.updateTotalsAndRules?.();salvaBozza();
+            });
+        });
+        const gruppi=[
+            ['colazione-base','Proteine'],['colazione-carb','Carboidrati'],['colazione-frutta','Frutta'],['colazione-cond','Condimenti'],
+            ['pranzo-carb','Carboidrati'],['pranzo-prot','Proteine'],['pranzo-cond','Condimenti'],['pranzo-frutta','Frutta'],
+            ['cena-prot','Proteine'],['cena-carb','Carboidrati'],['cena-cond','Condimenti'],['cena-frutta','Frutta']
+        ];
+        for(const [name,titolo] of gruppi){
+            const choices=[...document.querySelectorAll('input[name="'+name+'"][data-ricetta]:not([data-legacy])')];
+            if(!choices.length)continue;
+            const picker=document.createElement('div');picker.className='carb-picker';
+            const cap=document.createElement('label');cap.className='picker-title';cap.textContent=titolo+' · scegli la fonte';
+            const select=document.createElement('select');select.id='scegli-'+name;cap.htmlFor=select.id;
+            select.setAttribute('aria-label',titolo+' · scegli la fonte');select.append(new Option('Scegli una fonte…',''));
+            for(const [i,cb] of choices.entries()){
+                select.append(new Option(testoScelta(cb,false),String(i)));
+                cb.closest('label').hidden=true;
+            }
+            picker.append(cap,select);choices[0].closest('label').before(picker);
+            const section=picker.parentElement.previousElementSibling;
+            if(section?.classList.contains('section-subtitle')&&(section.textContent.startsWith('Carboidrati')||section.textContent==='Proteine'||section.textContent==='Frutta'))section.hidden=true;
+            select.addEventListener('change',()=>{
+                if(select.value==='multi')return;
+                const chosen=select.value===''?null:choices[Number(select.value)];
+                const old=choices.filter(x=>x.checked&&x!==chosen);
+                old.forEach(x=>x.checked=false);
+                if(chosen){chosen.checked=true;chosen.dispatchEvent(new Event('change',{bubbles:true}));}
+                else if(old.length)old[0].dispatchEvent(new Event('change',{bubbles:true}));
+            });
+            picker._choices=choices;picker._select=select;
+            if(choices.some(cb=>JSON.parse(cb.dataset.ricetta)[0][0]==='patate_pelate')){
+                const note=document.createElement('small');note.className='path-note';note.hidden=true;note.textContent='Peso prima della cottura, parte edibile. Porzione stimata con la resa di bollitura CREA.';
+                picker.append(note);picker._potatoNote=note;
+            }
+        }
+        document.querySelectorAll('.stepper-item').forEach(it=>{if(it.querySelector('.stepper-label')?.textContent.trim()==='Marmellata extra'){it.dataset.legacyExtra='true';it.hidden=true;}}); 
+    }
+    function testoScelta(cb,effettiva){
+        const nomi={pane:'Pane',riso:'Riso',patate:'Patate cotte',patate_pelate:'Patate senza buccia',pasta:'Pasta',saraceno:'Grano saraceno',ricotta:'Ricotta di capra',tofu:'Tofu al naturale',pollo:'Pollo',tacchino:'Tacchino',orata:'Orata / Branzino',tonno:'Tonno al naturale sgocciolato',macinato:'Macinato magro',banana:'Banana',mirtilli:'Mirtilli',kiwi:'Kiwi',olio:'Olio EVO',burro:'Burro'};
+        const ric=JSON.parse(cb.dataset.ricetta),[key,base]=ric[0];
+        const q=effettiva?Number(cb.dataset.qta||1):1;
+        if(ric.length>1)return cb.closest('label').querySelector('span').textContent.trim();
+        if(key==='uova')return 'Uova strapazzate / frittata · '+(q===1?'2 uova':Math.round(base*q)+' g');
+        if(key==='kiwi'&&q===1)return 'Kiwi · 1 frutto';
+        return (nomi[key]||key)+' · '+Math.round(base*q)+' g';
+    }
+    // Riferimento in sola lettura alla tabella delle porzioni proteiche del piano.
+    // No target, automatic adjustment or comparison with the actual portion.
+    function aggiornaRiferimentiCondimento(){
+        const riferimenti={
+            pollo:'Olio EVO 10 g',tacchino:'Olio EVO 10 g',
+            orata:'Olio EVO 5 g (orata; il branzino non è specificato)',
+            tonno:'Olio EVO 5–10 g',
+            uova:'Olio EVO 5 g (uova e albume)',
+            tofu:'Olio EVO 5 g; controllo dell’etichetta del tofu',
+            macinato:'Olio EVO 5 g'
+        };
+        for(const pasto of ['pranzo','cena']){
+            const info=document.getElementById('condimento-info-'+pasto);
+            if(!info)continue;
+            const scelto=document.querySelector('input[name="'+pasto+'-prot"]:checked');
+            let indicazione=null;
+            if(scelto?.dataset.ricetta){
+                const ricetta=JSON.parse(scelto.dataset.ricetta);
+                indicazione=riferimenti[ricetta[0][0]];
+            }
+            info.textContent=indicazione?'Da piano: '+indicazione:
+                scelto?'Da piano: nessuna quantità specificata per questa scelta.':
+                'Scegli una proteina per vedere il condimento da piano.';
+        }
+    }
+    function syncScelteSemplici(){
+        document.querySelectorAll('.carb-picker').forEach(p=>{
+            const selezionate=p._choices.filter(cb=>cb.checked);
+            const multi=p._select.querySelector('option[value="multi"]');
+            if(multi)multi.remove();
+            p._choices.forEach((cb,j)=>{p._select.options[j+1].textContent=testoScelta(cb,cb.checked);});
+            if(selezionate.length>1){
+                p._select.append(new Option(selezionate.map(cb=>testoScelta(cb,true)).join(' + '),'multi'));
+                p._select.value='multi';
+            }else{
+                const i=p._choices.findIndex(cb=>cb.checked);p._select.value=i>=0?String(i):'';
+            }
+            p._select.disabled=p._choices.every(cb=>cb.disabled);
+            if(p._potatoNote)p._potatoNote.hidden=!selezionate.some(cb=>JSON.parse(cb.dataset.ricetta)[0][0]==='patate_pelate');
+        });
+        document.querySelectorAll('.meal-additions').forEach(ed=>{
+            const n=ed.querySelectorAll('input[type="checkbox"]:checked').length;
+            ed.querySelector('summary').textContent=n?'Aggiunte facoltative · '+n+' '+(n===1?'voce':'voci'):'Aggiunte facoltative';
+        });
+        document.querySelectorAll('.quantity-editor').forEach(ed=>{
+            const card=ed.closest('.card');const selected=[...card.querySelectorAll('input[data-baseg]:checked')];
+            ed.hidden=!selected.length;
+            if(ed.hidden)ed.open=false;
+            card.querySelectorAll('input[data-baseg]').forEach(cb=>{if(cb._gramBox)cb._gramBox.hidden=!cb.checked;});
+            ed.querySelector('summary').textContent=selected.some(cb=>Number(cb.dataset.qta)!==1)?'Quantità personalizzate · modifica':'Quantità diverse da quelle indicate?';
+        });
+        document.querySelectorAll('[data-legacy-extra]').forEach(it=>{it.hidden=!(Number(it.dataset.qty)>0);});
+    }
+    function nuovaRegistrazione(r){return r.diario_meta?.catalogo===CATALOGO_VERSIONE;}
+    function pastoReale(r,id){return toArr(r.pasti_selezionati).some(x=>String(x).startsWith(id+'|||')&&!/\|\|\|Niente /i.test(String(x)));}
+    function pastiConfermatiReali(r){
+        const confermati=toArr(r.diario_meta?.pasti_confermati);
+        return ['sec-colazione','sec-pranzo','sec-cena'].filter(id=>confermati.includes(id)&&pastoReale(r,id));
+    }
+    function proteineDistribuite(r){
+        const pasti=pastiConfermatiReali(r);
+        const fonti=/\b(?:tofu|uov[ao]|albume|pollo|tacchino|tonno|orata|branzino|spigola|pesce|nasello|merluzzo|mozzarella|ricotta|macinato|parmigiano|grana|fesa|bresaola|prosciutto|formaggio|affettato|carne)\b/i;
+        return pasti.filter(id=>toArr(r.pasti_selezionati).some(x=>String(x).startsWith(id+'|||')&&fonti.test(String(x)))).length>=2;
+    }
+    function routinePasti(r){return pastiConfermatiReali(r).length===3;}
+    function idratazioneAbituale(r){return /^(?:1[.,]5\s*L|≥\s*1[.,]8\s*L|≥\s*2\s*L)$/i.test(String(r.acqua||'').trim());}
+    function allenamentoSvolto(r){return /^Sì/i.test(String(r.allenamento||'').trim());}
+    function aggiornaPercorso(){
+        const box=document.getElementById('percorso-stats'); if(!box)return;
+        const lun=formatLocalISO(mondayOf(new Date())), today=raccogliStatoCorrente();
+        const all=[...(righePunti||[]).filter(r=>r.data>=lun&&r.data<today.data),today];
+        const uff=all.filter(r=>r.diario_meta?.contesto==='Ufficio'||r.diario_meta?.pranzo_modo==='ufficio');
+        const uffVal=uff.filter(r=>nuovaRegistrazione(r)&&pastoReale(r,'sec-pranzo')&&toArr(r.diario_meta?.pasti_confermati).includes('sec-pranzo'));
+        const portati=uffVal.filter(r=>r.diario_meta?.abitudini?.pranzo_portato&&r.diario_meta?.pranzo_modo==='ufficio').length;
+        const alvo=all.filter(r=>r.evacuazione==='Sì'||r.evacuazione==='No');
+        const ok=alvo.filter(r=>r.evacuazione==='Sì').length;
+        box.innerHTML='<div class="path-stat"><span>Pranzi portati in ufficio</span><strong>'+portati+(uffVal.length?' / '+uffVal.length:'')+'</strong></div>'+
+          '<div class="path-stat"><span>Regolarità intestinale</span><strong>'+(alvo.length?ok+' / '+alvo.length:'—')+'</strong></div>'+
+          '<div class="path-stat"><span>Allenamenti</span><strong>'+all.filter(allenamentoSvolto).length+'</strong></div>'+
+          '<div class="path-stat"><span>Idratazione abituale</span><strong>'+all.filter(idratazioneAbituale).length+(all.filter(idratazioneAbituale).length===1?' giorno':' giorni')+'</strong></div>'+
+          '<div class="path-stat"><span>Proteine in più pasti</span><strong>'+all.filter(proteineDistribuite).length+(all.filter(proteineDistribuite).length===1?' giorno':' giorni')+'</strong></div>'+
+          '<div class="path-stat"><span>Giorni di pasti regolari</span><strong>'+all.filter(routinePasti).length+'</strong></div>'+
+          '<p class="path-note">Le abitudini positive fanno maturare punti; gli extra rimangono nel diario.</p>';
+    }
+
     let weightChartInstance = null;
     const CYCLE_LENGTH_DEFAULT = 29;
     const STORAGE_KEY = 'last-period-start-date';
@@ -1619,6 +1939,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const toast = document.getElementById('toast');
         if (!toast) return;
         toast.textContent = msg;
+        toast.classList.toggle('success',msg.includes('✓'));
         toast.style.display = 'block';
         clearTimeout(window._toastTimeout);
         window._toastTimeout = setTimeout(() => { toast.style.display = 'none'; }, durata);
@@ -1657,6 +1978,26 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     const MODALITA_PROVA = false;
     let currentUser = null;
     let appInitialized = false;
+    const accountStorage = {
+        key(k){return currentUser?.id?'nutro-user:'+currentUser.id+':'+k:k;},
+        getItem(k){return localStorage.getItem(this.key(k));},
+        setItem(k,v){localStorage.setItem(this.key(k),v);},
+        removeItem(k){localStorage.removeItem(this.key(k));}
+    };
+    function parseDraft(raw){try{return raw?JSON.parse(raw):null;}catch{return null;}}
+    function canonicalJSON(x){
+        if(Array.isArray(x))return x.map(canonicalJSON);
+        if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonicalJSON(x[k])]));
+        return x===undefined?null:x;
+    }
+    function cloudStamp(r){
+        if(!r)return null;
+        const keys=['user_id','data','kcal','proteine','carboidrati','grassi','pasti_selezionati','evacuazione','bristol','gonfiore','allenamento','sonno','pianoforte','acqua','peso','note','vino_bicchieri','noci_25g','toast_prosciutto_formaggio','formaggio_usato','aperitivo_tipo','extras_stepper','valutazione','diario_meta'];
+        const obj=Object.fromEntries(keys.map(k=>[k,r[k]??null]));
+        if(obj.peso!==null)obj.peso=Number(obj.peso);
+        if(typeof obj.extras_stepper==='string'){try{obj.extras_stepper=JSON.parse(obj.extras_stepper);}catch{}}
+        return JSON.stringify(canonicalJSON(obj));
+    }
 
     document.addEventListener('DOMContentLoaded', () => { bootstrapAuth(); document.addEventListener('change', e => { if (e.target.id!=='last-period-input' && e.target.matches('input, textarea, select')) setTimeout(() => { if (!window._ripristinoInCorso && typeof salvaBozza==='function') salvaBozza(); }, 0); }); document.addEventListener('input', e => { if (e.target.matches('textarea')) { if (window._salvaBozzaDebounced) window._salvaBozzaDebounced(); } }); });
 
@@ -1817,13 +2158,32 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const body = document.createElement('div'); body.className = 'toggle-body';
         Array.from(card.childNodes).filter(n => n !== header).forEach(n => body.appendChild(n));
         card.appendChild(body);
+        if(id!=='riepilogo-giornata'){const done=document.createElement('button');done.type='button';done.className='quick-done';done.textContent='Fatto, chiudi';body.appendChild(done);done.addEventListener('click',()=>{
+            if(id==='sec-sigarette')card.dataset.sigaretteVerificate='1';
+            card.classList.add('is-collapsed');agg();salvaBozza();
+            mostraAvviso(card.dataset.entryState==='recorded'?'Registrazione aggiornata ✓':'Riquadro chiuso',2200);
+        });}
         const title = header.querySelector('.card-title');
         const testi = document.createElement('div'); testi.className = 'toggle-text';
         if (title) { header.insertBefore(testi, title); testi.appendChild(title); }
         if (icona) { const ic = document.createElement('span'); ic.className = 'toggle-icon'; ic.innerHTML = icona; header.insertBefore(ic, testi); }
         const status = document.createElement('span'); status.className = 'toggle-status'; testi.appendChild(status);
         const chev = document.createElement('span'); chev.className = 'meal-chevron'; chev.innerHTML = ICO.chevron; header.appendChild(chev);
-        const agg = () => { status.textContent = statoFn ? statoFn() : ''; };
+        const agg = () => {
+            const value=statoFn ? statoFn() : '';
+            let state='optional', label='Facoltativo', detail='';
+            if(id==='quick-acqua'||id==='sec-alcol'){
+                const recorded=id==='quick-acqua'?!!document.querySelector('[data-group="acqua"] .active'):statoAlcol().risposto;
+                state=recorded?'recorded':'todo';label=recorded?'✓ Registrato':'Da registrare';detail=recorded?value:'';
+            }else if(id==='sec-budget'){
+                state=value==='Nessuno oggi'?'optional':'recorded';label=state==='recorded'?'✓ Registrato':'Facoltativo';detail=state==='recorded'?value:'';
+            }else if(id==='sec-sigarette'){
+                // The legacy default is not evidence that the user entered a value today.
+                state=card.dataset.sigaretteVerificate==='1'?'recorded':'optional';label=state==='recorded'?'✓ Registrato':'Da verificare';detail=value;
+            }else {state='reference';label='Apri riepilogo';detail='';}
+            card.dataset.entryState=state;
+            status.textContent=detail?label+' · '+detail:label;
+        };
         header.addEventListener('click', () => {
             const apri = card.classList.contains('is-collapsed');
             if (apri) pastiAccordion.forEach(p => p.chiudi(false));
@@ -1866,6 +2226,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             header.appendChild(chevron);
             const confirm = document.createElement('button');
             confirm.type='button'; confirm.className='meal-confirm'; confirm.textContent='Conferma e chiudi';
+            const confirmWrap=document.createElement('div');confirmWrap.className='meal-confirm-wrap';confirmWrap.appendChild(confirm);
             const apri = () => {
                 if (card.classList.contains('meal-locked')) { mostraAvviso(card.querySelector('.meal-lock-note')?.textContent.replace('🔒','').trim() || 'Pasto non ancora disponibile'); return; }
                 pastiAccordion.forEach(p => { if (p.card !== card) p.chiudi(false); });
@@ -1883,20 +2244,30 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             confirm.addEventListener('click', () => {
                 const selected = content.querySelectorAll('input[type="checkbox"]:checked');
                 if (!selected.length) { mostraAvviso('Seleziona almeno un elemento prima di confermare.'); return; }
+                const missing=[...selected].find(x=>x.dataset.baseg && !(Number(x._gramInput?.value)>0));
+                if(missing){const ed=card.querySelector('.quantity-editor');if(ed)ed.open=true;mostraAvviso('Indica la quantità effettiva oppure deseleziona l’alimento.');missing._gramInput?.focus();return;}
                 card.dataset.mealConfirmed='1';
+                const ed=card.querySelector('.quantity-editor');if(ed)ed.open=false;const ad=card.querySelector('.meal-additions');if(ad)ad.open=false;
                 chiudi(true);
                 refresh();
                 if (window.updateTotalsAndRules) window.updateTotalsAndRules();
                 if (window._salvaBozzaDebounced) window._salvaBozzaDebounced(); else salvaBozza();
+                mostraAvviso((title?.textContent.trim()||'Pasto')+' · registrazione completata ✓',2400);
+                header.focus({preventScroll:true});
             });
-            content.appendChild(confirm);
+            content.appendChild(confirmWrap);
             const refresh = () => {
                 const selected = Array.from(content.querySelectorAll('input[type="checkbox"]:checked'));
                 const kcal = selected.reduce((sum,x)=>sum+(parseFloat(x.dataset.kcal)||0),0);
                 const confirmed = card.dataset.mealConfirmed === '1' && selected.length>0;
                 const bloccato = card.classList.contains('meal-locked');
-                overline.textContent = confirmed ? 'Completato' : selected.length ? 'Da confermare' : bloccato ? `Si apre alle ${ORARI_PASTI[cfg.id.replace('sec-','')] || ''}` : 'Da registrare';
-                status.innerHTML = confirmed ? `Registrato · ${Math.round(kcal)} kcal <span class="check-circle">${ICO.check}</span>` : '';
+                const state = confirmed ? 'recorded' : selected.length ? 'draft' : bloccato ? 'locked' : cfg.id==='sec-minipasto-pt' ? 'optional' : 'todo';
+                card.dataset.entryState=state;
+                overline.textContent = state==='locked' ? `Dalle ${ORARI_PASTI[cfg.id.replace('sec-','')] || ''}` : '';
+                const words={recorded:'✓ Registrato',draft:'Da confermare',locked:'Non ancora disponibile',optional:'Facoltativo',todo:'Da registrare'};
+                status.textContent=words[state];
+                status.setAttribute('aria-label',words[state]);
+                header.setAttribute('aria-expanded',String(!card.classList.contains('is-collapsed')));
                 card.classList.toggle('is-complete', confirmed);
                 confirm.textContent = confirmed ? 'Chiudi' : 'Conferma e chiudi';
             };
@@ -1908,8 +2279,10 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 if (window.updateTotalsAndRules) window.updateTotalsAndRules();
                 if (window._salvaBozzaDebounced) window._salvaBozzaDebounced();
             });
+            header.tabIndex=0;header.setAttribute('role','button');
+            header.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();header.click();}});
             header.addEventListener('click', () => {
-                if (card.classList.contains('is-collapsed')) apri(); else chiudi(true);
+                if (card.classList.contains('is-collapsed')) apri(); else chiudi(true);refresh();
             });
             // Stato iniziale: tutti i pasti chiusi
             if (content.querySelector('input[type="checkbox"]:checked')) card.dataset.mealConfirmed='1';
@@ -1946,7 +2319,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             <div class="today-points-medal" id="today-points-medal">1</div>
             <div class="today-points-copy">
                 <div class="today-points-level" id="today-points-level">Livello 1 · Bronzo</div>
-                <div class="today-points-value"><span id="today-points-value">0</span>/<span id="today-points-max">48</span> punti oggi</div>
+                <div class="today-points-value"><span id="today-points-value">0</span>/<span id="today-points-max">40</span> punti oggi</div>
             </div>
             <div class="today-points-streak" id="today-points-streak"></div>
             <button type="button" class="today-points-gift" id="today-points-gift" aria-label="Apri la sorpresa" onclick="apriSorpresa()">${ICO.gift}</button>`;
@@ -1957,14 +2330,16 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         hero.innerHTML = `<div><div class="today-eyebrow">Oggi</div><div class="today-date" id="today-date-label"></div></div>`;
         oggi.appendChild(hero);
         oggi.appendChild(pointsStrip);
+        pointsStrip.hidden=true;
+        const pathCard=document.createElement('section');pathCard.className='card path-card';pathCard.innerHTML='<div class="card-header"><span class="card-title">La settimana che stai costruendo</span></div><div id="percorso-stats"></div>';oggi.appendChild(pathCard);
         const macroCard = document.createElement('section');
         macroCard.className = 'today-macro-card';
         macroCard.id = 'today-macro-card';
         macroCard.innerHTML = `<div class="card-heading"><div><span class="overline">Obiettivo quotidiano</span><div class="card-title">Proteine di oggi</div></div><div class="metric-number"><span id="today-prot-label">0</span><small>/85 g</small></div></div><div class="today-macro-track prot-track"><div class="today-macro-fill" id="today-prot-fill"></div></div>`;
-        oggi.appendChild(macroCard);
+        oggi.appendChild(macroCard);macroCard.hidden=true;
         const limiti = document.createElement('div');
         limiti.className = 'limiti-sett'; limiti.id = 'limiti-sett';
-        oggi.appendChild(limiti);
+        oggi.appendChild(limiti);limiti.hidden=true;
         oggi.insertAdjacentElement('afterend', diario);
         diario.insertAdjacentElement('afterend', progressi);
         progressi.insertAdjacentElement('afterend', analisi);
@@ -2007,6 +2382,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         }, ICO.sparkles);
         rendiRichiudibile('sec-sigarette', () => leggiSigarette() + ' oggi', ICO.smoke);
         rendiRichiudibile('riepilogo-giornata', () => pastiAccordion.filter(p => p.card.dataset.mealConfirmed === '1').length + '/4 pasti confermati', ICO.list);
+        oggi.appendChild(pathCard);
         aggiornaHomeOggi();
         move('sec-diario', diario);
         move('sec-peso', diario);
@@ -2062,10 +2438,57 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             if (pesoCard) diario.insertBefore(pesoCard, diario.firstChild);
             cycle.classList.add('cycle-compact');
             const detailNodes = Array.from(cycle.children).filter(el => !el.classList.contains('cycle-status'));
-            const details = document.createElement('details'); details.className='cycle-details'; details.open = true;
+            const details = document.createElement('details'); details.className='cycle-details'; details.open = false;
             const summary = document.createElement('summary'); summary.textContent='Dettagli e andamento del ciclo'; details.appendChild(summary);
             detailNodes.forEach(el => details.appendChild(el)); cycle.appendChild(details);
         }
+
+        diario.prepend(quick);
+        const legenda=document.createElement('div');legenda.className='entry-legend';
+        legenda.innerHTML='<span class="legend-todo"><i></i> Da registrare</span><span class="legend-recorded"><i>✓</i> Registrato</span><span class="legend-optional"><i></i> Facoltativo</span>';
+        oggi.insertBefore(legenda,document.getElementById('sec-colazione'));
+        diario.prepend(legenda.cloneNode(true));
+        if(cycle) diario.prepend(cycle);
+        function aggiornaStatiUX(){
+            document.querySelectorAll('#quick-checkin .quick-checkin-row').forEach(row=>{
+                const group=row.querySelector('.button-group[data-group]');
+                if(!group)return;
+                const current=group.querySelector('.active');
+                const bristolManca=group.dataset.group==='evacuazione'&&current?.textContent.trim()==='Sì'&&!document.querySelector('[data-group="bristol"] .active');
+                const state=!current?'todo':bristolManca?'draft':'recorded';
+                row.dataset.entryState=state;
+                const label=row.querySelector('.quick-checkin-label');
+                let pill=label.querySelector('.entry-pill');
+                if(!pill){pill=document.createElement('span');pill.className='entry-pill';label.appendChild(pill);}
+                pill.textContent=state==='recorded'?'✓ Registrato':state==='draft'?'Manca Bristol':'Da registrare';
+            });
+            const p=document.getElementById('sec-peso');
+            if(p){const ok=p.querySelector('#peso-stato')?.classList.contains('ok');
+                const reg=pesoRegistratoOggi();
+                p.dataset.entryState=ok?'recorded':reg!=null?'draft':'optional';
+                const header=p.querySelector('.card-header');let pill=header.querySelector('.entry-pill');
+                if(!pill){pill=document.createElement('span');pill.className='entry-pill';header.appendChild(pill);}
+                pill.textContent=ok?'✓ Registrato':reg!=null?'Da confermare':'Facoltativo';
+            }
+            const n=document.getElementById('sec-diario');
+            if(n){const has=!!n.querySelector('#diary-notes')?.value.trim();
+                n.dataset.entryState=has?'recorded':'optional';
+                const h=n.querySelector('.card-header');let pill=h.querySelector('.entry-pill');
+                if(!pill){pill=document.createElement('span');pill.className='entry-pill';h.appendChild(pill);}
+                pill.textContent=has?'✓ Registrato':'Facoltativo';
+            }
+            document.querySelectorAll('.btn-option').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.classList.contains('active'))));
+            nav.querySelectorAll('.ux-tab').forEach(btn=>{if(btn.classList.contains('active'))btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');});
+            document.querySelectorAll('.carb-picker select').forEach(sel=>sel.dataset.hasSelection=sel.value?'1':'0');
+        }
+        const noteTitle=document.querySelector('#sec-diario .card-title');if(noteTitle)noteTitle.textContent='Note e altri sintomi';
+        // Update from direct interactions, autosave recalculations, and restoration.
+        const scheduleUX=()=>requestAnimationFrame(aggiornaStatiUX);
+        ['click','change','input'].forEach(event=>app.addEventListener(event,scheduleUX));
+        window.addEventListener('totali-aggiornati',scheduleUX);
+        const oldRestore=window.aggiornaStatoPasti;
+        window.aggiornaStatoPasti=()=>{oldRestore?.();window.updateTotalsAndRules?.();scheduleUX();};
+        scheduleUX();
 
         const updateNavOffset = () => {
             const summary = document.querySelector('.summary-sticky');
@@ -2096,6 +2519,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     // INIZIALIZZAZIONE APP (solo dopo login)
     // ==========================================
     function initApp() {
+        try{misurePT=JSON.parse(accountStorage.getItem('misure-pt')||'[]');if(!Array.isArray(misurePT))misurePT=[];}catch{misurePT=[];}
+        applicaCatalogo();
         const checkboxes = document.querySelectorAll('input[type="checkbox"]');
         const totalKcalEl = document.getElementById('total-kcal');
         const totalProtEl = document.getElementById('total-prot');
@@ -2104,34 +2529,11 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         checkboxes.forEach((cb, idx) => { if (!cb.id) cb.id = 'diet-cb-' + idx; });
 
-        const checkNoci = document.getElementById('check-noci');
-        const checkOlio5 = document.getElementById('check-olio-5');
-        const checkOlio10 = document.getElementById('check-olio-10');
-        const itemOlio5 = document.getElementById('item-olio-5');
-        const itemOlio10 = document.getElementById('item-olio-10');
 
         function updateTotalsAndRules() {
+            syncScelteSemplici();
             let kcal = 0, prot = 0, carb = 0, fat = 0;
-            const cenaFuoriSelezionata = document.querySelector('input[name="cena-fuori"]:checked');
-            if (!cenaFuoriSelezionata) {
-                const selectedCenaProt = document.querySelector('input[name="cena-prot"]:checked');
-                const fatType = selectedCenaProt ? selectedCenaProt.dataset.fat : null;
-                const hasNoci = checkNoci.checked;
-                const aperitivoAttivo = statoAlcol().tot > 0;
-
-                if (fatType === 'grassa') {
-                    itemOlio5.classList.add('disabled'); itemOlio10.classList.add('disabled');
-                    checkOlio5.checked = false; checkOlio10.checked = false;
-                    checkOlio5.disabled = true; checkOlio10.disabled = true;
-                } else if (fatType === 'media' || hasNoci || aperitivoAttivo) {
-                    itemOlio5.classList.remove('disabled'); itemOlio10.classList.add('disabled');
-                    checkOlio10.checked = false;
-                    checkOlio5.disabled = false; checkOlio10.disabled = true;
-                } else {
-                    itemOlio5.classList.remove('disabled'); itemOlio10.classList.remove('disabled');
-                    checkOlio5.disabled = false; checkOlio10.disabled = false;
-                }
-            }
+            aggiornaRiferimentiCondimento();
 
             checkboxes.forEach(cb => {
                 if (cb.checked) {
@@ -2166,9 +2568,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             totalCarbEl.textContent = carb + ' g';
             totalFatEl.textContent = fat + ' g';
 
-            applyTargetColor(totalProtEl, prot, 80, 85);
-            applyTargetColor(totalCarbEl, carb, 0, 165);   // sotto il target va bene: rosso solo se sfora
-            applyTargetColor(totalFatEl, fat, 0, 50);
+            [totalProtEl,totalCarbEl,totalFatEl,totalKcalEl].forEach(el=>el.classList.remove("val-yellow","val-green","val-red"));
 
             updateTargetNote(prot, carb, fat);
             updateRiepilogoGiornata();
@@ -2189,9 +2589,9 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const over = [];
             if (carb > 165) over.push(`Carboidrati +${carb - 165} g oltre`);
             if (fat > 50) over.push(`Grassi +${fat - 50} g oltre`);
-            el.textContent = over.length ? '⚠️ ' + over.join(' · ') : '';
-            const box = el.closest('.summary-sticky');
-            if (box) box.classList.toggle('senza-nota', !over.length);
+            el.textContent = "Stime alimentari · dati indicativi";
+            const box = el.closest(".summary-sticky");
+            if(box)box.classList.remove("senza-nota");
         }
 
         window.updateTotalsAndRules = updateTotalsAndRules;
@@ -2203,14 +2603,17 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                         if (other !== e.target) other.checked = false;
                     });
                 }
-                // Ricompensa immediata: primo elemento spuntato in una sezione pasto
-                if (e.target.checked && !window._ripristinoInCorso) {
-                    const card = e.target.closest('.card');
-                    if (card && SEZIONI_PASTO[card.id] &&
-                        card.querySelectorAll('input[type="checkbox"]:checked').length === 1) {
-                        mostraAvviso(`+2 punti · ${SEZIONI_PASTO[card.id]} ✓ 🍽️`);
-                    }
+                if(e.target.checked && e.target.dataset.breakfastKind){
+                    const oppos=e.target.dataset.breakfastKind==='ricetta'?'componi':'ricetta';
+                    document.querySelectorAll('#sec-colazione input[data-breakfast-kind="'+oppos+'"]').forEach(x=>x.checked=false);
                 }
+                if(e.target.checked && e.target.closest('#sec-pranzo')){
+                    if(e.target.dataset.quick==='true')document.querySelectorAll('#sec-pranzo input[name="pranzo-prot"],#sec-pranzo input[name="pranzo-carb"]').forEach(x=>x.checked=false);
+                    else if(['pranzo-prot','pranzo-carb'].includes(e.target.name))document.querySelectorAll('#sec-pranzo input[data-quick]').forEach(x=>x.checked=false);
+                }
+                document.querySelectorAll('input[data-baseg]').forEach(x=>{if(x._gramBox)x._gramBox.hidden=!x.checked;});
+                // Feedback only when the meal is confirmed.
+
                 updateTotalsAndRules();
                 salvaBozza();
             });
@@ -2291,7 +2694,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             }
         }
 
-        const savedDateStr = localStorage.getItem(STORAGE_KEY+'-'+(currentUser?.id||'local')) || localStorage.getItem(STORAGE_KEY);
+        const savedDateStr = localStorage.getItem(STORAGE_KEY+'-'+(currentUser?.id||'local')) || (!currentUser?localStorage.getItem(STORAGE_KEY):null);
         if(savedDateStr && /^\d{4}-\d{2}-\d{2}$/.test(savedDateStr)) cycleStarts=[savedDateStr];
         aggiornaCicloUI=()=>{const last=cycleStarts.at(-1); if(last){dateInput.value=last;lastPeriodStart=parseDateInput(last);}calculateCycle();};
         if (savedDateStr) {
@@ -2309,7 +2712,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         window.addEventListener('online',()=>{caricaCicloCloud().then(renderAnalisi);});
 
         // ---- PESO: controllo + / − (valore tenuto in memoria) ----
-        const salvaBozzaDebounced = debounce(() => salvaBozza(), 400);
+        const salvaBozzaDebounced = () => salvaBozza();
         window._salvaBozzaDebounced = salvaBozzaDebounced;
         window.handlePickerScroll = function () {};   // vecchio selettore a scorrimento non più usato
         const pesoGiaRegistrato = pesoRegistratoOggi();
@@ -2474,6 +2877,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     }
     function changeSigarette(delta) {
         impostaSigarette(leggiSigarette() + delta);
+        document.getElementById('sec-sigarette').dataset.sigaretteVerificate='1';
         document.getElementById('sec-sigarette')?.dispatchEvent(new Event('change'));
         salvaBozza();
     }
@@ -2508,7 +2912,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     const fmtQta = q => String(q).replace('.', ',');
     function etichettaCb(cb) {
         const span = cb.parentElement.querySelector('span');
-        const base = span ? span.textContent.trim() : cb.id;
+        const base = cb.dataset.recordLabel || (span ? span.textContent.trim() : cb.id);
         const q = parseFloat(cb.dataset.qta || 1);
         return q !== 1 ? `${base} ×${fmtQta(q)}` : base;
     }
@@ -2521,7 +2925,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const out = box.querySelector('.qta-g'); if (out) out.textContent = g ? `≈ ${g} g` : '';
     }
     function inizializzaQuantita() {
-        document.querySelectorAll('input[name="pranzo-prot"], input[name="cena-prot"]').forEach(cb => {
+        document.querySelectorAll('input[name="pranzo-prot"][data-legacy]:not([data-baseg]), input[name="cena-prot"][data-legacy]:not([data-baseg])').forEach(cb => {
             const label = cb.closest('label');
             const testo = label.querySelector('span')?.textContent || '';
             const m = testo.match(/^(\d+)g\b/);
@@ -2551,8 +2955,9 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     let pranzoManuale = false;
     const bozzeModo = {pranzo:{}, cena:{}};
     function modoPredefinito(pasto) {
-        const g = new Date().getDay();   // 0 domenica, 6 sabato
-        return pasto === 'pranzo' && g >= 1 && g <= 5 ? 'ufficio' : 'casa';
+        if(pasto!=='pranzo') return 'casa';
+        const c=document.querySelector('[data-group="contesto"] .active')?.textContent.trim();
+        return c==='Ufficio'?'ufficio':c?'casa':'non-scelto';
     }
     function modoDaSelezioni(pasto) {
         const body = document.getElementById(BODY_MODO[pasto]);
@@ -2560,6 +2965,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         for (const m of ['fuori', 'ufficio', 'casa']) {
             if (body.querySelector(`.modo-sez[data-modo="${m}"] input:checked`)) return m;
         }
+        if(body.querySelector('.modo-sez[data-modo="casa ufficio"] input:checked'))return ['casa','ufficio'].includes(body.dataset.modo)?body.dataset.modo:(modoPredefinito(pasto)==='ufficio'?'ufficio':'casa');
         return null;
     }
     function setModo(pasto, modo, pulisci) {
@@ -2567,12 +2973,15 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (!body) return;
         const prima=body.dataset.modo;
         if (pulisci && prima===modo) {salvaBozza();return;}
-        if (pulisci && prima) {
-            bozzeModo[pasto][prima]=[...body.querySelectorAll('input:checked')].map(cb=>({cb,q:cb.dataset.qta||'1'}));
+        const condiviso=pasto==='pranzo'&&['casa','ufficio'].includes(prima)&&['casa','ufficio'].includes(modo);
+        const chiaveModo=m=>pasto==='pranzo'&&['casa','ufficio'].includes(m)?'interno':m;
+        if (pulisci && prima && !condiviso) {
+            bozzeModo[pasto][chiaveModo(prima)]=[...body.querySelectorAll('input:checked')].map(cb=>({cb,q:cb.dataset.qta||'1'}));
             body.querySelectorAll('input:checked').forEach(cb=>cb.checked=false);
             body.querySelectorAll('input').forEach(cb=>{cb.disabled=false;cb.closest('label')?.classList.remove('disabled')});
         }
         body.dataset.modo = modo;
+        if(pasto==='pranzo'){const prompt=document.getElementById('pranzo-scegli-contesto');if(prompt)prompt.hidden=modo!=='non-scelto';}
         body.querySelectorAll('.modo-switch button').forEach(b => {b.classList.toggle('active', b.dataset.modo === modo);b.setAttribute('aria-pressed',String(b.dataset.modo===modo))});
         body.querySelectorAll('.modo-sez').forEach(sez => {
             const vis = sez.dataset.modo.split(' ').includes(modo);
@@ -2580,7 +2989,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             if (!vis) sez.querySelectorAll('input:checked').forEach(cb=>cb.checked=false);
         });
         if(pulisci) {
-            (bozzeModo[pasto][modo]||[]).forEach(({cb,q})=>{if(!cb.closest('.modo-sez')?.hidden){cb.checked=true;cb.dataset.qta=q;aggiornaSelettoreQta(cb)}});
+            if(!condiviso)(bozzeModo[pasto][chiaveModo(modo)]||[]).forEach(({cb,q})=>{if(!cb.closest('.modo-sez')?.hidden){cb.checked=true;cb.dataset.qta=q;aggiornaSelettoreQta(cb);if(cb._gramBox){cb._gramBox.hidden=false;cb._gramInput.value=Math.round(Number(cb.dataset.baseg)*Number(q));}}});
+            body.querySelectorAll('input[data-baseg]').forEach(x=>{if(x._gramBox)x._gramBox.hidden=!x.checked;});
             const sost=body.querySelector('.meal-replace-checkbox:checked'); if(sost)applicaSostitutivo(sost);
             body.closest('.card').dataset.mealConfirmed='0';
             window.updateTotalsAndRules?.();pastiAccordion.forEach(p=>p.refresh());salvaBozza();
@@ -2634,13 +3044,13 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     // Il peso si registra solo con il pulsante: + e − cambiano il numero senza salvarlo
     function pesoRegistratoOggi() {
         try {
-            const v = localStorage.getItem('peso-registrato-' + getDataOggi());
+            const v = accountStorage.getItem('peso-registrato-' + getDataOggi());
             return v === null ? null : parseFloat(v);
         } catch (e) { return null; }
     }
     function pesoToccatoOggi() { return pesoRegistratoOggi() !== null; }
     function registraPeso(valore) {
-        try { localStorage.setItem('peso-registrato-' + getDataOggi(), String(valore)); } catch (e) { /* ignora */ }
+        try { accountStorage.setItem('peso-registrato-' + getDataOggi(), String(valore)); } catch (e) { /* ignora */ }
         aggiornaPesoStepper();
     }
     function segnaPesoToccato() { registraPeso(pesoValore); }
@@ -2689,7 +3099,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const notesEl = document.getElementById('diary-notes');
         const alcol = statoAlcol();
         const vinoBicchieri = alcol.tot;   // tutti i drink: servono per la quota settimanale
-        const nociSelezionate = document.getElementById('check-noci') ? document.getElementById('check-noci').checked : false;
+        const nociSelezionate = !!document.getElementById('check-noci')?.checked;
         const toastSelezionato = document.querySelectorAll('input[data-toast="true"]:checked').length > 0;
         const formaggioUsato = document.querySelectorAll('input[data-formaggio="true"]:checked').length > 0;
         const extrasStepper = Array.from(document.querySelectorAll('.stepper-item'))
@@ -2724,6 +3134,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             extras_stepper: extrasStepper,
             pasti_confermati: pastiConfermati,
             diario_meta: {
+                catalogo: CATALOGO_VERSIONE,
+                abitudini: {pranzo_portato: document.getElementById('pranzo-body')?.dataset.modo==='ufficio' && pastiConfermati.includes('sec-pranzo') && pastoReale({pasti_selezionati:dietCbs},'sec-pranzo')},
                 contesto: document.querySelector('[data-group="contesto"] .active')?.textContent.trim() || null,
                 ora_evacuazione: evac?.textContent.trim()==='Sì' ? document.getElementById('evac-time')?.value||null : null,
                 ciclo_inizi: [...cycleStarts],
@@ -2732,6 +3144,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 pranzo_manuale: pranzoManuale,
                 pasti_confermati: pastiConfermati,
                 sigarette: leggiSigarette(),
+                sigarette_verificate: document.getElementById('sec-sigarette')?.dataset.sigaretteVerificate==='1',
                 misure_pt: (typeof misurePT !== 'undefined' && misurePT && misurePT.length) ? misurePT : undefined
             },
             valutazione: (() => { const v = leggiValutazioni()[getDataOggi()]; return v && v !== 'auto' ? v : null; })()
@@ -2744,13 +3157,18 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         try {
             const stato = raccogliStatoCorrente();
             if (stato.data !== DATA_SESSIONE) return;   // l'app è rimasta aperta oltre mezzanotte
-            localStorage.setItem('bozza-' + stato.data, JSON.stringify(stato));
+            if(currentUser&&!statoInizialeCaricato)return;
+            salvaBozzaConStato(stato,!!currentUser);
             if (statoInizialeCaricato && currentUser) autoSalvaCloud();
         } catch (e) { console.error('Errore salvataggio bozza locale:', e); }
     }
+    function salvaBozzaConStato(stato,pending){
+        const draft=currentUser?{...stato,_sync:{pending,stamp:cloudStamp(cloudSnapshot),hadRow:cloudHadRow,baseline:cloudBaseline}}:stato;
+        try{accountStorage.setItem('bozza-'+stato.data,JSON.stringify(draft));}catch(e){console.error('Bozza non salvata sul dispositivo',e);}
+    }
     const DATA_SESSIONE = getDataOggi();
     let statoInizialeCaricato = false;
-    let cloudHadRow=false, cloudBaseline=null, cloudMeta={}, savingCloud=false, pendingSave=false;
+    let cloudHadRow=false, cloudBaseline=null, cloudMeta={}, cloudSnapshot=null, savingCloud=false, pendingSave=false;
     const autoSalvaCloud = debounce(() => salvaNelCloud(true), 3000);
     // Se il giorno cambia con l'app aperta, riparto da una giornata pulita
     document.addEventListener('visibilitychange', () => {
@@ -2772,6 +3190,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const item = o.closest('.check-item');
             if (cb.checked) { o.checked = false; o.disabled = true; if (item) item.classList.add('disabled'); }
             else { o.disabled = false; if (item) item.classList.remove('disabled'); }
+            if(o._gramBox)o._gramBox.hidden=!o.checked;
         });
     }
 
@@ -2815,7 +3234,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (Array.isArray(extrasStepperData)) {
             extrasStepperData.forEach(e => {
                 const item = Array.from(document.querySelectorAll('.stepper-item'))
-                    .find(it => it.querySelector('.stepper-label').textContent.trim() === e.label);
+                    .find(it => it.querySelector('.stepper-label').textContent.trim() === (e.label==='Volchem in più (oltre la prima)'?'Barretta Volchem (50 g)':e.label));
                 if (item) {
                     item.dataset.qty = e.qty;
                     const valueEl = item.querySelector('.stepper-value');
@@ -2841,19 +3260,22 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                     const scope = sectionId && sectionId !== 'unknown' ? document.getElementById(sectionId) : document;
                     if (scope) {
                         match = Array.from(scope.querySelectorAll('input[type="checkbox"]'))
-                            .find(cb => { const span = cb.parentElement.querySelector('span'); return span && span.textContent.trim() === label.trim(); });
+                            .find(cb => { const span = cb.parentElement.querySelector('span'); return span && (cb.dataset.recordLabel||span.textContent.trim()) === label.trim(); }) || Array.from(scope.querySelectorAll('input[type="checkbox"]')).find(cb=>{return cb.dataset.oldLabel===label.trim(); });
                     }
                 } else {
                     // Formato vecchio (senza sezione): compatibilità con bozze salvate in precedenza
                     match = document.getElementById(testo);
                     if (!match) {
                         match = Array.from(document.querySelectorAll('input[type="checkbox"]'))
-                            .find(cb => { const span = cb.parentElement.querySelector('span'); return span && span.textContent.trim() === testo.trim(); });
+                            .find(cb => { const span = cb.parentElement.querySelector('span'); return span && (cb.dataset.recordLabel||span.textContent.trim()) === testo.trim(); });
                     }
                 }
                 if (match) {
                     match.checked = true;
+                    if(match.dataset.oldBaseg && testo.includes(match.dataset.oldLabel))qta=qta*Number(match.dataset.oldBaseg)/Number(match.dataset.baseg);
                     match.dataset.qta = qta;
+                    if(match.dataset.legacy){match.closest('.legacy-zone').hidden=false;match.closest('label').hidden=false;}
+                    if(match._gramBox){match._gramBox.hidden=false;match._gramInput.value=String(Math.round(Number(match.dataset.baseg)*qta));}
                     if (typeof aggiornaSelettoreQta === 'function') aggiornaSelettoreQta(match);
                 }
             });
@@ -2862,13 +3284,13 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const meta = stato.diario_meta || {};
         for(const p of ['pranzo','cena']) {
             const modo=meta[p+'_modo']||modoDaSelezioni(p)||modoPredefinito(p);
-            setModo(p, ['casa','ufficio','fuori'].includes(modo)?modo:modoPredefinito(p),false);
+            setModo(p, ['casa','ufficio','fuori','non-scelto'].includes(modo)?modo:modoPredefinito(p),false);
         }
         pranzoManuale=!!meta.pranzo_manuale||!!document.querySelector('#pranzo-body input:checked');
         window._confermatiRipristino=Array.isArray(meta.pasti_confermati)?meta.pasti_confermati:window._confermatiRipristino;
         if(Array.isArray(meta.ciclo_inizi)) mergeCycleStarts(meta.ciclo_inizi);
         if (typeof unisciMisurePT === 'function') unisciMisurePT(meta.misure_pt);
-        if(Number.isFinite(meta.sigarette)) { impostaSigarette(meta.sigarette); document.getElementById('sec-sigarette')?.dispatchEvent(new Event('change')); }
+        if(Number.isFinite(meta.sigarette)) { impostaSigarette(meta.sigarette); document.getElementById('sec-sigarette').dataset.sigaretteVerificate=meta.sigarette_verificate===true?'1':'0'; document.getElementById('sec-sigarette')?.dispatchEvent(new Event('change')); }
         // 3) Pasto sostitutivo: ri-applica il blocco delle altre opzioni (solo per quello selezionato)
         document.querySelectorAll('.meal-replace-checkbox').forEach(cb => {
             if (cb.checked) applicaSostitutivo(cb);
@@ -2877,9 +3299,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         // 4) Ricalcolo totali + regole olio (aperitivo, noci, proteina grassa)
         if (window.updateTotalsAndRules) window.updateTotalsAndRules();
 
-        // 5) Apri il pranzo se contiene qualcosa di selezionato
-        const pranzoBody = document.getElementById('pranzo-body');
-        if (pranzoBody && pranzoBody.querySelector('input[type="checkbox"]:checked')) setPranzoOpen(true);
+        // Do not reopen a previously confirmed meal during restore.
         aggiornaBlocchiOrari();
 
         // 6) Diario sintomi
@@ -2894,6 +3314,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         clickMatchingButton('acqua', stato.acqua);
 
         if (stato.peso != null && !isNaN(stato.peso)) selezionaPesoPicker(parseFloat(stato.peso));
+        else if(currentUser){accountStorage.removeItem('peso-registrato-'+getDataOggi());aggiornaPesoStepper();}
 
         const notesEl = document.getElementById('diary-notes');
         if (notesEl && stato.note) notesEl.value = stato.note;
@@ -2920,19 +3341,33 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     async function caricaStatoIniziale() {
         const dataOggi=getDataOggi(), app=document.getElementById('main-app');
         app.inert=true;window._ripristinoInCorso=true;
-        const bozzaLocale=localStorage.getItem('bozza-'+dataOggi);
+        const rawDraft=accountStorage.getItem('bozza-'+dataOggi), draft=parseDraft(rawDraft);
+        let resume=false,conflict=false,priorBaseline=null;
         try {
             const datiCloud=await caricaDatiOggiDalCloud(dataOggi);
+            cloudSnapshot=datiCloud||null;
             if(datiCloud) {
                 cloudHadRow=true;cloudMeta=datiCloud.diario_meta||{};
-                if(bozzaLocale&&!localStorage.getItem('bozza-pre-aggiornamento-'+dataOggi)) localStorage.setItem('bozza-pre-aggiornamento-'+dataOggi,bozzaLocale);
-                applicaStato(datiCloud);
-                mostraAvviso('Dati di oggi ripristinati dal Cloud.');
-            } else if(bozzaLocale) applicaStato(JSON.parse(bozzaLocale));
-            else window._ripristinoInCorso=false;
+                const same=draft?._sync?.pending===true&&draft._sync.hadRow===true&&draft._sync.stamp===cloudStamp(datiCloud)&&draft._sync.baseline;
+                if(same){priorBaseline=draft._sync.baseline;applicaStato(draft);resume=true;}
+                else {
+                    if(draft?._sync?.pending){accountStorage.setItem('bozza-conflitto-'+dataOggi,rawDraft);conflict=true;}
+                    applicaStato(datiCloud);
+                }
+            } else if(draft && (!currentUser || draft._sync?.hadRow!==true)){
+                applicaStato(draft);resume=!!currentUser&&draft._sync?.pending===true;
+            } else {
+                if(draft?._sync?.pending){accountStorage.setItem('bozza-conflitto-'+dataOggi,rawDraft);conflict=true;}
+                window._ripristinoInCorso=false;
+            }
             await new Promise(resolve=>setTimeout(resolve,750));
-            cloudBaseline=raccogliStatoCorrente();
+            cloudBaseline=priorBaseline||raccogliStatoCorrente();
             statoInizialeCaricato=true;
+            if(currentUser){
+                if(resume){autoSalvaCloud();mostraAvviso('Bozza locale recuperata. Sincronizzazione in corso.',3500);}
+                else if(conflict){mostraAvviso('Esiste una bozza non sincronizzata; è stata conservata separatamente perché lo storico Cloud è cambiato.',6500);}
+                else if(datiCloud){salvaBozzaConStato(raccogliStatoCorrente(),false);}
+            }
         } catch(e) {
             window._ripristinoInCorso=false;
             mostraAvviso('Lettura Cloud non riuscita: ricarica prima di modificare i dati.',10000);
@@ -3750,7 +4185,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const revision=++analyticsRevision;
         syncAnalyticsExtras();
         if(analyticsError){box.textContent='Impossibile leggere lo storico. Riprova aprendo Analisi.';return;}
-        if(!analyticsRows){box.textContent='Caricamento dello storico…';return;}
+        if(!analyticsRows){box.textContent=MODALITA_PROVA?'Storico reale non collegato in questa anteprima.':'Caricamento dello storico…';return;}
         const today=getDataOggi(),start=analyticsPeriod==='all'?'0000-00-00':formatLocalISO(addDays(parseISODate(today),1-Number(analyticsPeriod)));
         const rows=analyticsRows.filter(r=>r.data>=start&&r.data<=today).sort((a,b)=>a.data.localeCompare(b.data));
         const trainingArchive=analyticsTrainingHistory.filter(r=>r.event_date>=start&&r.event_date<=today);
@@ -3810,7 +4245,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             if(Array.isArray(cloudMeta.ciclo_inizi))m.ciclo_inizi=cloudMeta.ciclo_inizi;
             else delete m.ciclo_inizi;
             if(!uguale(m,cloudMeta))patch.diario_meta=m;
-            if(!Object.keys(patch).length)return;
+            if(!Object.keys(patch).length){salvaBozzaConStato(stato,false);return;}
+            if(m.catalogo!==CATALOGO_VERSIONE){m.catalogo=CATALOGO_VERSIONE;patch.diario_meta=m;}
         }
         savingCloud=true;
         let error=null;
@@ -3819,7 +4255,14 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 ? await supabaseClient.from('diario').update(patch).eq('user_id',currentUser.id).eq('data',stato.data)
                 : await supabaseClient.from('diario').insert(datiDaSalvare);
             error=result.error;
-            if(!error){cloudHadRow=true;cloudBaseline=stato;cloudMeta=patch.diario_meta||(!Object.keys(patch).length?datiDaSalvare.diario_meta:cloudMeta);}
+            if(!error){
+                cloudSnapshot=cloudHadRow?{...cloudSnapshot,...patch}:{...datiDaSalvare};
+                cloudHadRow=true;cloudBaseline=stato;cloudMeta=cloudSnapshot.diario_meta||{};
+                const now=raccogliStatoCorrente();
+                const changed=JSON.stringify(canonicalJSON(now))!==JSON.stringify(canonicalJSON(stato));
+                salvaBozzaConStato(now,changed);
+                if(changed)pendingSave=true;
+            }
         }catch(e){error=e;}
         finally {savingCloud=false;if(pendingSave){pendingSave=false;setTimeout(()=>salvaNelCloud(true),0);}}
         if (error) {
@@ -3851,13 +4294,13 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     const KCAL_MINIMO = 1100;
     const BONUS_CIRCONFERENZE = 50;
     const CAMPI_CIRC = ['vita', 'fianchi', 'coscia', 'braccio'];
-    var misurePT = misurePT || (() => { try { return JSON.parse(localStorage.getItem('misure-pt') || '[]'); } catch (e) { return []; } })();
+    var misurePT = [];
     function unisciMisurePT(arr) {
         if (!Array.isArray(arr) || !arr.length) return;
         const m = new Map((misurePT || []).map(x => [x.data, x]));
         arr.forEach(x => { if (x && x.data) m.set(x.data, { ...(m.get(x.data) || {}), ...x }); });
         misurePT = [...m.values()].sort((a, b) => a.data < b.data ? -1 : 1);
-        try { localStorage.setItem('misure-pt', JSON.stringify(misurePT)); } catch (e) { /* ignora */ }
+        try { accountStorage.setItem('misure-pt', JSON.stringify(misurePT)); } catch (e) { /* ignora */ }
     }
     function confrontoMisure(prev, cur) {
         const comuni = CAMPI_CIRC.filter(k => Number.isFinite(prev[k]) && Number.isFinite(cur[k]));
@@ -3885,7 +4328,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         stato.classList.remove('calo');
         if (!st.lista.length) stato.textContent = 'Nessuna misura registrata. Inserisci l\'ultimo controllo del PT come punto di partenza.';
         else if (!st.ultimo) stato.textContent = 'Punto di partenza registrato: al prossimo controllo vediamo il confronto.';
-        else if (st.ultimo.delta < 0) { stato.textContent = `🏅 Circonferenze in calo: ${String(st.ultimo.delta).replace('.', ',')} cm rispetto al ${formatDataBreve(st.prev.data)}`; stato.classList.add('calo'); }
+        else if (st.ultimo.delta < 0) { stato.textContent = `Differenza: ${String(st.ultimo.delta).replace('.', ',')} cm rispetto al ${formatDataBreve(st.prev.data)}`; }
         else stato.textContent = `Rispetto al ${formatDataBreve(st.prev.data)}: ${st.ultimo.delta > 0 ? '+' : ''}${String(st.ultimo.delta).replace('.', ',')} cm`;
         listaEl.innerHTML = st.lista.slice(-4).reverse().map(x => `<div>${formatDataBreve(x.data)} · ${CAMPI_CIRC.filter(k => Number.isFinite(x[k])).map(k => k + ' ' + String(x[k]).replace('.', ',')).join(' · ')}</div>`).join('');
     }
@@ -3899,8 +4342,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         CAMPI_CIRC.forEach(k => { const el = document.getElementById('misure-' + k); if (el) el.value = ''; });
         salvaBozza();
         aggiornaPuntiLive();
-        if (statoCirconferenze().cali.length > caliPrima) { mostraAvviso('🏅 Circonferenze in calo!', 5000); coriandoli(); }
-        else mostraAvviso('Misure salvate');
+        mostraAvviso('Misure salvate');
     }
     window.salvaMisurePT = salvaMisurePT;
     const SEZIONI_PASTO = {
@@ -4012,6 +4454,16 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     }
 
     function punteggioGiorno(r, sett) {
+        if(nuovaRegistrazione(r)){
+            const d=[];
+            const a=r.diario_meta?.abitudini||{},p=toArr(r.diario_meta?.pasti_confermati);
+            if(a.pranzo_portato&&r.diario_meta?.pranzo_modo==='ufficio'&&p.includes('sec-pranzo')&&pastoReale(r,'sec-pranzo'))d.push({txt:'Pranzo portato da casa',v:10});
+            if(allenamentoSvolto(r))d.push({txt:'Allenamento',v:5});
+            if(idratazioneAbituale(r))d.push({txt:'Idratazione',v:5});
+            if(proteineDistribuite(r))d.push({txt:'Proteine distribuite nei pasti',v:10});
+            if(routinePasti(r))d.push({txt:'Regolarità dei pasti',v:10});
+            return {base:d.reduce((a,x)=>a+x.v,0),det:d};
+        }
         if (r.data >= PIANO_V3) return punteggioV3(r, sett);
         if(r.data>='2026-12-20') {
             const det=[];
@@ -4098,7 +4550,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         return { verde: !motivi.length, motivi };
     }
     function leggiValutazioni() {
-        try { return JSON.parse(localStorage.getItem('valutazioni-giorni') || '{}'); } catch (e) { return {}; }
+        try { return JSON.parse(accountStorage.getItem('valutazioni-giorni') || '{}'); } catch (e) { return {}; }
     }
     function valutazioneManuale(ds, r) {
         const m = leggiValutazioni();
@@ -4108,7 +4560,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     let colonnaValutazione = true;
     async function impostaValutazione(ds, valore) {   // 'verde' | 'rosso' | 'auto'
         const m = leggiValutazioni(); m[ds] = valore;
-        try { localStorage.setItem('valutazioni-giorni', JSON.stringify(m)); } catch (e) { /* ignora */ }
+        try { accountStorage.setItem('valutazioni-giorni', JSON.stringify(m)); } catch (e) { /* ignora */ }
         giornoAperto = ds;
         aggiornaPuntiLive();
         if (ds === getDataOggi()) { salvaBozza(); return; }
@@ -4165,9 +4617,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         if (b && giornoAperto) impostaValutazione(giornoAperto, b.dataset.val);
     });
 
-    // Massimo dei punti delle voci che si compilano in Oggi: 4 pasti ×2, proteine 10,
-    // carbo 4, grassi 4, acqua 5. Pianoforte, allenamento e bonus vivono altrove.
-    const MAX_PUNTI_GIORNO = getDataOggi() >= '2026-12-21' ? 4 * 2 + 10 + 6 + 5 : 4 * 2 + 10 + 4 + 4 + 5;
+    // Punti base delle abitudini positive (bonus serie esclusi).
+    const MAX_PUNTI_GIORNO = 40;
     const VOCI_FUORI_OGGI = /^(Pianoforte|Lezione di piano|Niente piano|Allenamento da sola|PT|4 allenamenti|\d+ giorni in fila|Giorno in linea|5 giorni in linea|5 giorni proteine|Circonferenze in calo|Movimento registrato)$/;
 
     function bonusSerie(n) {
@@ -4198,12 +4649,16 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             if (r.formaggio_usato) s.formaggio++;
         });
 
-        let totale = 0, serie = 0, risOggi = { punti: 0, det: [] };
+        let totale = 0, serie = 0, serieRoutine = 0, risOggi = { punti: 0, det: [] };
         const giorni = {};
         for (let d = parseISODate(PUNTI_START); formatLocalISO(d) <= oggi; d = addDays(d, 1)) {
             const ds = formatLocalISO(d);
             const isOggi = ds === oggi;
-            const r = perData.get(ds);
+            const salvato = perData.get(ds);
+            const precedente = salvato?.diario_meta?.nutrizione_pre_aggiornamento;
+            const r = salvato && !nuovaRegistrazione(salvato) && precedente
+                ? {...salvato, kcal:precedente.kcal, proteine:precedente.proteine, carboidrati:precedente.carboidrati, grassi:precedente.grassi}
+                : salvato;
             let punti = 0, det = [], valido = false, stato = 'vuoto', proposta = null, manuale = null;
             if (r) {
                 const s = getSett(ds);
@@ -4214,17 +4669,17 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                     if (ds<'2026-12-20' && s.allenamenti === 4 && !s.bonusAll) {
                         s.bonusAll = true; punti += 25; det.push({ txt: '4 allenamenti', v: 25 });
                     }
-                    if (ds >= PIANO_V3 && s.allenamenti === 4 && !s.bonusAll) {
+                    if (!nuovaRegistrazione(r) && ds >= PIANO_V3 && s.allenamenti === 4 && !s.bonusAll) {
                         s.bonusAll = true; punti += 20; det.push({ txt: '4 allenamenti', v: 20 });
                     }
                 }
-                if (ds >= PIANO_V3 && numDa(r.proteine) >= 75 && giornataChiusa(r)) {
+                if (!nuovaRegistrazione(r) && ds >= PIANO_V3 && numDa(r.proteine) >= 75 && giornataChiusa(r)) {
                     s.protOk++;
                     if (s.protOk === 5 && !s.bonusProt) {
                         s.bonusProt = true; punti += 15; det.push({ txt: '5 giorni proteine', v: 15 });
                     }
                 }
-                if (ds >= PIANO_V3 && calliCirconferenze.has(ds)) {
+                if (!nuovaRegistrazione(r) && ds >= PIANO_V3 && calliCirconferenze.has(ds)) {
                     punti += BONUS_CIRCONFERENZE; det.push({ txt: 'Circonferenze in calo', v: BONUS_CIRCONFERENZE });
                 }
                 // La serie conta i giorni in linea: proposta dell'app o scelta manuale
@@ -4236,23 +4691,33 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
                 else if (isOggi && !cenaFatta) stato = 'corso';
                 else stato = proposta.verde ? 'verde' : 'rosso';
                 valido = stato === 'verde';
-                if (valido) {
-                    // La costanza pesa nel totale: ogni giorno verde vale, 5 verdi in una settimana di più
-                    punti += 10; det.push({ txt: 'Giorno in linea', v: 10 });
+                if(nuovaRegistrazione(r)){
+                    serie=0;
+                    if(routinePasti(r)){
+                        serieRoutine++;
+                        const bonus=bonusSerie(serieRoutine);
+                        if(bonus){punti+=bonus;det.push({txt:serieRoutine+' giorni di pasti regolari',v:bonus});}
+                    }else if(!isOggi)serieRoutine=0;
+                }else {
+                    serieRoutine=0;
+                    if (valido) {
+                    // Regole archiviate: solo per i premi storici.
+                    if(!nuovaRegistrazione(r)){punti += 10; det.push({ txt: 'Giorno in linea', v: 10 });}
                     s.verdi++;
-                    if (s.verdi === 5 && !s.bonusVerdi) {
+                    if (!nuovaRegistrazione(r) && s.verdi === 5 && !s.bonusVerdi) {
                         s.bonusVerdi = true; punti += 30; det.push({ txt: '5 giorni in linea', v: 30 });
                     }
                     serie++;
                     const b = bonusSerie(serie);
-                    if (b) { punti += b; det.push({ txt: `${serie} giorni in fila`, v: b }); }
-                } else if (!isOggi) serie = 0;
-            } else if (!isOggi) serie = 0;   // oggi è in corso: non rompe la serie
+                    if (b && !nuovaRegistrazione(r)) { punti += b; det.push({ txt: `${serie} giorni in fila`, v: b }); }
+                    } else if (!isOggi) serie = 0;
+                }
+            } else if (!isOggi) {serie=0;serieRoutine=0;} // oggi in corso non interrompe la serie
             giorni[ds] = r ? { valido, stato, proposta, manuale } : null;
             totale += punti;
             if (isOggi) risOggi = { punti, det };
         }
-        return { totale, serie, giorni, oggi: risOggi, allenamentiSett: getSett(oggi).allenamenti };
+        return { totale, serie:serieRoutine, giorni, oggi: risOggi, allenamentiSett: getSett(oggi).allenamenti };
     }
 
     function livelloDa(totale) {
@@ -4309,12 +4774,12 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
 
         if (pronto) {
             try {
-                const visto = localStorage.getItem('livello-visto');
+                const visto = accountStorage.getItem('livello-visto');
                 if (visto !== null && li > parseInt(visto, 10)) {
                     mostraAvviso(`🏅 Nuovo livello: ${liv.nome}!`, 5000);
                     coriandoli();
                 }
-                if (visto === null || li > parseInt(visto, 10)) localStorage.setItem('livello-visto', String(li));
+                if (visto === null || li > parseInt(visto, 10)) accountStorage.setItem('livello-visto', String(li));
             } catch (e) { /* ignora */ }
         }
 
@@ -4333,8 +4798,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         }
         ultimoOggi = ris.oggi.punti;
         document.getElementById('punti-serie').textContent = ris.serie;
-        document.getElementById('serie-num').textContent = `${ris.serie} ${ris.serie === 1 ? 'giorno' : 'giorni'}`;
-        document.getElementById('allenamenti-num').textContent = `${Math.min(ris.allenamentiSett, 4)}/4`;
+        document.getElementById('serie-num').textContent = `${ris.serie} ${ris.serie === 1 ? 'giorno regolare' : 'giorni regolari'}`;
+        document.getElementById('allenamenti-num').textContent = String(ris.allenamentiSett);
         document.getElementById('punti-oggi-tot').textContent = `${ris.oggi.punti >= 0 ? '+' : ''}${ris.oggi.punti}`;
         const sIco = document.getElementById('sorpresa-ico'); if (sIco && !sIco.innerHTML) sIco.innerHTML = ICO.gift;
 
@@ -4386,8 +4851,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             tNota.textContent = tp.raggiunto ? `Raggiunto il ${formatDataBreve(tp.raggiunto)} 🎉` : '';
             if (tp.raggiunto && false) {
                 try {
-                    if (!localStorage.getItem('traguardo-54-visto')) {
-                        localStorage.setItem('traguardo-54-visto', '1');
+                    if (!accountStorage.getItem('traguardo-54-visto')) {
+                        accountStorage.setItem('traguardo-54-visto', '1');
                         mostraAvviso(`🏁 Traguardo ${TRAGUARDO_PESO} kg raggiunto!`, 5000);
                         coriandoli();
                     }
@@ -4409,6 +4874,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         const righe = (righePunti || []).filter(r => r.data >= lun);
         const oggi = raccogliStatoCorrente();
         const tutte = righe.concat([oggi]);
+        aggiornaPercorso();
         const colFuori = r => toArr(r.pasti_selezionati).some(x => /\|\|\|Colazione fuori/i.test(String(x)));
         const drink = tutte.reduce((s, r) => s + (parseInt(r.vino_bicchieri || 0, 10) || 0), 0);
         const formaggio = tutte.filter(r => r.formaggio_usato).length;
@@ -4450,8 +4916,8 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     // ---- Sorprese: Supabase, con ripiego sul telefono se le tabelle non esistono ----
     function salvaSorpreseLocali() {
         try {
-            localStorage.setItem('sorprese-local', JSON.stringify(sorprese));
-            localStorage.setItem('estrazioni-local', JSON.stringify(estrazioni));
+            accountStorage.setItem('sorprese-local', JSON.stringify(sorprese));
+            accountStorage.setItem('estrazioni-local', JSON.stringify(estrazioni));
         } catch (e) { console.error(e); }
     }
 
@@ -4469,13 +4935,13 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
         } catch (e) {
             console.warn('Sorprese in modalità locale:', e);
             sorpreseMode = 'local';
-            try { sorprese = JSON.parse(localStorage.getItem('sorprese-local') || '[]'); } catch (_) { sorprese = []; }
-            try { estrazioni = JSON.parse(localStorage.getItem('estrazioni-local') || '[]'); } catch (_) { estrazioni = []; }
+            try { sorprese = JSON.parse(accountStorage.getItem('sorprese-local') || '[]'); } catch (_) { sorprese = []; }
+            try { estrazioni = JSON.parse(accountStorage.getItem('estrazioni-local') || '[]'); } catch (_) { estrazioni = []; }
         }
 
         const seedKey = 'sorprese-seeded-' + sorpreseMode;
-        if (!sorprese.length && !localStorage.getItem(seedKey)) {
-            localStorage.setItem(seedKey, '1');
+        if (!sorprese.length && !accountStorage.getItem(seedKey)) {
+            accountStorage.setItem(seedKey, '1');
             for (const nome of SORPRESE_DEFAULT) await aggiungiSorpresa(nome, true);
         }
 
@@ -4603,7 +5069,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
             const card = document.getElementById(sez.id);
             if (!card) return;
             const selezionati = Array.from(card.querySelectorAll('input[type="checkbox"]:checked'))
-                .map(cb => etichettaCb(cb))
+                .map(cb => etichettaVisibile(etichettaCb(cb)))
                 .filter(Boolean);
             if (sez.id === 'sec-budget' || sez.id === 'sec-alcol') {
                 Array.from(card.querySelectorAll('.stepper-item')).forEach(item => {
@@ -4624,7 +5090,7 @@ body { padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
     // Voci di Oggi da completare prima del PDF
     function vociMancantiOggi() {
         const mancano = [];
-        [['sec-colazione', 'Colazione'], ['sec-pranzo', 'Pranzo'], ['sec-minipasto-pt', 'Spuntino'], ['sec-cena', 'Cena']].forEach(([id, nome]) => {
+        [['sec-colazione', 'Colazione'], ['sec-pranzo', 'Pranzo'], ['sec-cena', 'Cena']].forEach(([id, nome]) => {
             const c = document.getElementById(id);
             if (!c || c.dataset.mealConfirmed !== '1') mancano.push({ id, nome: c && c.querySelector('input:checked') ? nome + ' (da confermare)' : nome });
         });
