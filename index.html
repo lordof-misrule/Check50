@@ -1075,6 +1075,34 @@ body{background:var(--palette-bg)!important}
 .summary-bar,.summary-sticky .target-note{background:#191919!important;border-color:#404040!important}
 </style>
 
+<style>
+.summary-reference{background:#191919;border:1px solid #404040;border-top:0;border-radius:0 0 14px 14px;color:#deded8;padding:0 12px 8px;font-size:.78rem}
+.summary-reference summary{cursor:pointer;min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;color:#c5e95b;font-weight:600;list-style:none}
+.summary-reference summary::-webkit-details-marker{display:none}
+.summary-reference summary::after{content:"＋";font-size:.87rem}
+.summary-reference[open] summary::after{content:"−"}
+.summary-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;padding:3px 4px 5px}
+.summary-reference-grid div{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.summary-reference-grid b{font-size:.82rem;color:#deded8;white-space:nowrap;font-weight:600}
+.summary-reference p{margin:4px 4px 3px;color:#ccc;font-size:.75rem;line-height:1.35}
+.summary-sticky .target-note{border-radius:0!important}
+</style>
+<style>
+.weekly-macro{margin:8px 0 16px;padding:13px 12px;border:1px solid #404040;background:#202020;border-radius:12px}
+.weekly-macro h3{margin:0 0 5px;font-size:.95rem;color:#f0f0eb}
+.weekly-macro-period{color:#c4c4bf;font-size:.74rem;line-height:1.35;margin:0 0 12px}
+.weekly-macro-content{display:grid;grid-template-columns:minmax(85px,1fr) minmax(128px,1fr);align-items:center;gap:14px}
+.weekly-macro-pie{width:min(100%,165px);aspect-ratio:1;border-radius:50%;margin:0 auto;border:1px solid #414141}
+.weekly-macro-list{display:flex;flex-direction:column;gap:10px;min-width:0}
+.weekly-macro-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:6px;color:#ddd;font-size:.79rem}
+.weekly-macro-row i{width:9px;height:9px;border-radius:50%;display:block}
+.weekly-macro-row b{font-size:.91rem;color:#f0f0eb;font-variant-numeric:tabular-nums}
+.weekly-macro-row small{color:#b6b6b0;font-size:.68rem;grid-column:2/4;margin-top:-3px}
+.weekly-macro-note{font-size:.72rem;color:#b6b6b0;line-height:1.4;margin:12px 0 0}
+.weekly-macro-empty{font-size:.82rem;color:#c5c5bf;line-height:1.45;margin:8px 0 1px}
+@media(min-width:650px){.weekly-macro-content{grid-template-columns:165px minmax(180px,1fr);gap:24px}.weekly-macro-list{max-width:320px}}
+</style>
+<style>.action-bar[hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -1129,6 +1157,16 @@ body{background:var(--palette-bg)!important}
             </div>
         </div>
         <div class="target-note" id="target-note">Stime alimentari · dati indicativi</div>
+        <details class="summary-reference">
+            <summary>Riferimenti del piano originale</summary>
+            <div class="summary-reference-grid" aria-label="Riferimenti medi riportati nel documento">
+                <div><span>Energia</span><b>1400 kcal</b></div>
+                <div><span>Proteine</span><b>80–85 g</b></div>
+                <div><span>Carboidrati</span><b>160–165 g</b></div>
+                <div><span>Grassi</span><b>circa 45 g</b></div>
+            </div>
+            <p>Fonte: piano flessibile, pagina 1. Valori medi e indicativi: il documento prevede giornate diverse e una valutazione settimanale, non una soglia giornaliera rigida.</p>
+        </details>
     </div>
 
     <div class="card" id="sec-punti">
@@ -1212,7 +1250,7 @@ body{background:var(--palette-bg)!important}
             <summary>Sorprese vinte</summary>
             <ul id="estrazioni-lista"></ul>
         </details>
-        <div class="cycle-note">I punti precedenti e i premi restano nello storico. Nel nuovo percorso premiamo pranzi portati, movimento, idratazione, proteine distribuite e regolarità dei pasti. Nessuna penalità per gli extra o le giornate di riposo.</div>
+        <div class="cycle-note">I punti precedenti e i premi restano nello storico. Premiamo pranzi portati, la composizione di pranzo e cena, movimento, idratazione e proteine distribuite. Nessuna penalità per gli extra o le giornate di riposo.</div>
     </div>
 
     <div class="card">
@@ -1318,6 +1356,7 @@ body{background:var(--palette-bg)!important}
                 <button type="button" data-modo="fuori">Fuori</button>
             </div>
             <div id="pranzo-scegli-contesto" class="counter-note">Scegli dove mangi oggi.</div>
+<label class="check-item"><input type="checkbox" name="pranzo-nessuno" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" data-qualita="stato" data-registro-assenza="true" class="meal-replace-checkbox" data-target-card="sec-pranzo"><span>Niente pranzo oggi (non consumato)</span></label>
 <div class="modo-sez" data-modo="casa ufficio"><div class="section-subtitle">Carboidrati — quantità del pasto</div><div class="checkbox-group">
 <label class="check-item"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;pasta&quot;,65]]" data-baseg="65"><span>Pasta 60-70g (cruda)</span></label>
 <label class="check-item"><input type="checkbox" name="pranzo-carb" data-ricetta="[[&quot;riso&quot;,65]]" data-baseg="65"><span>Riso 60-70g (crudo)</span></label>
@@ -1380,6 +1419,7 @@ body{background:var(--palette-bg)!important}
             <button type="button" data-modo="casa">Casa</button>
             <button type="button" data-modo="fuori">Fuori</button>
         </div>
+<label class="check-item"><input type="checkbox" name="cena-nessuno" data-kcal="0" data-prot="0" data-carb="0" data-fatg="0" data-qualita="stato" data-registro-assenza="true" class="meal-replace-checkbox" data-target-card="sec-cena"><span>Niente cena oggi (non consumato)</span></label>
 <div class="modo-sez" data-modo="casa"><div class="section-subtitle">Proteine</div><div class="checkbox-group">
 <label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;pollo&quot;,120]]" data-baseg="120" data-fat="magra"><span>120g Pollo (crudo)</span></label>
 <label class="check-item"><input type="checkbox" name="cena-prot" data-ricetta="[[&quot;tacchino&quot;,120]]" data-baseg="120" data-fat="magra"><span>120g Tacchino (crudo)</span></label>
@@ -1693,7 +1733,7 @@ body{background:var(--palette-bg)!important}
     </div>
 </div>
 
-<div class="action-bar">
+<div class="action-bar" id="pdf-action-bar" hidden>
     <button class="btn-action" onclick="generaStampaSintetica()">📄 PDF</button>
 </div>
 
@@ -1874,6 +1914,20 @@ body{background:var(--palette-bg)!important}
         return pasti.filter(id=>toArr(r.pasti_selezionati).some(x=>String(x).startsWith(id+'|||')&&fonti.test(String(x)))).length>=2;
     }
     function routinePasti(r){return pastiConfermatiReali(r).length===3;}
+    // New rewards in this private preview: no quantities, calorie cutoffs or food penalties.
+    const PUNTI_COMPOSIZIONE_DA = '2026-12-29';
+    function puntiComposizioneAttivi(r){return nuovaRegistrazione(r)&&r.data>=PUNTI_COMPOSIZIONE_DA;}
+    function pastoComposto(r,id){
+        if(!pastiConfermatiReali(r).includes(id))return false;
+        const voci=toArr(r.pasti_selezionati).filter(x=>String(x).startsWith(id+'|||')).map(String);
+        const carbo=/\b(?:pasta|riso|pane|panino|toast|patat[ea]|saraceno|cereali|cracker[s]?)\b/i;
+        const proteina=/\b(?:tofu|uov[ao]|albume|pollo|tacchino|tonno|orata|branzino|spigola|pesce|nasello|merluzzo|mozzarella|ricotta|macinato|parmigiano|grana|fesa|bresaola|prosciutto|formaggio|affettato|carne)\b/i;
+        const contorno=/\b(?:verdur[ae]|zucchin[ae]|carot[ae]|finocchi[oi]|broccol[oi]|bietol[ae]|spinaci|melanzan[ae]|insalata)\b/i;
+        // The packed sandwich option does not require a separate vegetable side.
+        const paninoUfficio=id==='sec-pranzo'&&r.diario_meta?.pranzo_modo==='ufficio'&&voci.some(v=>/\b(?:pane|panino|toast)\b/i.test(v));
+        return (paninoUfficio?[carbo,proteina]:[carbo,proteina,contorno]).every(re=>voci.some(v=>re.test(v)));
+    }
+    function giornoConPastoComposto(r){return pastoComposto(r,'sec-pranzo')||pastoComposto(r,'sec-cena');}
     function idratazioneAbituale(r){return /^(?:1[.,]5\s*L|≥\s*1[.,]8\s*L|≥\s*2\s*L)$/i.test(String(r.acqua||'').trim());}
     function allenamentoSvolto(r){return /^Sì/i.test(String(r.allenamento||'').trim());}
     function aggiornaPercorso(){
@@ -1890,8 +1944,9 @@ body{background:var(--palette-bg)!important}
           '<div class="path-stat"><span>Allenamenti</span><strong>'+all.filter(allenamentoSvolto).length+'</strong></div>'+
           '<div class="path-stat"><span>Idratazione abituale</span><strong>'+all.filter(idratazioneAbituale).length+(all.filter(idratazioneAbituale).length===1?' giorno':' giorni')+'</strong></div>'+
           '<div class="path-stat"><span>Proteine in più pasti</span><strong>'+all.filter(proteineDistribuite).length+(all.filter(proteineDistribuite).length===1?' giorno':' giorni')+'</strong></div>'+
-          '<div class="path-stat"><span>Giorni di pasti regolari</span><strong>'+all.filter(routinePasti).length+'</strong></div>'+
-          '<p class="path-note">Le abitudini positive fanno maturare punti; gli extra rimangono nel diario.</p>';
+          '<div class="path-stat"><span>Pranzi composti</span><strong>'+all.filter(r=>pastoComposto(r,'sec-pranzo')).length+'</strong></div>'+
+          '<div class="path-stat"><span>Cene composte</span><strong>'+all.filter(r=>pastoComposto(r,'sec-cena')).length+'</strong></div>'+
+          '<p class="path-note">Pranzo portato +10 · pranzo o cena con più componenti +5 ciascuno · proteine distribuite +10 · idratazione +5 · allenamento +5.</p>';
     }
 
     let weightChartInstance = null;
@@ -2048,14 +2103,14 @@ body{background:var(--palette-bg)!important}
         document.getElementById('auth-overlay').style.display = 'flex';
         document.getElementById('main-app').style.display = 'none';
         const bar = document.querySelector('.action-bar');
-        if (bar) bar.style.display = 'none';
+        if (bar) {bar.hidden=true;bar.style.display='none';}
     }
 
     function nascondiOverlayAuth() {
         document.getElementById('auth-overlay').style.display = 'none';
         document.getElementById('main-app').style.display = 'block';
         const bar = document.querySelector('.action-bar');
-        if (bar) bar.style.display = 'flex';
+        if (bar) {bar.hidden=true;bar.style.display='flex';}
     }
 
     async function effettuaLogin() {
@@ -2480,6 +2535,7 @@ body{background:var(--palette-bg)!important}
             document.querySelectorAll('.btn-option').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.classList.contains('active'))));
             nav.querySelectorAll('.ux-tab').forEach(btn=>{if(btn.classList.contains('active'))btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');});
             document.querySelectorAll('.carb-picker select').forEach(sel=>sel.dataset.hasSelection=sel.value?'1':'0');
+            aggiornaDisponibilitaPDF();
         }
         const noteTitle=document.querySelector('#sec-diario .card-title');if(noteTitle)noteTitle.textContent='Note e altri sintomi';
         // Update from direct interactions, autosave recalculations, and restoration.
@@ -3185,6 +3241,11 @@ body{background:var(--palette-bg)!important}
     function applicaSostitutivo(cb) {
         const card = document.getElementById(cb.dataset.targetCard);
         if (!card) return;
+        if(cb.checked&&cb.dataset.registroAssenza==='true'){
+            card.querySelectorAll('input[type="checkbox"]').forEach(o=>{if(o!==cb)o.checked=false;});
+        }else if(cb.checked){
+            card.querySelectorAll('input[data-registro-assenza]').forEach(o=>{if(o!==cb)o.checked=false;});
+        }
         const altre = card.querySelectorAll('input[type="checkbox"]:not(.meal-replace-checkbox)');
         altre.forEach(o => {
             const item = o.closest('.check-item');
@@ -3372,7 +3433,7 @@ body{background:var(--palette-bg)!important}
             window._ripristinoInCorso=false;
             mostraAvviso('Lettura Cloud non riuscita: ricarica prima di modificare i dati.',10000);
             return;
-        } finally {app.inert=!statoInizialeCaricato;}
+        } finally {app.inert=!statoInizialeCaricato;aggiornaDisponibilitaPDF();}
     }
 
     // ==========================================
@@ -3768,7 +3829,7 @@ body{background:var(--palette-bg)!important}
     let analyticsTrainingHistory=[], analyticsTrainingPrograms=[], analyticsTrainingError=false;
     const AC={sage:'#91b4a1',red:'#e5483f',sand:'#e9b38e',gray:'#7c858b',blue:'#7babc8',violet:'#b0a2ce',ink:'#D7DAD8',grid:'#34383a'};
     function setupAnalytics(section){
-        section.innerHTML='<div class="card analysis-shell"><div class="card-header"><span class="card-title">Analisi</span></div><div id="analisi-mode" class="analytics-controls analytics-mode" aria-label="Tipo di analisi"><button type="button" class="btn-option active" data-mode="relazioni" aria-pressed="true">Relazioni</button><button type="button" class="btn-option" data-mode="andamenti" aria-pressed="false">Andamenti</button></div><div class="analytics-controls" id="analisi-period" aria-label="Periodo"><button type="button" class="btn-option" data-period="28" aria-pressed="false">4 settimane</button><button type="button" class="btn-option" data-period="90" aria-pressed="false">3 mesi</button><button type="button" class="btn-option active" data-period="all" aria-pressed="true">Tutto</button></div><div class="analytics-controls analytics-metrics" id="analisi-metric" aria-label="Indicatore" hidden><button type="button" class="btn-option active" data-metric="intestino" aria-pressed="true">Intestino</button><button type="button" class="btn-option" data-metric="sonno" aria-pressed="false">Sonno</button><button type="button" class="btn-option" data-metric="gym" aria-pressed="false">Palestra</button><button type="button" class="btn-option" data-metric="peso" aria-pressed="false">Peso</button><button type="button" class="btn-option" data-metric="ciclo" aria-pressed="false">Ciclo</button></div><div id="analisi-body" aria-live="polite"></div></div>';
+        section.innerHTML='<div class="card analysis-shell"><div class="card-header"><span class="card-title">Analisi</span></div><section id="macro-settimana" class="weekly-macro" aria-live="polite"></section><div id="analisi-mode" class="analytics-controls analytics-mode" aria-label="Tipo di analisi"><button type="button" class="btn-option active" data-mode="relazioni" aria-pressed="true">Relazioni</button><button type="button" class="btn-option" data-mode="andamenti" aria-pressed="false">Andamenti</button></div><div class="analytics-controls" id="analisi-period" aria-label="Periodo"><button type="button" class="btn-option" data-period="28" aria-pressed="false">4 settimane</button><button type="button" class="btn-option" data-period="90" aria-pressed="false">3 mesi</button><button type="button" class="btn-option active" data-period="all" aria-pressed="true">Tutto</button></div><div class="analytics-controls analytics-metrics" id="analisi-metric" aria-label="Indicatore" hidden><button type="button" class="btn-option active" data-metric="intestino" aria-pressed="true">Intestino</button><button type="button" class="btn-option" data-metric="sonno" aria-pressed="false">Sonno</button><button type="button" class="btn-option" data-metric="gym" aria-pressed="false">Palestra</button><button type="button" class="btn-option" data-metric="peso" aria-pressed="false">Peso</button><button type="button" class="btn-option" data-metric="ciclo" aria-pressed="false">Ciclo</button></div><div id="analisi-body" aria-live="polite"></div></div>';
         section.querySelectorAll('[data-period],[data-metric],[data-mode]').forEach(b=>b.addEventListener('click',()=>{
             b.parentElement.querySelectorAll('button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});
             if(b.dataset.period)analyticsPeriod=b.dataset.period;
@@ -3783,7 +3844,7 @@ body{background:var(--palette-bg)!important}
         try{
             await caricaCicloCloud();
             const uid=currentUser.id;
-            const diaryPromise=supabaseClient.from('diario').select('data,peso,evacuazione,bristol,gonfiore,sonno,allenamento,diario_meta').eq('user_id',uid).order('data',{ascending:true}).limit(1000);
+            const diaryPromise=supabaseClient.from('diario').select('data,peso,evacuazione,bristol,gonfiore,sonno,allenamento,diario_meta,proteine,carboidrati,grassi').eq('user_id',uid).order('data',{ascending:true}).limit(1000);
             const trainingPromise=Promise.all([
                 supabaseClient.from('training_history').select('event_date,pt_status,autonomous_status').eq('user_id',uid).order('event_date',{ascending:true}).limit(1000),
                 supabaseClient.from('training_programs').select('start_date,label,description').eq('user_id',uid).order('start_date',{ascending:true}).limit(200)
@@ -4179,7 +4240,51 @@ body{background:var(--palette-bg)!important}
             }catch(e){console.warn('Grafico non disponibile',e);cv.parentElement.hidden=true;if(fallback)fallback.hidden=false;}
         });
     }
+    function macroNumero(v){
+        if(v==null||v==='')return null;
+        const m=String(v).trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:g)?$/i);
+        if(!m)return null;
+        const n=Number(m[1].replace(',','.'));
+        return Number.isFinite(n)&&n>=0?n:null;
+    }
+    function mediaMacroSettimana(rows,today){
+        const start=formatLocalISO(addDays(parseISODate(today),-6));
+        const byDay=new Map();
+        for(const r of rows||[]){
+            if(r?.data>=start&&r.data<=today)byDay.set(r.data,r);
+        }
+        const sums=[0,0,0];let n=0;
+        for(const r of byDay.values()){
+            const v=[macroNumero(r.proteine),macroNumero(r.carboidrati),macroNumero(r.grassi)];
+            if(v.some(x=>x===null)||!v.some(x=>x>0))continue;
+            for(let i=0;i<3;i++)sums[i]+=v[i];
+            n++;
+        }
+        if(!n)return {start,today,n:0,grammi:null,percentuali:null};
+        const grammi=sums.map(x=>x/n),energia=grammi.map((x,i)=>x*[4,4,9][i]),tot=energia.reduce((a,b)=>a+b,0);
+        const precise=energia.map(x=>x/tot*100),floored=precise.map(Math.floor);
+        const order=[0,1,2].sort((a,b)=>(precise[b]-floored[b])-(precise[a]-floored[a]));
+        const rest=100-floored.reduce((a,b)=>a+b,0);for(let i=0;i<rest;i++)floored[order[i]]++;
+        return {start,today,n,grammi,percentuali:floored};
+    }
+    function renderMacroSettimana(){
+        const box=document.getElementById('macro-settimana');
+        if(!box)return;
+        const today=getDataOggi(), m=mediaMacroSettimana(analyticsRows||[],today);
+        const demo=MODALITA_PROVA&&!analyticsRows;
+        const title='<h3>Distribuzione settimanale dei macronutrienti</h3>';
+        if(analyticsError&&!demo){box.innerHTML=title+'<p class="weekly-macro-empty">Dati non disponibili. Riprova aprendo Analisi.</p>';return;}
+        if(!analyticsRows&&!demo){box.innerHTML=title+'<p class="weekly-macro-empty">Caricamento dei dati alimentari…</p>';return;}
+        if(!m.n&&!demo){box.innerHTML=title+'<p class="weekly-macro-period">Ultimi 7 giorni · '+formatDataBreve(m.start)+' – '+formatDataBreve(today)+'</p><p class="weekly-macro-empty">Non ci sono ancora dati completi sui macronutrienti in questo periodo.</p>';return;}
+        const percent=demo?[24,43,33]:m.percentuali;
+        const nomi=['Proteine','Carboidrati','Grassi'],colori=['#b9d96c','#b2a1cf','#d8b27f'];
+        const a=percent[0],b=a+percent[1],grad='conic-gradient('+colori[0]+' 0% '+a+'%, '+colori[1]+' '+a+'% '+b+'%, '+colori[2]+' '+b+'% 100%)';
+        const aria=nomi.map((nome,i)=>nome+' '+percent[i]+'%').join(', ');
+        const sottotitolo=demo?'Esempio dimostrativo · non sono dati del diario':'Ultimi 7 giorni · '+formatDataBreve(m.start)+' – '+formatDataBreve(today)+' · '+m.n+' '+(m.n===1?'giorno con dati':'giorni con dati');
+        box.innerHTML=title+'<p class="weekly-macro-period">'+sottotitolo+'</p><div class="weekly-macro-content"><div class="weekly-macro-pie" role="img" aria-label="'+aria+'" style="background:'+grad+'"></div><div class="weekly-macro-list">'+nomi.map((nome,i)=>'<div class="weekly-macro-row"><i aria-hidden="true" style="background:'+colori[i]+'"></i><span>'+nome+'</span><b>'+percent[i]+'%</b>'+(!demo?'<small>'+aFmt(m.grammi[i],1)+' g al giorno (media registrata)</small>':'')+'</div>').join('')+'</div></div><p class="weekly-macro-note">Quote energetiche stimate dalle medie dei macronutrienti registrati. I giorni mancanti sono esclusi; le giornate parziali possono essere presenti.</p>';
+    }
     function renderAnalisi(){
+        renderMacroSettimana();
         const box=document.getElementById('analisi-body');if(!box)return;
         destroyAnalyticsCharts();
         const revision=++analyticsRevision;
@@ -4461,7 +4566,10 @@ body{background:var(--palette-bg)!important}
             if(allenamentoSvolto(r))d.push({txt:'Allenamento',v:5});
             if(idratazioneAbituale(r))d.push({txt:'Idratazione',v:5});
             if(proteineDistribuite(r))d.push({txt:'Proteine distribuite nei pasti',v:10});
-            if(routinePasti(r))d.push({txt:'Regolarità dei pasti',v:10});
+            if(puntiComposizioneAttivi(r)){
+                if(pastoComposto(r,'sec-pranzo'))d.push({txt:'Pranzo composto',v:5});
+                if(pastoComposto(r,'sec-cena'))d.push({txt:'Cena composta',v:5});
+            }else if(routinePasti(r))d.push({txt:'Regolarità dei pasti',v:10});
             return {base:d.reduce((a,x)=>a+x.v,0),det:d};
         }
         if (r.data >= PIANO_V3) return punteggioV3(r, sett);
@@ -4693,10 +4801,10 @@ body{background:var(--palette-bg)!important}
                 valido = stato === 'verde';
                 if(nuovaRegistrazione(r)){
                     serie=0;
-                    if(routinePasti(r)){
+                    if(puntiComposizioneAttivi(r)?giornoConPastoComposto(r):routinePasti(r)){
                         serieRoutine++;
                         const bonus=bonusSerie(serieRoutine);
-                        if(bonus){punti+=bonus;det.push({txt:serieRoutine+' giorni di pasti regolari',v:bonus});}
+                        if(bonus){punti+=bonus;det.push({txt:serieRoutine+' giorni di abitudini positive',v:bonus});}
                     }else if(!isOggi)serieRoutine=0;
                 }else {
                     serieRoutine=0;
@@ -4798,7 +4906,7 @@ body{background:var(--palette-bg)!important}
         }
         ultimoOggi = ris.oggi.punti;
         document.getElementById('punti-serie').textContent = ris.serie;
-        document.getElementById('serie-num').textContent = `${ris.serie} ${ris.serie === 1 ? 'giorno regolare' : 'giorni regolari'}`;
+        document.getElementById('serie-num').textContent = `${ris.serie} ${ris.serie === 1 ? 'giorno di abitudini' : 'giorni di abitudini'}`;
         document.getElementById('allenamenti-num').textContent = String(ris.allenamentiSett);
         document.getElementById('punti-oggi-tot').textContent = `${ris.oggi.punti >= 0 ? '+' : ''}${ris.oggi.punti}`;
         const sIco = document.getElementById('sorpresa-ico'); if (sIco && !sIco.innerHTML) sIco.innerHTML = ICO.gift;
@@ -5083,7 +5191,7 @@ body{background:var(--palette-bg)!important}
             if (selezionati.length > 0) html += `<li><strong>${sez.titolo}:</strong> ${selezionati.join(' + ')}</li>`;
         });
         if (!html) html = '<li><em>Nessun pasto selezionato.</em></li>';
-        if (document.getElementById('sigarette-item')) html += `<li><strong>Sigarette:</strong> ${leggiSigarette()}</li>`;
+        if (document.getElementById('sec-sigarette')?.dataset.sigaretteVerificate==='1') html += `<li><strong>Sigarette:</strong> ${leggiSigarette()}</li>`;
         return html;
     }
 
@@ -5096,14 +5204,28 @@ body{background:var(--palette-bg)!important}
         });
         if (!document.querySelector('[data-group="acqua"] .active')) mancano.push({ id: 'quick-acqua', nome: 'Acqua' });
         if (!statoAlcol().risposto) mancano.push({ id: 'sec-alcol', nome: 'Alcol' });
+        const spuntino=document.getElementById('sec-minipasto-pt');
+        if(spuntino?.querySelector('input[type="checkbox"]:checked')&&spuntino.dataset.mealConfirmed!=='1')mancano.push({id:'sec-minipasto-pt',nome:'Spuntino (da confermare)'});
+        for(const [group,nome] of [['contesto','Contesto'],['evacuazione','Evacuazione'],['gonfiore','Gonfiore'],['allenamento','Allenamento'],['pianoforte','Pianoforte'],['sonno','Sonno']]){
+            if(!document.querySelector('[data-group="'+group+'"] .active'))mancano.push({id:'quick-checkin',nome});
+        }
+        if(document.querySelector('[data-group="evacuazione"] .active')?.textContent.trim()==='Sì'&&!document.querySelector('[data-group="bristol"] .active'))mancano.push({id:'quick-checkin',nome:'Scala Bristol'});
         return mancano;
+    }
+    function aggiornaDisponibilitaPDF(){
+        const bar=document.getElementById('pdf-action-bar');
+        if(!bar)return;
+        const disponibile=appInitialized&&statoInizialeCaricato&&(MODALITA_PROVA||!!currentUser)&&vociMancantiOggi().length===0;
+        bar.hidden=!disponibile;
+        bar.style.display=disponibile?'flex':'none';
     }
     function generaStampaSintetica() {
         document.querySelectorAll('.manca-campo').forEach(el => el.classList.remove('manca-campo'));
         const mancano = vociMancantiOggi();
         if (mancano.length) {
+            aggiornaDisponibilitaPDF();
             mancano.forEach(m => document.getElementById(m.id)?.classList.add('manca-campo'));
-            document.querySelector('.ux-tab[data-view="oggi"]')?.click();
+            document.querySelector('.ux-tab[data-view="'+(mancano[0].id==='quick-checkin'?'diario':'oggi')+'"]')?.click();
             setTimeout(() => document.getElementById(mancano[0].id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
             mostraAvviso('PDF non creato. Manca: ' + mancano.map(m => m.nome).join(', '), 6000);
             return;
@@ -5148,6 +5270,7 @@ body{background:var(--palette-bg)!important}
             <ul>${elencoPastiSelezionati()}</ul>
             <h2>Diario Sintomi & Abitudini</h2>
             <ul>
+                <li><strong>Contesto:</strong> ${escapeHtml(document.querySelector('[data-group="contesto"] .active')?.textContent||'Non specificato')}</li>
                 <li><strong>Evacuazione:</strong> ${evac ? evac.textContent : 'Non specificato'} ${bristol ? `(${bristol.textContent})` : ''}</li>
                 <li><strong>Gonfiore Addominale:</strong> ${gonfiore ? gonfiore.textContent : 'Non specificato'}</li>
                 <li><strong>Allenamento:</strong> ${allenamento ? allenamento.textContent : 'Non specificato'}</li>
